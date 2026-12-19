@@ -175,4 +175,34 @@
     <lastmod>2026-12-19</lastmod>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://nawar-it.github.io/insights/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/insights/backup-test/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/insights/snapshot/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/insights/migration-breaks/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/insights/documentation/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/insights/renewals/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
 </urlset>
