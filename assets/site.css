@@ -3996,3 +3996,149 @@ summary:focus-visible {
     .site-home-banner-link img { transition: none; }
     .site-home-banner-link:hover img { transform: none; }
 }
+
+/* ---------- Managed plan tiers ---------- */
+.site-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.site-plan-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px 22px 22px;
+    background: #fff;
+    border: 1px solid rgba(45, 20, 75, .12);
+    border-radius: 16px;
+}
+.site-plan-card.is-selected {
+    border-color: #E65100;
+    box-shadow: 0 12px 30px rgba(45, 20, 75, .10);
+}
+.site-plan-scope {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #E65100;
+}
+.site-plan-name {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.3;
+    color: #2D144B;
+}
+.site-plan-price {
+    margin: 0;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #2D144B;
+}
+.site-plan-period {
+    font-size: 15px;
+    font-weight: 600;
+    color: #455A64;
+}
+.site-plan-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #455A64;
+}
+.site-plan-features {
+    list-style: none;
+    margin: 4px 0 14px;
+    padding: 0;
+    display: grid;
+    gap: 7px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #33414b;
+}
+.site-plan-features li {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 8px;
+    align-items: start;
+}
+.site-plan-card .site-btn {
+    margin-top: auto;
+}
+
+/* ---------- Remote support ---------- */
+.site-remote-card {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 34px 32px;
+    background: #2D144B;
+    border-radius: 20px;
+    color: #fff;
+}
+.site-remote-card .site-eyebrow { color: #F9A66C; }
+.site-remote-card .site-h2 { color: #fff; }
+.site-remote-lead {
+    margin: 10px 0 0;
+    max-width: 62ch;
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, .82);
+}
+.site-remote-steps {
+    list-style: none;
+    counter-reset: none;
+    margin: 22px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+    max-width: 62ch;
+}
+.site-remote-steps li {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    gap: 12px;
+    align-items: start;
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, .94);
+}
+.site-remote-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #E65100;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+}
+.site-remote-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+.site-remote-card .site-btn-ghost {
+    color: #fff;
+    border-color: rgba(255, 255, 255, .45);
+}
+.site-remote-note {
+    margin: 16px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, .62);
+}
+@media (max-width: 999px) {
+    .site-plan-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+    .site-plan-grid { padding: 0 16px; }
+    .site-remote-card { padding: 26px 20px; border-radius: 16px; }
+}
