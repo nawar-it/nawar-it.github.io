@@ -3761,3 +3761,85 @@ summary:focus-visible {
     }
 }
 
+
+/* ---- Page banner: one system across every page ---------------------------- */
+.site-banner {
+    background: var(--site-primary);
+    color: #ffffff;
+    overflow: hidden;
+}
+.site-banner-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 52px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 48px;
+    align-items: center;
+    min-height: 300px;
+    box-sizing: border-box;
+}
+.site-banner-copy { min-width: 0; }
+.site-banner-eyebrow {
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+}
+.site-banner-title {
+    margin: 0;
+    font-size: clamp(28px, 3.4vw, 42px);
+    line-height: 1.14;
+    font-weight: 700;
+    color: #ffffff;
+    max-width: 24ch;
+}
+.site-banner-lead {
+    margin: 16px 0 0;
+    font-size: 16px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 56ch;
+}
+.site-banner-action { margin-top: 26px; }
+.site-banner-action a,
+.site-banner-action button {
+    display: inline-block;
+    background: var(--site-secondary);
+    color: #ffffff;
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+.site-banner-action a:hover,
+.site-banner-action button:hover { background: var(--site-secondary-dark); }
+.site-banner-anchor { justify-self: end; }
+.site-banner-anchor img {
+    display: block;
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 18px;
+    opacity: 0.92;
+}
+@media (max-width: 900px) {
+    .site-banner-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        padding: 40px 20px;
+        min-height: 0;
+    }
+    .site-banner-anchor { justify-self: start; }
+    .site-banner-anchor img { width: 180px; height: 180px; }
+    .site-banner-title { max-width: none; }
+}
+.site-section--banner { padding-top: 0; }
+.site-section--banner .site-banner { margin-inline: -20px; margin-bottom: 34px; }
+.site-section--banner:has(> .site-banner:only-child) { padding-bottom: 0; }
+.site-section--banner:has(> .site-banner:only-child) .site-banner { margin-bottom: 0; }
