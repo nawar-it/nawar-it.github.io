@@ -4125,9 +4125,24 @@ summary:focus-visible {
     gap: 12px;
     margin-top: 24px;
 }
+.site-remote-card .site-btn-primary {
+    background: #E65100;
+    border-color: #E65100;
+    color: #fff;
+}
+.site-remote-card .site-btn-primary:hover {
+    background: #c94500;
+    border-color: #c94500;
+    color: #fff;
+}
 .site-remote-card .site-btn-ghost {
+    background: transparent;
     color: #fff;
     border-color: rgba(255, 255, 255, .45);
+}
+.site-remote-card .site-btn-ghost:hover {
+    background: rgba(255, 255, 255, .10);
+    color: #fff;
 }
 .site-remote-note {
     margin: 16px 0 0;
