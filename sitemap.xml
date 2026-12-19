@@ -151,6 +151,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://nawar-it.github.io/hosting/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://nawar-it.github.io/managed/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.6</priority>
@@ -354,6 +359,11 @@
     <loc>https://nawar-it.github.io/ar/service/server-health-check/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/hosting/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/managed/</loc>
