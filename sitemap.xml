@@ -231,6 +231,41 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://nawar-it.github.io/software-licenses/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/software-licenses/windows/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/software-licenses/office/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/software-licenses/security/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/software-licenses/engineering/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/software-licenses/adobe/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/software-licenses/business/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://nawar-it.github.io/ar/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>1.0</priority>
@@ -457,6 +492,41 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/insights/renewals/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/software-licenses/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/software-licenses/windows/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/software-licenses/office/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/software-licenses/security/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/software-licenses/engineering/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/software-licenses/adobe/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/software-licenses/business/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.6</priority>
   </url>
