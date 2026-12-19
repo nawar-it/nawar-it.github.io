@@ -3943,3 +3943,11 @@ summary:focus-visible {
     .site-header-cta { flex: 0 0 auto; padding: 9px 12px; font-size: 13px; min-height: 40px; }
     .site-menu-btn { flex: 0 0 auto; }
 }
+@media (max-width: 480px) {
+    .site-header-inner { padding: 8px 10px; gap: 7px; }
+    .site-brand-sub { display: none; }
+    .site-brand-name { font-size: 12px; letter-spacing: 0.02em; }
+    .site-brand-mark-svg { height: 30px; width: 53px; }
+    .site-header-cta { padding: 8px 10px; font-size: 12.5px; min-height: 38px; }
+    .site-menu-btn { padding: 8px 10px; font-size: 12.5px; }
+}
