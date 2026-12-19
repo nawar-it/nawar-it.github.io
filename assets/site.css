@@ -2655,3 +2655,126 @@
 .site-cred-table-compact .site-cred-plate {
     flex: 0 0 auto;
 }
+
+/* ---------- Commerce pages: domains, shared, VPS, dedicated ---------- */
+
+.site-domain-search {
+    background: var(--site-surface);
+    border: 1px solid var(--site-line);
+    border-radius: var(--site-radius);
+    box-shadow: var(--site-shadow);
+    padding: 20px;
+    margin: 0 0 34px;
+}
+.site-domain-search-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--site-primary);
+    margin-bottom: 8px;
+}
+.site-domain-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.site-domain-search-row .site-input {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+.site-domain-search-row .site-select {
+    flex: 0 0 128px;
+}
+.site-domain-search-row .site-btn {
+    flex: 0 0 auto;
+    min-height: 48px;
+}
+
+.site-price-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 16px;
+    background: var(--site-surface);
+    border: 1px solid var(--site-line);
+    border-radius: var(--site-radius);
+    overflow: hidden;
+}
+.site-price-table th,
+.site-price-table td {
+    text-align: start;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--site-line);
+    font-size: 14.5px;
+}
+.site-price-table th {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--site-muted);
+    background: #faf8fd;
+}
+.site-price-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.site-plan-cards {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: 1fr;
+    margin: 0 0 18px;
+}
+@media (min-width: 720px) {
+    .site-plan-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (min-width: 1000px) {
+    .site-plan-cards {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+.site-plan-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--site-surface);
+    border: 1px solid var(--site-line);
+    border-radius: var(--site-radius);
+    box-shadow: var(--site-shadow);
+    padding: 20px;
+}
+.site-plan-card-name {
+    font-size: 17px;
+    margin: 0;
+    color: var(--site-primary);
+}
+.site-plan-card-price {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--site-primary);
+    margin: 0;
+    line-height: 1.1;
+}
+.site-plan-card-price span {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--site-muted);
+}
+.site-plan-card-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--site-neutral);
+}
+.site-plan-card-list li {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+}
+.site-order-btn {
+    margin-top: auto;
+    justify-content: center;
+}
