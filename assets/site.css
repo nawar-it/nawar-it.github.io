@@ -2152,7 +2152,7 @@
 
 .site-cred-row {
     display: grid;
-    grid-template-columns: 210px minmax(0, 1fr);
+    grid-template-columns: 272px minmax(0, 1fr);
     align-items: center;
     column-gap: 24px;
     min-height: 64px;
@@ -2164,7 +2164,20 @@
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    height: 30px;
+    min-width: 0;
+}
+
+/* One plate for every mark: same size, same white, mark contained inside it. */
+.site-cred-plate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 240px;
+    height: 42px;
+    padding: 7px 10px;
+    background: #fff;
+    border-radius: 6px;
 }
 
 [dir='rtl'] .site-cred-mark {
@@ -2174,7 +2187,7 @@
 .site-cred-logo {
     display: block;
     max-height: 26px;
-    max-width: 200px;
+    max-width: 100%;
     width: auto;
     height: auto;
     object-fit: contain;
@@ -2204,13 +2217,15 @@
     border-bottom-color: var(--site-line);
 }
 
-.site-cred-table-compact .site-cred-mark {
-    height: 22px;
+.site-cred-table-compact .site-cred-plate {
+    width: 128px;
+    height: 30px;
+    padding: 5px 7px;
+    border-radius: 5px;
 }
 
 .site-cred-table-compact .site-cred-logo {
-    max-height: 20px;
-    max-width: 118px;
+    max-height: 19px;
 }
 
 .site-cred-table-compact .site-cred-name {
@@ -2220,19 +2235,20 @@
 
 @media (max-width: 719px) {
     .site-cred-row {
-        grid-template-columns: 116px minmax(0, 1fr);
+        grid-template-columns: 124px minmax(0, 1fr);
         column-gap: 14px;
         min-height: 56px;
         padding: 8px 2px;
     }
 
-    .site-cred-mark {
-        height: 24px;
+    .site-cred-plate {
+        width: 104px;
+        height: 28px;
+        padding: 4px 6px;
     }
 
     .site-cred-logo {
-        max-height: 22px;
-        max-width: 110px;
+        max-height: 18px;
     }
 
     .site-cred-name {
@@ -2245,13 +2261,15 @@
         min-height: 42px;
     }
 
-    .site-cred-table-compact .site-cred-mark {
-        height: 18px;
+    .site-cred-table-compact .site-cred-plate {
+        width: 82px;
+        height: 24px;
+        padding: 3px 5px;
     }
 
     .site-cred-table-compact .site-cred-logo {
         max-height: 17px;
-        max-width: 84px;
+        max-width: 100%;
     }
 
     .site-cred-table-compact .site-cred-name {
@@ -2293,6 +2311,7 @@
 
 .site-cred-table-compact .site-cred-logo {
     height: 20px;
+    max-width: 100%;
     max-height: 20px;
     max-width: 104px;
 }
@@ -2343,6 +2362,7 @@
 
 .site-cred-table-compact .site-cred-logo {
     height: 20px;
+    max-width: 100%;
     max-height: 20px;
     max-width: 104px;
 }
@@ -2566,5 +2586,67 @@
     }
     .site-hero-slide[aria-hidden='true'] {
         display: none;
+    }
+}
+
+/* Credentials table: one plate per mark, same size, nothing clipped */
+.site-cred-table .site-cred-row {
+    grid-template-columns: 272px minmax(0, 1fr);
+}
+.site-cred-table .site-cred-plate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 240px;
+    height: 42px;
+    padding: 7px 10px;
+    background: #fff;
+    border-radius: 6px;
+}
+.site-cred-table .site-cred-logo {
+    max-height: 26px;
+    max-width: 100%;
+    height: auto;
+    width: auto;
+    object-fit: contain;
+}
+.site-cred-table-compact .site-cred-row {
+    grid-template-columns: 156px minmax(0, 1fr);
+}
+.site-cred-table-compact .site-cred-plate {
+    width: 132px;
+    height: 32px;
+    padding: 5px 7px;
+    border-radius: 5px;
+}
+.site-cred-table-compact .site-cred-logo {
+    max-height: 19px;
+    max-width: 100%;
+    height: auto;
+}
+@media (max-width: 719px) {
+    .site-cred-table .site-cred-row {
+        grid-template-columns: 130px minmax(0, 1fr);
+    }
+    .site-cred-table .site-cred-plate {
+        width: 110px;
+        height: 30px;
+        padding: 4px 6px;
+    }
+    .site-cred-table .site-cred-logo {
+        max-height: 19px;
+    }
+    .site-cred-table-compact .site-cred-row {
+        grid-template-columns: 100px minmax(0, 1fr);
+    }
+    .site-cred-table-compact .site-cred-plate {
+        width: 84px;
+        height: 26px;
+        padding: 3px 5px;
+    }
+    .site-cred-table-compact .site-cred-logo {
+        max-height: 15px;
+        height: auto;
     }
 }
