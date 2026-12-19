@@ -3680,3 +3680,33 @@ summary:focus-visible {
         gap: 4px 11px;
     }
 }
+
+/* ---------- Licence banner (owner-supplied artwork, placed as sent) ---------- */
+.site-banner-wrap {
+    padding: 0 20px;
+    background: #0B1024;
+}
+.site-sw-banner {
+    margin: 0 auto;
+    max-width: 1160px;
+    line-height: 0;
+}
+.site-sw-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+}
+@media (min-width: 1000px) {
+    .site-sw-banner img {
+        border-radius: 16px;
+    }
+}
+@media (max-width: 767px) {
+    .site-banner-wrap {
+        padding: 0;
+    }
+    .site-sw-banner img {
+        border-radius: 0;
+    }
+}
