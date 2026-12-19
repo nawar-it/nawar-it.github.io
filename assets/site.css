@@ -185,8 +185,8 @@
     position: sticky;
     top: 0;
     z-index: 30;
-    background: rgba(255, 255, 255, 0.96);
-    border-bottom: 1px solid var(--site-line);
+    background: #ffffff;
+    border-bottom: 0;
 }
 .site-header-inner {
     display: flex;
@@ -1497,12 +1497,14 @@
 .site-lang {
     display: inline-flex;
     align-items: center;
-    padding: 9px 14px;
-    border: 1px solid var(--site-line);
-    border-radius: 999px;
+    gap: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
     color: var(--site-primary);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 400;
     text-decoration: none;
     white-space: nowrap;
 }
@@ -3915,11 +3917,12 @@ summary:focus-visible {
 .site-lang-link:hover { color: var(--site-primary); }
 .site-lang-on { color: var(--site-text); font-weight: 700; }
 .site-lang-sep { color: var(--site-line-strong); }
-.site-colourbar { display: flex; width: 100%; height: 4px; }
-.site-colourbar span:nth-child(1) { flex: 0 0 20%; background: #3a0f5c; }
-.site-colourbar span:nth-child(2) { flex: 0 0 16%; background: #1ba7d6; }
-.site-colourbar span:nth-child(3) { flex: 0 0 9%; background: #2e7d32; }
-.site-colourbar span:nth-child(4) { flex: 1 1 auto; background: #3a0f5c; }
+.site-colourbar { display: flex; width: 100%; height: 5px; margin: 0; padding: 0; }
+.site-colourbar span { flex: 1 1 25%; min-width: 0; }
+.site-colourbar span:nth-child(1) { background: #3a0f5c; }
+.site-colourbar span:nth-child(2) { background: #1ba7d6; }
+.site-colourbar span:nth-child(3) { background: #2e7d32; }
+.site-colourbar span:nth-child(4) { background: #3a0f5c; }
 .site-header-inner { gap: 14px; flex-wrap: nowrap; }
 .site-brand { flex: 0 0 auto; }
 .site-brand-mark-svg { height: 38px; width: 68px; flex: 0 0 auto; }
@@ -3950,14 +3953,4 @@ summary:focus-visible {
     .site-brand-mark-svg { height: 30px; width: 53px; }
     .site-header-cta { padding: 8px 10px; font-size: 12.5px; min-height: 38px; }
     .site-menu-btn { padding: 8px 10px; font-size: 12.5px; }
-}
-
-@media (max-width: 480px) {
-    .site-header-inner { padding: 8px 10px !important; gap: 7px !important; }
-    .site-brand { margin-inline-end: auto !important; }
-    .site-brand-sub { display: none !important; }
-    .site-brand-name { font-size: 12px !important; letter-spacing: 0.02em !important; }
-    .site-brand-mark-svg { height: 30px !important; width: 53px !important; }
-    .site-header-cta { padding: 8px 10px !important; font-size: 12.5px !important; min-height: 38px !important; }
-    .site-menu-btn { padding: 8px 10px !important; font-size: 12.5px !important; }
 }
