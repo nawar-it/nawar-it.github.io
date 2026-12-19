@@ -3504,3 +3504,96 @@ summary:focus-visible {
         display: inline-flex;
     }
 }
+.site-header .site-nav a[href='/contact'],
+.site-header .site-nav a[href='/ar/contact'] {
+    display: none;
+}
+@media (max-width: 1079px) {
+    .site-header .site-nav a[href='/contact'],
+    .site-header .site-nav a[href='/ar/contact'] {
+        display: inline-flex;
+    }
+}
+
+/* ---------- Grouped header nav ---------- */
+
+.site-nav-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.site-nav-parent::after {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-inline-start: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    opacity: 0.55;
+}
+.site-nav-panel {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    min-width: 232px;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid rgba(45, 20, 75, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 18px 40px rgba(20, 10, 40, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+}
+[dir='rtl'] .site-nav-panel {
+    left: auto;
+    right: 0;
+}
+.site-nav-group:hover .site-nav-panel,
+.site-nav-group:focus-within .site-nav-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+.site-nav-child {
+    padding: 9px 12px;
+    border-radius: 8px;
+    color: var(--site-primary);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.site-nav-child:hover {
+    background: rgba(45, 20, 75, 0.055);
+    color: #B84300;
+}
+.site-menu-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(45, 20, 75, 0.07);
+}
+.site-menu-parent {
+    font-weight: 600;
+}
+.site-menu-child {
+    padding-inline-start: 16px;
+    font-size: 14.5px;
+    opacity: 0.85;
+}
+@media (min-width: 1080px) {
+    .site-header .site-nav-link {
+        font-size: 13.5px;
+    }
+    .site-header .site-nav {
+        gap: 4px 16px;
+    }
+}
