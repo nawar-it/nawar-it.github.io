@@ -2835,3 +2835,8 @@
         max-height: 20px;
     }
 }
+
+.site-footer-marks {
+    grid-column: 1 / -1;
+    padding: 4px 0 2px;
+}
