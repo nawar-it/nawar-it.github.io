@@ -2650,3 +2650,8 @@
         height: auto;
     }
 }
+
+.site-cred-table .site-cred-plate,
+.site-cred-table-compact .site-cred-plate {
+    flex: 0 0 auto;
+}
