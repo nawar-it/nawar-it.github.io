@@ -3064,3 +3064,38 @@ summary:focus-visible {
         padding: 32px 18px 26px;
     }
 }
+
+/* Arabic typeface: self-hosted, two weights, swap, so Arabic stops depending on the device */
+@font-face {
+    font-family: 'Plex Arabic';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/assets/fonts/plex-ar-400.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Plex Arabic';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/assets/fonts/plex-ar-600.woff2') format('woff2');
+}
+[dir='rtl'] .site-root,
+[dir='rtl'] .site-root .site-h1,
+[dir='rtl'] .site-root .site-h2,
+[dir='rtl'] .site-root .site-h3,
+[dir='rtl'] .site-root button,
+[dir='rtl'] .site-root input,
+[dir='rtl'] .site-root select,
+[dir='rtl'] .site-root textarea {
+    font-family: 'Plex Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+[dir='rtl'] .site-hero-title {
+    line-height: 1.28;
+    letter-spacing: 0;
+}
+[dir='rtl'] .site-h1,
+[dir='rtl'] .site-h2 {
+    letter-spacing: 0;
+    line-height: 1.3;
+}
