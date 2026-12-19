@@ -1676,3 +1676,260 @@
         max-width: 92px;
     }
 }
+
+/* ---------- Domains, hosting and servers page ---------- */
+
+.site-host-head {
+    max-width: 840px;
+}
+
+.site-domain-card {
+    background: var(--site-surface);
+    border: 1px solid var(--site-line);
+    border-radius: var(--site-radius);
+    box-shadow: var(--site-shadow);
+    padding: 24px;
+}
+
+.site-domain-card .site-h3 {
+    margin-top: 0;
+}
+
+.site-domain-form {
+    margin-top: 12px;
+}
+
+.site-domain-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.site-domain-input {
+    flex: 1 1 260px;
+    min-width: 0;
+    font-size: 16px;
+}
+
+.site-domain-note {
+    margin: 12px 0 0;
+    color: var(--site-neutral);
+    font-size: 14px;
+}
+
+.site-plans-checked {
+    margin: 8px 0 18px;
+    color: var(--site-muted);
+    font-size: 14px;
+    max-width: 760px;
+}
+
+.site-plans-table {
+    background: var(--site-surface);
+    border: 1px solid var(--site-line);
+    border-radius: var(--site-radius);
+    box-shadow: var(--site-shadow);
+    overflow: hidden;
+}
+
+.site-plans-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 18px 20px;
+    border-top: 1px solid var(--site-line);
+}
+
+.site-plans-row:first-child {
+    border-top: 0;
+}
+
+.site-plans-head {
+    display: none;
+}
+
+.site-plan-name strong {
+    display: block;
+    color: var(--site-primary);
+    font-size: 16px;
+}
+
+.site-plan-name em {
+    display: block;
+    font-style: normal;
+    color: var(--site-muted);
+    font-size: 14px;
+}
+
+.site-plan-spec-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.site-plan-spec-list li {
+    background: #f2f4f7;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 12.5px;
+    color: var(--site-neutral);
+}
+
+.site-plan-cost strong {
+    display: block;
+    color: var(--site-primary);
+    font-size: 16px;
+}
+
+.site-plan-cost em {
+    display: block;
+    font-style: normal;
+    color: var(--site-muted);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.site-plan-buy {
+    justify-self: start;
+}
+
+.site-btn-small {
+    padding: 8px 14px;
+    font-size: 14px;
+}
+
+.site-domains-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.site-domain-item {
+    background: var(--site-surface);
+    border: 1px solid var(--site-line);
+    border-radius: var(--site-radius);
+    padding: 20px;
+    box-shadow: var(--site-shadow);
+}
+
+.site-domain-provider {
+    margin: 0 0 6px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--site-muted);
+}
+
+.site-domain-name {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--site-primary);
+}
+
+.site-domain-price {
+    margin: 6px 0 0;
+    font-weight: 600;
+}
+
+.site-domain-renew {
+    margin: 2px 0 12px;
+    color: var(--site-muted);
+    font-size: 14px;
+}
+
+.site-host-closing {
+    max-width: 780px;
+    margin: 0;
+    color: var(--site-neutral);
+}
+
+@media (min-width: 720px) {
+    .site-domains-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 860px) {
+    .site-plans-row {
+        grid-template-columns: 1.1fr 1.5fr 1.2fr auto;
+        gap: 18px;
+        align-items: start;
+    }
+
+    .site-plans-head {
+        display: grid;
+        background: #fbfbfc;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--site-muted);
+        font-weight: 600;
+    }
+}
+
+.site-plan-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1px solid var(--site-line-strong);
+    border-radius: 999px;
+    color: var(--site-primary);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    background: var(--site-surface);
+}
+
+.site-plan-link:hover {
+    border-color: var(--site-primary);
+    background: #f7f4fb;
+}
+
+/* Keep the seven-item header on one line on wide screens. */
+.site-header-cta {
+    white-space: nowrap;
+}
+
+@media (min-width: 1080px) {
+    .site-nav {
+        gap: 14px;
+    }
+
+    .site-nav-link {
+        font-size: 13.5px;
+    }
+}
+
+.site-domain-item .site-service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* The CBS lockup is a wide wordmark: give it the width to stay legible at chip height. */
+.site-credential-logo-wide {
+    max-width: 176px;
+}
+
+@media (max-width: 719px) {
+    .site-credential-logo-wide {
+        max-width: 132px;
+    }
+}
+
+.site-credentials-light .site-credential-logo-wide {
+    max-width: 176px;
+}
+
+@media (max-width: 719px) {
+    .site-credentials-light .site-credential-logo-wide {
+        max-width: 132px;
+    }
+}
