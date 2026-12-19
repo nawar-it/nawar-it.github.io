@@ -1631,3 +1631,48 @@
     padding: 10px 16px;
     clip-path: none;
 }
+
+/* ---------- Credentials with vendor marks ---------- */
+
+.site-credential {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 54px;
+}
+.site-credential-logo {
+    flex: 0 0 auto;
+    height: 22px;
+    width: auto;
+    max-width: 96px;
+    object-fit: contain;
+    object-position: left center;
+}
+[dir="rtl"] .site-credential-logo {
+    object-position: right center;
+}
+.site-credential-name {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.site-credentials-light .site-credential-logo {
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 3px 6px;
+    height: 26px;
+    max-width: 108px;
+    box-sizing: content-box;
+}
+@media (max-width: 719px) {
+    .site-credential {
+        gap: 10px;
+    }
+    .site-credential-logo {
+        height: 20px;
+        max-width: 82px;
+    }
+    .site-credentials-light .site-credential-logo {
+        height: 24px;
+        max-width: 92px;
+    }
+}
