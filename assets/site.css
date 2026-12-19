@@ -8,6 +8,10 @@
     --site-primary-dark: #1e0e33;
     --site-secondary: #e65100;
     --site-secondary-dark: #cc4700;
+    /* AA-safe orange: 5.18:1 white-on-fill, 5.93:1 orange-on-white */
+    --site-secondary-fill: #c2410c;
+    --site-secondary-fill-dark: #a8380a;
+    --site-secondary-text: #b23c00;
     --site-success: #2e7d32;
     --site-neutral: #455a64;
     --site-bg: #f7f8fa;
@@ -85,7 +89,7 @@
     max-width: 680px;
 }
 .site-eyebrow {
-    color: var(--site-secondary);
+    color: var(--site-secondary-text);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -147,11 +151,11 @@
     box-shadow: 0 8px 18px rgba(45, 20, 75, 0.22);
 }
 .site-btn-accent {
-    background: var(--site-secondary);
+    background: var(--site-secondary-fill);
     color: #fff;
 }
 .site-btn-accent:hover {
-    background: var(--site-secondary-dark);
+    background: var(--site-secondary-fill-dark);
     transform: translateY(-1px);
     box-shadow: 0 8px 18px rgba(230, 81, 0, 0.26);
 }
@@ -253,7 +257,7 @@
 .site-nav-link {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
+    min-height: 44px;
     color: var(--site-neutral);
     font-size: 14px;
     font-weight: 500;
@@ -398,7 +402,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    min-height: 40px;
+    min-height: 44px;
     padding: 0 14px;
     border-radius: 999px;
     border: 1px solid var(--site-line-strong);
@@ -527,7 +531,7 @@
     margin-top: 2px;
 }
 .site-service-features .site-service-more {
-    color: var(--site-secondary);
+    color: var(--site-secondary-text);
     font-weight: 600;
     padding-left: 26px;
 }
@@ -558,7 +562,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: var(--site-secondary);
+    color: var(--site-secondary-text);
     font-size: 13px;
     font-weight: 600;
 }
@@ -706,11 +710,11 @@
 }
 .site-cta-band .site-btn-accent {
     background: #fff;
-    color: var(--site-secondary);
+    color: var(--site-secondary-text);
 }
 .site-cta-band .site-btn-accent:hover {
     background: #fff;
-    color: var(--site-secondary-dark);
+    color: #8f2f00;
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
 }
 
@@ -843,7 +847,7 @@
 }
 .site-faq-item summary::after {
     content: '+';
-    color: var(--site-secondary);
+    color: var(--site-secondary-text);
     font-size: 18px;
     font-weight: 600;
     line-height: 1;
@@ -1355,7 +1359,7 @@
     letter-spacing: -0.01em;
 }
 .site-portrait-title {
-    color: var(--site-secondary);
+    color: var(--site-secondary-text);
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -1504,7 +1508,7 @@
 }
 .site-lang:hover {
     border-color: var(--site-secondary);
-    color: var(--site-secondary);
+    color: var(--site-secondary-text);
 }
 
 /* ---------- Credentials ---------- */
@@ -2399,4 +2403,159 @@
     .site-cred-table-compact .site-cred-logo {
         height: 13px;
     }
+}
+
+/* ---------- Mobile header: one row plus drawer ---------- */
+
+.site-menu-btn {
+    display: none;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--site-line-strong);
+    border-radius: 10px;
+    background: var(--site-surface);
+    color: var(--site-primary);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.site-menu-btn:focus-visible {
+    outline: 2px solid var(--site-secondary);
+    outline-offset: 2px;
+}
+.site-menu-bars,
+.site-menu-bars::before,
+.site-menu-bars::after {
+    display: block;
+    width: 16px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    content: '';
+}
+.site-menu-bars {
+    position: relative;
+}
+.site-menu-bars::before,
+.site-menu-bars::after {
+    position: absolute;
+    left: 0;
+}
+.site-menu-bars::before {
+    top: -5px;
+}
+.site-menu-bars::after {
+    top: 5px;
+}
+.site-menu {
+    display: none;
+    border-top: 1px solid var(--site-line);
+    background: #fff;
+    padding: 6px 16px 14px;
+}
+.site-menu.is-open {
+    display: block;
+}
+.site-menu-nav {
+    display: flex;
+    flex-direction: column;
+}
+.site-menu-link {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 0 2px;
+    border-bottom: 1px solid var(--site-line);
+    color: var(--site-neutral);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+}
+.site-menu-link[aria-current='page'] {
+    color: var(--site-primary);
+    font-weight: 600;
+}
+.site-menu-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+}
+
+/* ---------- Arabic numerals stay LTR ---------- */
+
+[dir='rtl'] .site-fact-value,
+[dir='rtl'] .site-slide-stat-value,
+[dir='rtl'] .site-service-meta,
+[dir='rtl'] .site-service-price,
+[dir='rtl'] .site-detail-meta-value,
+[dir='rtl'] .site-plan-amount,
+[dir='rtl'] .site-side-price,
+[dir='rtl'] .site-price,
+[dir='rtl'] .site-crumb-current {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+@media (max-width: 767px) {
+    .site-header-inner {
+        flex-wrap: nowrap;
+        padding: 8px 16px;
+        gap: 10px;
+        min-height: 60px;
+    }
+    .site-header .site-nav {
+        display: none;
+    }
+    .site-header .site-lang {
+        display: none;
+    }
+    .site-menu-btn {
+        display: inline-flex;
+    }
+    .site-header-cta {
+        min-height: 44px;
+    }
+    .site-brand-line {
+        display: none;
+    }
+    .site-hero {
+        padding: 26px 18px 30px;
+    }
+    .site-hero-panel {
+        display: none;
+    }
+    .site-hero-sub {
+        margin-top: 12px;
+    }
+    .site-hero-actions {
+        margin-top: 18px;
+    }
+}
+
+@media (min-width: 768px) {
+    .site-menu {
+        display: none !important;
+    }
+}
+
+@media (max-width: 719px) {
+    .site-input,
+    .site-textarea,
+    .site-select,
+    .site-form input,
+    .site-form textarea,
+    .site-form select {
+        font-size: 16px;
+    }
+}
+
+.site-home-more {
+    margin: 26px 0 0;
+    text-align: center;
 }

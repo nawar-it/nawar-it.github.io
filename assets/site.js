@@ -300,3 +300,32 @@
         start();
     });
 })();
+
+/* Mobile header drawer */
+(function () {
+    var toggle = document.querySelector('[data-site-menu-toggle]');
+    var menu = document.getElementById('site-menu');
+    if (!toggle || !menu) return;
+
+    function setOpen(open) {
+        menu.hidden = !open;
+        menu.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    toggle.addEventListener('click', function () {
+        setOpen(menu.hidden);
+    });
+    menu.addEventListener('click', function (event) {
+        if (event.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !menu.hidden) {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+    window.addEventListener('resize', function () {
+        if (window.innerWidth >= 768 && !menu.hidden) setOpen(false);
+    });
+})();
