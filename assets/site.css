@@ -3843,3 +3843,6 @@ summary:focus-visible {
 .site-section--banner .site-banner { margin-inline: -20px; margin-bottom: 34px; }
 .site-section--banner:has(> .site-banner:only-child) { padding-bottom: 0; }
 .site-section--banner:has(> .site-banner:only-child) .site-banner { margin-bottom: 0; }
+.site-banner-eyebrow a,
+.site-banner-eyebrow a:visited { color: rgba(255, 255, 255, 0.6); text-decoration: none; }
+.site-banner-eyebrow a:hover { color: #ffffff; }
