@@ -3597,3 +3597,86 @@ summary:focus-visible {
         gap: 4px 16px;
     }
 }
+
+/* Drawer: grouped links read as a list, not as raw anchors */
+.site-menu-nav a,
+.site-menu-parent,
+.site-menu-child {
+    display: block;
+    padding: 9px 0;
+    color: var(--site-primary);
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 0;
+}
+.site-menu-nav .site-menu-parent {
+    font-weight: 600;
+    font-size: 16px;
+}
+.site-menu-nav .site-menu-child {
+    padding: 7px 0;
+    padding-inline-start: 16px;
+    font-size: 14.5px;
+    color: var(--site-secondary-text);
+    font-weight: 400;
+}
+.site-menu-nav .site-menu-child:hover {
+    color: #B84300;
+}
+.site-menu-group {
+    gap: 0;
+    padding: 6px 0 10px;
+}
+
+/* Seven grouped entries plus the quote button need room: inline nav from 1200, drawer below */
+@media (min-width: 768px) and (max-width: 1199px) {
+    .site-header .site-nav {
+        display: none;
+    }
+    .site-header .site-menu-btn {
+        display: inline-flex;
+    }
+}
+@media (min-width: 1200px) {
+    .site-header .site-nav {
+        display: flex;
+        gap: 4px 14px;
+        flex-wrap: nowrap;
+    }
+    .site-header .site-nav-link {
+        font-size: 12.5px;
+        white-space: nowrap;
+    }
+    .site-header .site-header-inner {
+        flex-wrap: nowrap;
+    }
+}
+
+@media (min-width: 1200px) {
+    .site-header .site-nav {
+        gap: 4px 12px;
+    }
+    .site-header .site-nav-link {
+        font-size: 12px;
+    }
+}
+.site-menu-nav a,
+.site-menu-nav .site-menu-parent,
+.site-menu-nav .site-menu-child {
+    text-decoration: none !important;
+    border-bottom: 0 !important;
+}
+
+/* Room for seven grouped entries at 1280: no chevrons, tighter type */
+@media (min-width: 1200px) and (max-width: 1399px) {
+    .site-header .site-nav-parent::after {
+        display: none;
+    }
+    .site-header .site-nav-link {
+        font-size: 11.5px;
+    }
+    .site-header .site-nav {
+        gap: 4px 11px;
+    }
+}
