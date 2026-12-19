@@ -2559,3 +2559,12 @@
     margin: 26px 0 0;
     text-align: center;
 }
+
+@media (max-width: 767px) {
+    .site-hero-slide {
+        padding: 24px 18px 28px;
+    }
+    .site-hero-slide[aria-hidden='true'] {
+        display: none;
+    }
+}
