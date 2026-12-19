@@ -1,0 +1,27 @@
+/* Static build only: the page owns the whole viewport instead of sitting inside the File viewer card. */
+html,
+body {
+    margin: 0;
+    background: #f7f8fa;
+}
+body {
+    font-family: var(--ds-font-text);
+    color: #202124;
+    -webkit-text-size-adjust: 100%;
+}
+.file-card.file-card {
+    max-width: 1160px;
+    margin: 0 auto;
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 100vh;
+}
+[hidden] {
+    display: none !important;
+}
+.site-skip {
+    position: absolute;
+}
+.site-skip:focus {
+    left: 0;
+}
