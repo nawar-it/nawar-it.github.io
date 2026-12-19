@@ -3961,3 +3961,11 @@ summary:focus-visible {
     .site-header-cta { padding: 10px 14px; font-size: 13.5px; }
     .site-lang { font-size: 12.5px; padding-left: 12px; }
 }
+@media (min-width: 1200px) and (max-width: 1399px) {
+    .site-header .site-nav { gap: 4px 7px !important; }
+    .site-header .site-nav-link { font-size: 11px !important; }
+    .site-header-cta { padding: 10px 12px !important; font-size: 13px !important; }
+    .site-brand-name { font-size: 15px !important; }
+    .site-brand-sub { font-size: 7.5px !important; }
+    .site-lang { font-size: 12px !important; padding-left: 10px !important; }
+}
