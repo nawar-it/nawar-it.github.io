@@ -1481,3 +1481,153 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
+
+/* ---------- Language switch ---------- */
+
+.site-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+.site-lang {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 14px;
+    border: 1px solid var(--site-line);
+    border-radius: 999px;
+    color: var(--site-primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.site-lang:hover {
+    border-color: var(--site-secondary);
+    color: var(--site-secondary);
+}
+
+/* ---------- Credentials ---------- */
+
+.site-credentials {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+.site-credential {
+    background: var(--site-surface);
+    border: 1px solid var(--site-line);
+    border-radius: 12px;
+    padding: 11px 16px;
+    color: var(--site-text);
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+.site-credentials-band {
+    background: var(--site-primary);
+    padding: 48px 20px;
+}
+.site-credentials-head {
+    max-width: 760px;
+    margin: 0 auto 24px;
+    text-align: center;
+}
+.site-credentials-light .site-credential {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+@media (min-width: 720px) {
+    .site-credentials {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+@media (min-width: 900px) {
+    .site-credentials-band {
+        padding: 64px 36px;
+    }
+    .site-credentials {
+        max-width: 1120px;
+        margin: 0 auto;
+    }
+}
+
+/* ---------- Article header image ---------- */
+
+.site-article-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 20px;
+}
+.site-article-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    border: 1px solid var(--site-line);
+    box-shadow: var(--site-shadow);
+}
+@media (min-width: 900px) {
+    .site-article-layout {
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 40px;
+        align-items: start;
+    }
+}
+
+/* ---------- Arabic / RTL ---------- */
+
+.site-root-ar {
+    font-family: "Segoe UI", "Noto Naskh Arabic", "Tahoma", "Arial", sans-serif;
+}
+[dir="rtl"] .site-support-line {
+    padding-left: 0;
+    padding-right: 12px;
+    border-left: 0;
+    border-right: 2px solid var(--site-secondary);
+}
+[dir="rtl"] .site-service-cta svg,
+[dir="rtl"] .site-article-more svg,
+[dir="rtl"] .site-side-back svg,
+[dir="rtl"] .site-about-actions .site-btn svg {
+    transform: scaleX(-1);
+}
+[dir="rtl"] .site-hero-title,
+[dir="rtl"] .site-h1,
+[dir="rtl"] .site-h2,
+[dir="rtl"] .site-h3 {
+    letter-spacing: 0;
+}
+[dir="rtl"] .site-eyebrow,
+[dir="rtl"] .site-portrait-title {
+    letter-spacing: 0;
+}
+[dir="rtl"] .site-hero-title {
+    line-height: 1.45;
+}
+[dir="rtl"] .site-detail-media,
+[dir="rtl"] .site-article-media {
+    order: -1;
+}
+
+/* The skip link sits off-canvas with a physical left offset, which in RTL adds 9999px
+   of scrollable overflow and opens the page on empty space. Clip it instead. */
+[dir="rtl"] .site-skip {
+    left: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+[dir="rtl"] .site-skip:focus {
+    left: 0;
+    width: auto;
+    height: auto;
+    padding: 10px 16px;
+    clip-path: none;
+}
