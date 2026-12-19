@@ -3969,3 +3969,30 @@ summary:focus-visible {
     .site-brand-sub { font-size: 7.5px !important; }
     .site-lang { font-size: 12px !important; padding-left: 10px !important; }
 }
+
+/* ---------- Owner's licence banner on the home page ---------- */
+.site-home-banner {
+    padding: 38px 20px 0;
+}
+.site-home-banner-link {
+    display: block;
+    max-width: 1160px;
+    margin: 0 auto;
+    text-decoration: none;
+}
+.site-home-banner-link img {
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+@media (hover: hover) {
+    .site-home-banner-link:hover img {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 40px rgba(24, 8, 46, .28);
+    }
+}
+@media (max-width: 767px) {
+    .site-home-banner { padding: 26px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .site-home-banner-link img { transition: none; }
+    .site-home-banner-link:hover img { transform: none; }
+}
