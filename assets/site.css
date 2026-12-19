@@ -3226,3 +3226,36 @@ summary:focus-visible {
         max-width: 22ch;
     }
 }
+
+/* Sora runs wider than the system stack: keep the header on one row */
+@media (min-width: 768px) {
+    .site-brand-name {
+        font-size: 15px;
+    }
+    .site-brand-line {
+        font-size: 10.5px;
+    }
+    .site-nav {
+        gap: 2px 13px;
+    }
+    .site-nav-link {
+        font-size: 13px;
+    }
+}
+@media (min-width: 1080px) {
+    .site-nav {
+        gap: 4px 15px;
+    }
+    .site-nav-link {
+        font-size: 13.5px;
+    }
+}
+/* Two clean lines at desktop, three at mobile, never an orphan */
+.site-hero-static .site-hero-title {
+    max-width: 26ch;
+}
+@media (max-width: 767px) {
+    .site-hero-static .site-hero-title {
+        max-width: 24ch;
+    }
+}
