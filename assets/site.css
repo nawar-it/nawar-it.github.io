@@ -3244,10 +3244,15 @@ summary:focus-visible {
 }
 @media (min-width: 1080px) {
     .site-nav {
-        gap: 4px 15px;
+        gap: 4px 12px;
+        flex-wrap: nowrap;
     }
     .site-nav-link {
-        font-size: 13.5px;
+        font-size: 12.5px;
+        white-space: nowrap;
+    }
+    .site-brand-line {
+        white-space: nowrap;
     }
 }
 /* Two clean lines at desktop, three at mobile, never an orphan */
