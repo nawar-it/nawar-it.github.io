@@ -2512,7 +2512,7 @@
     .site-header .site-nav {
         display: none;
     }
-    .site-header .site-lang {
+    .site-header-inner .site-lang {
         display: none;
     }
     .site-menu-btn {
