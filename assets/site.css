@@ -2840,3 +2840,208 @@
     grid-column: 1 / -1;
     padding: 4px 0 2px;
 }
+
+/* ============================================================
+   Design pass: one type scale, an 8px rhythm, quieter surfaces
+   ============================================================ */
+
+.site-root {
+    --fs-display: clamp(34px, 5vw, 54px);
+    --fs-title: clamp(26px, 3.4vw, 40px);
+    --fs-h2: clamp(23px, 2.6vw, 30px);
+    --fs-lead: clamp(16px, 1.4vw, 17.5px);
+    --fs-body: 15.5px;
+    --sp-section: 76px;
+    --radius-card: 16px;
+    --shadow-card: 0 1px 2px rgba(20, 10, 40, 0.05);
+    --shadow-card-hover: 0 12px 28px rgba(20, 10, 40, 0.09);
+}
+
+/* Type */
+.site-h1 {
+    font-size: var(--fs-title);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+}
+.site-h2 {
+    font-size: var(--fs-h2);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+.site-lead {
+    font-size: var(--fs-lead);
+    line-height: 1.7;
+    max-width: 640px;
+}
+.site-eyebrow {
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    margin-bottom: 12px;
+}
+.site-block p,
+.site-plan-card-list,
+.site-price-table td {
+    font-size: var(--fs-body);
+    line-height: 1.7;
+}
+
+/* Space */
+.site-section {
+    padding: var(--sp-section) 20px;
+}
+.site-section-head {
+    margin-bottom: 34px;
+}
+
+/* Hero */
+.site-hero-slide {
+    padding: 80px 20px 88px;
+}
+.site-hero-title {
+    font-size: var(--fs-display);
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+    max-width: 660px;
+}
+.site-hero-sub {
+    font-size: var(--fs-lead);
+    line-height: 1.68;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 18px;
+    max-width: 600px;
+}
+.site-hero-actions {
+    gap: 12px;
+    margin-top: 30px;
+}
+.site-hero .site-btn-ghost {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #fff;
+}
+.site-hero .site-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.65);
+}
+
+/* Buttons */
+.site-btn {
+    min-height: 48px;
+    padding: 0 22px;
+    font-size: 15px;
+    border-radius: 11px;
+    transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease,
+        transform 0.18s ease, color 0.18s ease;
+}
+.site-btn-primary:hover,
+.site-btn-accent:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(20, 10, 40, 0.16);
+}
+
+/* Cards */
+.site-service-card,
+.site-plan-card,
+.site-domain-search,
+.site-price-table {
+    border-radius: var(--radius-card);
+    border-color: rgba(45, 20, 75, 0.09);
+    box-shadow: var(--shadow-card);
+}
+.site-service-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: rgba(45, 20, 75, 0.16);
+}
+.site-plan-card {
+    padding: 24px;
+    gap: 14px;
+}
+.site-plan-card-price {
+    font-size: 32px;
+    letter-spacing: -0.02em;
+}
+
+/* Facts band */
+.site-facts-inner {
+    padding: 26px 20px;
+    gap: 22px;
+}
+.site-fact-value {
+    font-size: 27px;
+    letter-spacing: -0.025em;
+}
+.site-fact-label {
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    color: var(--site-muted);
+}
+
+/* Footer */
+.site-footer {
+    padding-top: 8px;
+}
+.site-footer-inner {
+    gap: 30px;
+    padding: 52px 20px 30px;
+}
+.site-footer-marks {
+    width: 100%;
+    flex: 1 1 100%;
+    gap: 12px;
+}
+.site-footer-link {
+    font-size: 14px;
+    transition: color 0.15s ease;
+}
+.site-footer-link:hover {
+    color: #fff;
+}
+
+/* Focus and edges */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--site-secondary);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+.site-input,
+.site-select,
+.site-textarea {
+    border-radius: 10px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.site-input:focus,
+.site-select:focus,
+.site-textarea:focus {
+    box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.14);
+}
+
+@media (max-width: 767px) {
+    .site-root {
+        --sp-section: 46px;
+    }
+    .site-hero-slide {
+        padding: 30px 18px 34px;
+    }
+    .site-section {
+        padding: var(--sp-section) 18px;
+    }
+    .site-facts-inner {
+        padding: 20px 18px;
+        gap: 18px;
+    }
+    .site-fact-value {
+        font-size: 23px;
+    }
+    .site-btn {
+        min-height: 50px;
+    }
+    .site-footer-inner {
+        padding: 40px 18px 26px;
+    }
+}
