@@ -5464,3 +5464,22 @@ summary:focus-visible {
     max-height: 28px;
     max-width: 132px;
 }
+
+/* Real product box shots, where the vendor publishes one, float on the card band */
+.site-store-art-box {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    height: 104px;
+    width: auto;
+    max-width: 42%;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+}
+.site-store-card .site-store-art-mark.has-logo {
+    margin-right: 46%;
+}
+@media (max-width: 560px) {
+    .site-store-art-box { height: 84px; top: 10px; right: 12px; }
+    .site-store-card .site-store-art-mark.has-logo { margin-right: 42%; }
+}
