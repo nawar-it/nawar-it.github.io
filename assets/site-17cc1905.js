@@ -1,0 +1,807 @@
+/* Nawar IT Solutions - static site behaviour.
+   The pages are pre-rendered HTML; this file adds the interactive parts: the mobile menu,
+   the service category filters, the layered hero, the supplier comparison, the managed plan
+   anchors and the request form. Nothing here needs a framework. */
+(function () {
+    'use strict';
+
+    var site = window.NAWAR_SITE || { email: '', whatsappDigits: '' };
+
+    /* ---------- category filters ---------- */
+
+    Array.prototype.forEach.call(document.querySelectorAll('.site-filters'), function (group) {
+        var scope = group.parentNode;
+        var grid = scope.querySelector('.site-grid');
+        var counter = scope.querySelector('.site-result-count');
+        var chips = Array.prototype.slice.call(group.querySelectorAll('.site-chip'));
+        var cards = grid ? Array.prototype.slice.call(grid.querySelectorAll('.site-service-card')) : [];
+        var total = cards.length;
+
+        chips.forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                var category = chip.getAttribute('data-category') || 'all';
+                chips.forEach(function (other) {
+                    var active = other === chip;
+                    other.classList.toggle('is-active', active);
+                    other.setAttribute('aria-pressed', active ? 'true' : 'false');
+                });
+                var shown = 0;
+                cards.forEach(function (card) {
+                    var match = category === 'all' || card.getAttribute('data-category') === category;
+                    if (match) {
+                        card.removeAttribute('hidden');
+                        shown += 1;
+                    } else {
+                        card.setAttribute('hidden', '');
+                    }
+                });
+            if (counter) {
+                    var label = chip.getAttribute('data-label') || '';
+                    counter.textContent =
+                        'Showing ' + shown + ' of ' + total + ' services' +
+                        (category === 'all' ? '' : ' in ' + label);
+                }
+            });
+        });
+    });
+
+    /* ---------- request form ---------- */
+
+    var section = document.getElementById('request');
+    if (!section) return;
+
+    var initialMarkup = section.innerHTML;
+    var contactButtons = Array.prototype.slice.call(section.querySelectorAll('.site-choice'));
+
+    contactButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            contactButtons.forEach(function (other) {
+                var active = other === button;
+                other.classList.toggle('is-active', active);
+                other.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+        });
+    });
+
+    function escapeHtml(value) {
+        return String(value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function field(name) {
+        return section.querySelector('[name="' + name + '"]');
+    }
+
+    function clearError(input) {
+        if (!input) return;
+        input.removeAttribute('aria-invalid');
+        var next = input.parentNode.querySelector('.site-error');
+        if (next) next.parentNode.removeChild(next);
+    }
+
+    function showError(input, message) {
+        if (!input) return;
+        input.setAttribute('aria-invalid', 'true');
+        var existing = input.parentNode.querySelector('.site-error');
+        if (existing) existing.parentNode.removeChild(existing);
+        var span = document.createElement('span');
+        span.className = 'site-error';
+        span.textContent = message;
+        input.parentNode.appendChild(span);
+    }
+
+    Array.prototype.forEach.call(section.querySelectorAll('.site-input'), function (input) {
+        input.addEventListener('input', function () {
+            clearError(input);
+        });
+        input.addEventListener('change', function () {
+            clearError(input);
+        });
+    });
+
+    function serviceLabel() {
+        var select = field('service');
+        if (!select) return '';
+        if (select.tagName === 'SELECT') {
+            var option = select.options[select.selectedIndex];
+            return option && select.value ? option.textContent.trim() : '';
+        }
+        return select.value.trim();
+    }
+
+    function activeMethod() {
+        var active = section.querySelector('.site-choice.is-active');
+        return active ? active.textContent.trim() : '';
+    }
+
+    function buildMessage(values) {
+        return 'Service: ' + values.service + '\n' +
+            'Name: ' + values.name + '\n' +
+            'Email: ' + values.email + '\n' +
+            'Company: ' + (values.company || 'Not provided') + '\n' +
+            'Preferred contact: ' + values.method + '\n\n' +
+            'Project details:\n' + values.details;
+    }
+
+    function submit() {
+        var nameInput = field('name');
+        var emailInput = field('email');
+        var companyInput = field('company');
+        var serviceInput = field('service');
+        var detailsInput = field('details');
+
+        var values = {
+            name: nameInput ? nameInput.value.trim() : '',
+            email: emailInput ? emailInput.value.trim() : '',
+            company: companyInput ? companyInput.value.trim() : '',
+            service: serviceLabel(),
+            details: detailsInput ? detailsInput.value.trim() : '',
+            method: activeMethod()
+        };
+
+        var ok = true;
+        if (!values.name) {
+            showError(nameInput, 'Enter your name.');
+            ok = false;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
+            showError(emailInput, 'Enter a valid email address.');
+            ok = false;
+        }
+        if (!values.service) {
+            showError(serviceInput, 'Choose the service you need.');
+            ok = false;
+        }
+        if (values.details.length < 10) {
+            showError(detailsInput, 'Add a few lines about the server or project.');
+            ok = false;
+        }
+        if (!ok) return;
+
+        var message = buildMessage(values);
+        var subject = 'Service request: ' + values.service.split(' — ')[0];
+        var rows = [
+            ['Service', values.service],
+            ['Name', values.name],
+            ['Email', values.email]
+        ];
+        if (values.company) rows.push(['Company', values.company]);
+        rows.push(['Preferred contact', values.method]);
+        rows.push(['Project details', values.details]);
+
+        var summary = rows.map(function (row) {
+            var valueClass = row[0] === 'Project details' ? ' class="site-summary-details"' : '';
+            return '<div><dt>' + escapeHtml(row[0]) + '</dt><dd' + valueClass + '>' +
+                escapeHtml(row[1]) + '</dd></div>';
+        }).join('');
+
+        section.innerHTML =
+            '<h2 class="site-h3" id="site-request-sent">Your request is ready to send</h2>' +
+            '<p class="site-form-intro">This page cannot send messages by itself. Use WhatsApp or email below and the whole request arrives as written.</p>' +
+            '<dl class="site-summary">' + summary + '</dl>' +
+            '<div class="site-form-actions">' +
+            '<a class="site-btn site-btn-accent" target="_blank" rel="noreferrer" href="https://wa.me/' +
+            encodeURIComponent(site.whatsappDigits) + '?text=' + encodeURIComponent(message) + '">Send on WhatsApp</a>' +
+            '<a class="site-btn site-btn-primary" href="mailto:' + encodeURIComponent(site.email) +
+            '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message) + '">Send by email</a>' +
+            '<button type="button" class="site-btn site-btn-ghost" data-edit-request>Edit request</button>' +
+            '</div>';
+
+        var edit = section.querySelector('[data-edit-request]');
+        if (edit) {
+            edit.addEventListener('click', function () {
+                section.innerHTML = initialMarkup;
+                bindForm();
+            });
+        }
+    }
+
+    function bindForm() {
+        contactButtons = Array.prototype.slice.call(section.querySelectorAll('.site-choice'));
+        contactButtons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                contactButtons.forEach(function (other) {
+                    var active = other === button;
+                    other.classList.toggle('is-active', active);
+                    other.setAttribute('aria-pressed', active ? 'true' : 'false');
+                });
+            });
+        });
+        Array.prototype.forEach.call(section.querySelectorAll('.site-input'), function (input) {
+            input.addEventListener('input', function () {
+                clearError(input);
+            });
+            input.addEventListener('change', function () {
+                clearError(input);
+            });
+        });
+        var send = section.querySelector('[data-send-request]');
+        if (send) send.addEventListener('click', submit);
+    }
+
+    var sendButton = section.querySelector('[data-send-request]');
+    if (sendButton) sendButton.addEventListener('click', submit);
+
+
+})();
+
+/* ---------- home hero slider ---------- */
+(function () {
+    'use strict';
+
+    var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+    Array.prototype.forEach.call(document.querySelectorAll('.site-hero-slider'), function (root) {
+        var slides = Array.prototype.slice.call(root.querySelectorAll('.site-hero-slide'));
+        if (slides.length < 2) return;
+
+        var dots = Array.prototype.slice.call(root.querySelectorAll('[data-hero-dot]'));
+        var prev = root.querySelector('[data-hero-prev]');
+        var next = root.querySelector('[data-hero-next]');
+        var rtl = !!root.closest('[dir="rtl"]');
+        var index = 0;
+        var timer = null;
+        var hovering = false;
+
+        function show(value) {
+            index = ((value % slides.length) + slides.length) % slides.length;
+            slides.forEach(function (slide, i) {
+                var active = i === index;
+                slide.classList.toggle('is-active', active);
+                if (active) {
+                    slide.removeAttribute('aria-hidden');
+                } else {
+                    slide.setAttribute('aria-hidden', 'true');
+                }
+            });
+            dots.forEach(function (dot, i) {
+                dot.classList.toggle('is-active', i === index);
+                if (i === index) {
+                    dot.setAttribute('aria-current', 'true');
+                } else {
+                    dot.removeAttribute('aria-current');
+                }
+            });
+        }
+
+        function stop() {
+            if (timer) {
+                window.clearInterval(timer);
+                timer = null;
+            }
+        }
+
+        function start() {
+            stop();
+            if (reduce && reduce.matches) return;
+            timer = window.setInterval(function () {
+                if (document.visibilityState === 'hidden') return;
+                show(index + 1);
+            }, 6000);
+        }
+
+        if (prev) prev.addEventListener('click', function () { show(index - 1); });
+        if (next) next.addEventListener('click', function () { show(index + 1); });
+        dots.forEach(function (dot) {
+            dot.addEventListener('click', function () {
+                show(parseInt(dot.getAttribute('data-hero-dot'), 10) || 0);
+            });
+        });
+
+        root.addEventListener('mouseenter', function () { hovering = true; stop(); });
+        root.addEventListener('mouseleave', function () { hovering = false; start(); });
+        root.addEventListener('focusin', stop);
+        root.addEventListener('focusout', function () { if (!hovering) start(); });
+        root.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowRight') show(rtl ? index - 1 : index + 1);
+            if (event.key === 'ArrowLeft') show(rtl ? index + 1 : index - 1);
+        });
+
+        show(0);
+        start();
+    });
+
+})();
+
+/* ---------- layered hero and supplier comparison ----------
+   Their own block: the form code above returns early on pages without a request form. */
+(function () {
+    'use strict';
+
+    /* ---------- layered hero: rotation, progress, manual navigation ---------- */
+
+    Array.prototype.forEach.call(document.querySelectorAll('.site-lhero'), function (hero) {
+        var slides = Array.prototype.slice.call(hero.querySelectorAll('.site-lhero-slide'));
+        var bars = Array.prototype.slice.call(hero.querySelectorAll('.site-lhero-bar'));
+        var arrows = Array.prototype.slice.call(hero.querySelectorAll('.site-lhero-arrow'));
+        if (slides.length < 2) return;
+
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+        var duration = 7000;
+        var index = 0;
+        var paused = false;
+        var timer = null;
+
+        function render() {
+            slides.forEach(function (slide, i) {
+                var active = i === index;
+                slide.classList.toggle('is-active', active);
+                if (active) slide.removeAttribute('aria-hidden');
+                else slide.setAttribute('aria-hidden', 'true');
+                Array.prototype.forEach.call(slide.querySelectorAll('a'), function (link) {
+                    if (active) link.removeAttribute('tabindex');
+                    else link.setAttribute('tabindex', '-1');
+                });
+            });
+            bars.forEach(function (bar, i) {
+                var active = i === index;
+                bar.classList.toggle('is-active', active);
+                if (active) bar.setAttribute('aria-current', 'true');
+                else bar.removeAttribute('aria-current');
+                var fill = bar.querySelector('.site-lhero-bar-fill');
+                if (fill) {
+                    fill.style.animation = 'none';
+                    void fill.offsetWidth;
+                    fill.style.animation = '';
+                }
+            });
+            hero.setAttribute('data-slide', (slides[index].querySelector('.site-lhero-title') || {}).textContent || String(index));
+        }
+
+        function stop() {
+            if (timer) window.clearTimeout(timer);
+            timer = null;
+        }
+
+        function schedule() {
+            stop();
+            if (paused || (reduce && reduce.matches) || document.visibilityState === 'hidden') return;
+            timer = window.setTimeout(function () {
+                go(index + 1);
+            }, duration);
+        }
+
+        function go(next) {
+            index = ((next % slides.length) + slides.length) % slides.length;
+            render();
+            schedule();
+        }
+
+        function setPaused(value) {
+            paused = value;
+            hero.classList.toggle('is-paused', paused);
+            if (paused) stop();
+            else schedule();
+        }
+
+        bars.forEach(function (bar, i) {
+            bar.addEventListener('click', function () {
+                go(i);
+            });
+        });
+        if (arrows.length >= 2) {
+            arrows[0].addEventListener('click', function () {
+                go(index - 1);
+            });
+            arrows[1].addEventListener('click', function () {
+                go(index + 1);
+            });
+        }
+        hero.addEventListener('mouseenter', function () {
+            setPaused(true);
+        });
+        hero.addEventListener('mouseleave', function () {
+            setPaused(false);
+        });
+        hero.addEventListener('focusin', function () {
+            setPaused(true);
+        });
+        hero.addEventListener('focusout', function () {
+            setPaused(false);
+        });
+        hero.addEventListener('keydown', function (event) {
+            var rtl = document.documentElement.getAttribute('dir') === 'rtl';
+            if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                go(rtl ? index - 1 : index + 1);
+            } else if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                go(rtl ? index + 1 : index - 1);
+            }
+        });
+
+        render();
+        schedule();
+    });
+
+    /* ---------- supplier comparison: filters, counts, detail panels ---------- */
+
+    Array.prototype.forEach.call(document.querySelectorAll('.site-sup'), function (root) {
+        var category = root.querySelector('[data-sup-select="category"]');
+        var brand = root.querySelector('[data-sup-select="brand"]');
+        var toggles = Array.prototype.slice.call(root.querySelectorAll('[data-sup-toggle]'));
+        var reset = root.querySelector('[data-sup-reset]');
+        var counter = root.querySelector('[data-sup-count]');
+        var empty = root.querySelector('[data-sup-empty]');
+        var tableRows = Array.prototype.slice.call(root.querySelectorAll('tr[data-category]'));
+        var cards = Array.prototype.slice.call(root.querySelectorAll('.site-sup-card'));
+        var records = tableRows.concat(cards);
+        if (!records.length) return;
+        /* the table and the card list carry the same records, so the count follows one of them */
+        var total = tableRows.length || cards.length;
+
+        function on(id) {
+            var found = root.querySelector('[data-sup-toggle="' + id + '"]');
+            return !!(found && found.classList.contains('is-on'));
+        }
+
+        function apply() {
+            var wantedCategory = category ? category.value : '';
+            var wantedBrand = brand ? brand.value : '';
+            var activeToggles = toggles.filter(function (toggle) {
+                return toggle.classList.contains('is-on');
+            });
+            var shown = 0;
+
+            records.forEach(function (record) {
+                var categories = (record.getAttribute('data-category') || '').split('|');
+                var brands = (record.getAttribute('data-brands') || '').split('|');
+                var verified = ' ' + (record.getAttribute('data-verified') || '') + ' ';
+                var match = true;
+                if (wantedCategory && categories.indexOf(wantedCategory) === -1) match = false;
+                if (wantedBrand && brands.indexOf(wantedBrand) === -1) match = false;
+                activeToggles.forEach(function (toggle) {
+                    var id = toggle.getAttribute('data-sup-toggle');
+                    if (verified.indexOf(' ' + id + ' ') === -1) match = false;
+                });
+                if (match) {
+                    record.removeAttribute('hidden');
+                } else {
+                    record.setAttribute('hidden', '');
+                    var detail = record.nextElementSibling;
+                    if (detail && detail.hasAttribute('data-detail')) detail.setAttribute('hidden', '');
+                    var cardDetail = record.querySelector('[data-detail]');
+                    if (cardDetail) cardDetail.setAttribute('hidden', '');
+                }
+            });
+
+            shown = (tableRows.length ? tableRows : cards).filter(function (record) {
+                return !record.hasAttribute('hidden');
+            }).length;
+
+            if (counter) {
+                var template = counter.getAttribute('data-template') || 'Showing {shown} of {total} records';
+                var text = template.replace('{shown}', String(shown)).replace('{total}', String(total));
+                var note = counter.querySelector('.site-sup-count-note');
+                var first = counter.firstChild;
+                if (first && first.nodeType === 3) first.nodeValue = text;
+                else counter.insertBefore(document.createTextNode(text), counter.firstChild);
+                if (note) {
+                    var active = (wantedCategory ? 1 : 0) + (wantedBrand ? 1 : 0) + activeToggles.length;
+                    note.textContent = active ? (document.documentElement.getAttribute('lang') === 'ar' ? active + ' عوامل تصفية مفعّلة' : active + ' filters on') : '';
+                    note.hidden = !active;
+                }
+            }
+            if (empty) {
+                if (shown) empty.setAttribute('hidden', '');
+                else empty.removeAttribute('hidden');
+            }
+            if (reset) {
+                var any = !!(wantedCategory || wantedBrand || activeToggles.length);
+                if (any) reset.removeAttribute('hidden');
+                else reset.setAttribute('hidden', '');
+            }
+        }
+
+        toggles.forEach(function (toggle) {
+            toggle.addEventListener('click', function () {
+                var active = !toggle.classList.contains('is-on');
+                toggle.classList.toggle('is-on', active);
+                toggle.setAttribute('aria-pressed', active ? 'true' : 'false');
+                apply();
+            });
+        });
+        if (category) category.addEventListener('change', apply);
+        if (brand) brand.addEventListener('change', apply);
+        if (reset) {
+            reset.addEventListener('click', function () {
+                if (category) category.value = '';
+                if (brand) brand.value = '';
+                toggles.forEach(function (toggle) {
+                    toggle.classList.remove('is-on');
+                    toggle.setAttribute('aria-pressed', 'false');
+                });
+                apply();
+            });
+        }
+
+        /* Detail panels: the row and the card each keep theirs in the page, hidden until asked. */
+        Array.prototype.forEach.call(root.querySelectorAll('[aria-expanded]'), function (button) {
+            button.addEventListener('click', function () {
+                var expanded = button.getAttribute('aria-expanded') === 'true';
+                button.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+                var scope = button.closest('tr') || button.closest('.site-sup-card');
+                if (!scope) return;
+                var panel = scope.querySelector('[data-detail]') || scope.nextElementSibling;
+                if (panel && panel.hasAttribute('data-detail')) {
+                    if (expanded) panel.setAttribute('hidden', '');
+                    else panel.removeAttribute('hidden');
+                }
+            });
+        });
+
+        apply();
+    });
+
+
+    /* ---------- licence catalogue: search and filters ---------- */
+
+    Array.prototype.forEach.call(document.querySelectorAll('.site-store'), function (root) {
+        var search = root.querySelector('[data-store-search]');
+        var brand = root.querySelector('[data-store-brand]');
+        var chips = Array.prototype.slice.call(root.querySelectorAll('[data-store-chip]'));
+        var cards = Array.prototype.slice.call(root.querySelectorAll('[data-store-card]'));
+        var counter = root.querySelector('[data-store-count]');
+        var empty = root.querySelector('[data-store-empty]');
+        if (!cards.length) return;
+        var activeChip = 'all';
+
+        function apply() {
+            var query = search ? String(search.value || '').trim().toLowerCase() : '';
+            var brandValue = brand ? brand.value : '';
+            var shown = 0;
+            cards.forEach(function (card) {
+                var haystack = card.getAttribute('data-name') || '';
+                var match = true;
+                if (activeChip !== 'all' && card.getAttribute('data-category') !== activeChip) match = false;
+                if (brandValue && card.getAttribute('data-brand') !== brandValue) match = false;
+                if (query && haystack.indexOf(query) === -1) match = false;
+                if (match) {
+                    card.removeAttribute('hidden');
+                    shown += 1;
+                } else {
+                    card.setAttribute('hidden', '');
+                }
+            });
+            if (counter) {
+                var template = counter.getAttribute('data-template') || 'Showing {shown} of {total} products';
+                counter.textContent = template
+                    .replace('{shown}', String(shown))
+                    .replace('{total}', String(cards.length));
+            }
+            if (empty) {
+                if (shown) empty.setAttribute('hidden', '');
+                else empty.removeAttribute('hidden');
+            }
+        }
+
+        chips.forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                activeChip = chip.getAttribute('data-store-chip') || 'all';
+                chips.forEach(function (other) {
+                    var on = other === chip;
+                    other.classList.toggle('is-active', on);
+                    other.setAttribute('aria-pressed', on ? 'true' : 'false');
+                });
+                apply();
+            });
+        });
+        if (search) {
+            search.addEventListener('input', apply);
+            search.addEventListener('search', apply);
+        }
+        if (brand) brand.addEventListener('change', apply);
+        apply();
+    });
+
+    /* ---------- mobile menu ---------- */
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-site-menu-toggle]'), function (button) {
+        var panel = document.getElementById(button.getAttribute('aria-controls') || 'site-menu');
+        if (!panel) return;
+
+        function setOpen(open) {
+            if (open) {
+                panel.removeAttribute('hidden');
+                panel.classList.add('is-open');
+            } else {
+                panel.setAttribute('hidden', '');
+                panel.classList.remove('is-open');
+            }
+            button.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        setOpen(false);
+        button.addEventListener('click', function (event) {
+            event.preventDefault();
+            setOpen(panel.hasAttribute('hidden'));
+        });
+        panel.addEventListener('click', function (event) {
+            if (event.target && event.target.closest && event.target.closest('a')) setOpen(false);
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !panel.hasAttribute('hidden')) {
+                setOpen(false);
+                button.focus();
+            }
+        });
+        document.addEventListener('click', function (event) {
+            if (panel.hasAttribute('hidden')) return;
+            if (panel.contains(event.target) || button.contains(event.target)) return;
+            setOpen(false);
+        });
+    });
+
+})();
+
+/* ---------- hosting provider comparison: search and filters ---------- */
+(function () {
+    var root = document.querySelector('.site-hp-catalogue');
+    if (!root) return;
+    var search = root.querySelector('[data-hp-search]');
+    var band = root.querySelector('[data-hp-band]');
+    var payout = root.querySelector('[data-hp-payout]');
+    var chips = Array.prototype.slice.call(root.querySelectorAll('[data-hp-recurring]'));
+    var cards = Array.prototype.slice.call(root.querySelectorAll('[data-hp-card]'));
+    var counter = root.querySelector('[data-hp-count]');
+    var empty = root.querySelector('[data-hp-empty]');
+    if (!cards.length) return;
+    var recurring = 'all';
+
+    function apply() {
+        var query = search ? String(search.value || '').trim().toLowerCase() : '';
+        var bandValue = band ? band.value : 'all';
+        var payoutValue = payout ? payout.value : 'all';
+        var shown = 0;
+        cards.forEach(function (card) {
+            var match = true;
+            if (recurring !== 'all' && card.getAttribute('data-recurring') !== recurring) match = false;
+            if (bandValue !== 'all' && card.getAttribute('data-band') !== bandValue) match = false;
+            if (payoutValue !== 'all' && card.getAttribute('data-payout') !== payoutValue) match = false;
+            if (query && (card.getAttribute('data-name') || '').indexOf(query) === -1) match = false;
+            if (match) {
+                card.removeAttribute('hidden');
+                shown += 1;
+            } else {
+                card.setAttribute('hidden', '');
+            }
+        });
+        if (counter) {
+            var template = counter.getAttribute('data-template') || 'Showing {shown} of {total} providers';
+            counter.textContent = template.replace('{shown}', String(shown)).replace('{total}', String(cards.length));
+        }
+        if (empty) {
+            if (shown) empty.setAttribute('hidden', '');
+            else empty.removeAttribute('hidden');
+        }
+    }
+
+    chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+            recurring = chip.getAttribute('data-hp-recurring') || 'all';
+            chips.forEach(function (other) {
+                var on = other === chip;
+                other.classList.toggle('is-active', on);
+                other.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            apply();
+        });
+    });
+    if (search) {
+        search.addEventListener('input', apply);
+        search.addEventListener('search', apply);
+    }
+    if (band) band.addEventListener('change', apply);
+    if (payout) payout.addEventListener('change', apply);
+    apply();
+})();
+
+/* ---------- VPS plan comparison: sort and filter ---------- */
+(function () {
+    var root = document.querySelector('.site-vps-table-wrap');
+    if (!root) return;
+    var body = root.querySelector('.site-vps-table tbody');
+    if (!body) return;
+    var rows = Array.prototype.slice.call(body.querySelectorAll('[data-vps-row]'));
+    if (!rows.length) return;
+    var search = root.querySelector('[data-vps-search]');
+    var type = root.querySelector('[data-vps-type]');
+    var price = root.querySelector('[data-vps-price]');
+    var ram = root.querySelector('[data-vps-ram]');
+    var disk = root.querySelector('[data-vps-disk]');
+    var counter = root.querySelector('[data-vps-count]');
+    var empty = root.querySelector('[data-vps-empty]');
+    var sortButtons = Array.prototype.slice.call(root.querySelectorAll('[data-vps-sort]'));
+    var sortKey = 'price';
+    var sortDir = 1;
+
+    function value(row, key) {
+        var raw = row.getAttribute('data-' + key);
+        if (raw === null || raw === '') return null;
+        var n = parseFloat(raw);
+        return isNaN(n) ? null : n;
+    }
+
+    function applyFilters() {
+        var query = search ? String(search.value || '').trim().toLowerCase() : '';
+        var typeValue = type ? type.value : 'all';
+        var priceMax = price && price.value !== 'all' ? parseFloat(price.value) : null;
+        var ramMin = ram && ram.value !== 'all' ? parseFloat(ram.value) : null;
+        var diskMin = disk && disk.value !== 'all' ? parseFloat(disk.value) : null;
+        var shown = 0;
+        rows.forEach(function (row) {
+            var match = true;
+            if (typeValue !== 'all' && row.getAttribute('data-type') !== typeValue) match = false;
+            if (priceMax !== null) {
+                var p = value(row, 'price');
+                if (p === null || p > priceMax) match = false;
+            }
+            if (ramMin !== null) {
+                var r = value(row, 'ram');
+                if (r === null || r < ramMin) match = false;
+            }
+            if (diskMin !== null) {
+                var d = value(row, 'disk');
+                if (d === null || d < diskMin) match = false;
+            }
+            if (query && (row.getAttribute('data-name') || '').indexOf(query) === -1) match = false;
+            if (match) {
+                row.removeAttribute('hidden');
+                shown += 1;
+            } else {
+                row.setAttribute('hidden', '');
+            }
+        });
+        if (counter) {
+            var template = counter.getAttribute('data-template') || 'Showing {shown} of {total} plans';
+            counter.textContent = template.replace('{shown}', String(shown)).replace('{total}', String(rows.length));
+        }
+        if (empty) {
+            if (shown) empty.setAttribute('hidden', '');
+            else empty.removeAttribute('hidden');
+        }
+    }
+
+    function applySort() {
+        var sorted = rows.slice().sort(function (a, b) {
+            var av = value(a, sortKey);
+            var bv = value(b, sortKey);
+            if (av === null && bv === null) return 0;
+            if (av === null) return 1;
+            if (bv === null) return -1;
+            return (av - bv) * sortDir;
+        });
+        sorted.forEach(function (row) {
+            body.appendChild(row);
+        });
+    }
+
+    sortButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            var key = button.getAttribute('data-vps-sort');
+            if (key === sortKey) sortDir = -sortDir;
+            else {
+                sortKey = key;
+                sortDir = 1;
+            }
+            sortButtons.forEach(function (other) {
+                var arrow = other.querySelector('.site-vps-arrow');
+                if (!arrow) return;
+                arrow.textContent = other === button ? (sortDir === 1 ? '↑' : '↓') : '↕';
+            });
+            applySort();
+        });
+    });
+
+    [search, type, price, ram, disk].forEach(function (control) {
+        if (!control) return;
+        control.addEventListener('input', applyFilters);
+        control.addEventListener('change', applyFilters);
+    });
+
+    applySort();
+    applyFilters();
+})();

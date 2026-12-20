@@ -698,3 +698,110 @@
     if (payout) payout.addEventListener('change', apply);
     apply();
 })();
+
+/* ---------- VPS plan comparison: sort and filter ---------- */
+(function () {
+    var root = document.querySelector('.site-vps-table-wrap');
+    if (!root) return;
+    var body = root.querySelector('.site-vps-table tbody');
+    if (!body) return;
+    var rows = Array.prototype.slice.call(body.querySelectorAll('[data-vps-row]'));
+    if (!rows.length) return;
+    var search = root.querySelector('[data-vps-search]');
+    var type = root.querySelector('[data-vps-type]');
+    var price = root.querySelector('[data-vps-price]');
+    var ram = root.querySelector('[data-vps-ram]');
+    var disk = root.querySelector('[data-vps-disk]');
+    var counter = root.querySelector('[data-vps-count]');
+    var empty = root.querySelector('[data-vps-empty]');
+    var sortButtons = Array.prototype.slice.call(root.querySelectorAll('[data-vps-sort]'));
+    var sortKey = 'price';
+    var sortDir = 1;
+
+    function value(row, key) {
+        var raw = row.getAttribute('data-' + key);
+        if (raw === null || raw === '') return null;
+        var n = parseFloat(raw);
+        return isNaN(n) ? null : n;
+    }
+
+    function applyFilters() {
+        var query = search ? String(search.value || '').trim().toLowerCase() : '';
+        var typeValue = type ? type.value : 'all';
+        var priceMax = price && price.value !== 'all' ? parseFloat(price.value) : null;
+        var ramMin = ram && ram.value !== 'all' ? parseFloat(ram.value) : null;
+        var diskMin = disk && disk.value !== 'all' ? parseFloat(disk.value) : null;
+        var shown = 0;
+        rows.forEach(function (row) {
+            var match = true;
+            if (typeValue !== 'all' && row.getAttribute('data-type') !== typeValue) match = false;
+            if (priceMax !== null) {
+                var p = value(row, 'price');
+                if (p === null || p > priceMax) match = false;
+            }
+            if (ramMin !== null) {
+                var r = value(row, 'ram');
+                if (r === null || r < ramMin) match = false;
+            }
+            if (diskMin !== null) {
+                var d = value(row, 'disk');
+                if (d === null || d < diskMin) match = false;
+            }
+            if (query && (row.getAttribute('data-name') || '').indexOf(query) === -1) match = false;
+            if (match) {
+                row.removeAttribute('hidden');
+                shown += 1;
+            } else {
+                row.setAttribute('hidden', '');
+            }
+        });
+        if (counter) {
+            var template = counter.getAttribute('data-template') || 'Showing {shown} of {total} plans';
+            counter.textContent = template.replace('{shown}', String(shown)).replace('{total}', String(rows.length));
+        }
+        if (empty) {
+            if (shown) empty.setAttribute('hidden', '');
+            else empty.removeAttribute('hidden');
+        }
+    }
+
+    function applySort() {
+        var sorted = rows.slice().sort(function (a, b) {
+            var av = value(a, sortKey);
+            var bv = value(b, sortKey);
+            if (av === null && bv === null) return 0;
+            if (av === null) return 1;
+            if (bv === null) return -1;
+            return (av - bv) * sortDir;
+        });
+        sorted.forEach(function (row) {
+            body.appendChild(row);
+        });
+    }
+
+    sortButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            var key = button.getAttribute('data-vps-sort');
+            if (key === sortKey) sortDir = -sortDir;
+            else {
+                sortKey = key;
+                sortDir = 1;
+            }
+            sortButtons.forEach(function (other) {
+                var arrow = other.querySelector('.site-vps-arrow');
+                if (!arrow) return;
+                arrow.textContent = other === button ? (sortDir === 1 ? '↑' : '↓') : '↕';
+            });
+            applySort();
+        });
+    });
+
+    [search, type, price, ram, disk].forEach(function (control) {
+        if (!control) return;
+        control.addEventListener('input', applyFilters);
+        control.addEventListener('change', applyFilters);
+    });
+
+    applySort();
+    applyFilters();
+})();
