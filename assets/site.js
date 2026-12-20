@@ -586,10 +586,23 @@
             select.value = slug;
         }
 
-        /* Delegated, so it works on any page and however late the form is in the document. */
+        /* Delegated, so it works on any page and however late the form is in the document.
+           The scroll is done by hand and the hash written with replaceState: a real anchor
+           navigation makes the browser restore the form's previous state, which wipes the
+           plan the visitor just chose. */
         document.addEventListener('click', function (event) {
             var link = event.target && event.target.closest ? event.target.closest('[data-plan-link]') : null;
-            if (link) applyPlan(link.getAttribute('data-plan-link'));
+            if (!link) return;
+            var slug = link.getAttribute('data-plan-link');
+            var target = document.getElementById('plan-' + slug);
+            if (target) {
+                event.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (window.history && window.history.replaceState) {
+                    window.history.replaceState(null, '', '#plan-' + slug);
+                }
+            }
+            applyPlan(slug);
         });
 
         function fromHash() {
@@ -598,7 +611,10 @@
         }
 
         window.addEventListener('hashchange', fromHash);
-        window.addEventListener('load', fromHash);
+        window.addEventListener('load', function () {
+            fromHash();
+            window.setTimeout(fromHash, 120);
+        });
         fromHash();
     });
 
