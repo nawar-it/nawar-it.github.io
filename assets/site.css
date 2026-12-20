@@ -5922,3 +5922,49 @@ summary:focus-visible {
     font: inherit;
     color: inherit;
 }
+
+/* Phone: each plan is a card, not a sideways scroll */
+@media (max-width: 700px) {
+    .site-vps-scroll {
+        overflow-x: visible;
+        border: 0;
+        background: none;
+    }
+    .site-vps-table {
+        min-width: 0;
+        display: block;
+        font-size: 14px;
+    }
+    .site-vps-table thead { display: none; }
+    .site-vps-table tbody { display: block; }
+    .site-vps-table tr {
+        display: block;
+        margin: 0 0 12px;
+        padding: 16px 18px;
+        border: 1px solid var(--site-line);
+        border-radius: 14px;
+        background: #fff;
+    }
+    .site-vps-table td {
+        display: block;
+        padding: 3px 0;
+        border: 0;
+    }
+    .site-vps-table td[data-label]::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: var(--site-muted);
+        font-size: 12.5px;
+    }
+    .site-vps-table td.site-vps-provider { font-size: 17px; }
+    .site-vps-table td.site-vps-provider::before,
+    .site-vps-table td.site-vps-price::before,
+    .site-vps-table td.site-vps-tp::before { content: none; }
+    .site-vps-table td.site-vps-price { margin-top: 8px; }
+    .site-vps-table td.site-vps-price strong { font-size: 22px; }
+    .site-vps-table td.site-vps-tp {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px dashed var(--site-line);
+    }
+}
