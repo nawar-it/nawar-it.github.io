@@ -5377,3 +5377,54 @@ summary:focus-visible {
     .site-store-chips { grid-column: 1 / -1; }
     .site-store-count { grid-column: 1 / -1; }
 }
+
+/* Long-form page copy, one block per route */
+.site-copy {
+    padding: 56px 20px 64px;
+    background: #ffffff;
+}
+.site-copy-inner {
+    max-width: 760px;
+    margin: 0 auto;
+}
+.site-copy-block + .site-copy-block {
+    margin-top: 40px;
+}
+.site-copy-block h2 {
+    margin: 0 0 14px;
+    font-size: 24px;
+    line-height: 1.3;
+    color: #2d144b;
+}
+.site-copy-block p {
+    margin: 0 0 14px;
+    font-size: 16px;
+    line-height: 1.75;
+    color: #423a5c;
+}
+.site-copy-block p:last-child {
+    margin-bottom: 0;
+}
+.site-faq dl {
+    margin: 0;
+}
+.site-faq dt {
+    margin: 20px 0 6px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #2d144b;
+}
+.site-faq dt:first-of-type {
+    margin-top: 0;
+}
+.site-faq dd {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.75;
+    color: #423a5c;
+}
+@media (max-width: 700px) {
+    .site-copy { padding: 40px 18px 48px; }
+    .site-copy-block h2 { font-size: 21px; }
+    .site-copy-block p, .site-faq dd { font-size: 15.5px; }
+}
