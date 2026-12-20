@@ -577,27 +577,29 @@
     /* ---------- plan anchors fill the request form ---------- */
 
     (function () {
-        var form = document.getElementById('request');
-        if (!form) return;
-
-        function preselect() {
-            var match = /^#plan-(.+)$/.exec(window.location.hash || '');
-            if (!match) return;
+        function applyPlan(slug) {
+            if (!slug) return;
+            var form = document.getElementById('request');
+            if (!form) return;
             var select = form.querySelector('[name="service"]');
             if (!select || select.tagName !== 'SELECT') return;
-            select.value = match[1];
+            select.value = slug;
         }
 
-        Array.prototype.forEach.call(document.querySelectorAll('[data-plan-link]'), function (link) {
-            link.addEventListener('click', function () {
-                var slug = link.getAttribute('data-plan-link');
-                var select = form.querySelector('[name="service"]');
-                if (select && select.tagName === 'SELECT') select.value = slug;
-            });
+        /* Delegated, so it works on any page and however late the form is in the document. */
+        document.addEventListener('click', function (event) {
+            var link = event.target && event.target.closest ? event.target.closest('[data-plan-link]') : null;
+            if (link) applyPlan(link.getAttribute('data-plan-link'));
         });
 
-        window.addEventListener('hashchange', preselect);
-        preselect();
+        function fromHash() {
+            var match = /^#plan-(.+)$/.exec(window.location.hash || '');
+            if (match) applyPlan(match[1]);
+        }
+
+        window.addEventListener('hashchange', fromHash);
+        window.addEventListener('load', fromHash);
+        fromHash();
     });
 
 })();
