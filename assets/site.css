@@ -5936,18 +5936,22 @@ summary:focus-visible {
 .site-vps-billing { display: block; font-size: 11px; color: #8a5300; }
 .site-vps-disktype { margin-left: 4px; font-size: 11px; color: var(--site-muted); }
 .site-vps-name { font-weight: 700; color: var(--site-text); }
-.site-vps-quote { white-space: nowrap; }
-.site-vps-quotebtn {
-    display: inline-block;
-    padding: 7px 12px;
-    border: 1px solid var(--site-primary);
-    border-radius: 999px;
-    color: var(--site-primary);
-    font-size: 12px;
-    font-weight: 700;
-    text-decoration: none;
+.site-banner-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: start;
 }
-.site-vps-quotebtn:hover { background: var(--site-primary); color: #fff; }
+@media (max-width: 760px) {
+    .site-banner-row { grid-template-columns: 1fr; }
+}
+.site-vps-enquiry-line {
+    margin: 0 0 20px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--site-text);
+    line-height: 1.5;
+}
 .site-form-promise {
     margin: 0 0 18px;
     font-size: 13.5px;
