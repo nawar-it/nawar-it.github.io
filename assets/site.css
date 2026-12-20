@@ -6360,8 +6360,12 @@ summary:focus-visible {
    The page sits in a 1160px container, so from 1200px up the header, the hero band and
    the footer stopped short of the window and the page background showed beside them.
    They now span the window, with their inner content held where it was. */
+html { overflow-x: clip; }
+/* The page shell clipped its children, which is what made the sticky header scroll away
+   below 1200px while it stuck above it. Nothing needs that clip: the root clips sideways. */
+.file-card.file-card { overflow: visible; }
+
 @media (min-width: 1200px) {
-    html { overflow-x: clip; }
     /* the page container clips its children; the full-bleed bands must paint past it */
     .file-card.file-card { overflow: visible; }
     .site-header,
@@ -6382,7 +6386,6 @@ summary:focus-visible {
    same navy, same full width, one message at a time. */
 @media (min-width: 1200px) {
     .nx-hero-art,
-    .nx-promobar,
     .nx-truststrip {
         margin-inline: calc(50% - 50vw);
     }
@@ -6393,18 +6396,21 @@ summary:focus-visible {
     }
 }
 .nx-promobar {
-    background: #04122e;
-    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    background: transparent;
     color: #e6eefc;
+    padding: 28px 20px 4px;
 }
 .nx-promobar-inner {
-    max-width: 1120px;
+    max-width: 1160px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 18px;
     display: flex;
     align-items: center;
-    gap: 24px;
-    min-height: 58px;
+    gap: 20px;
+    min-height: 62px;
+    background: #04122e;
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(4, 18, 46, 0.14);
 }
 .nx-promobar .site-banner-track {
     flex: 1 1 auto;
@@ -6469,11 +6475,13 @@ summary:focus-visible {
 .nx-promobar-pause.is-paused .ic-pause { display: none; }
 
 @media (max-width: 719px) {
+    .nx-promobar { padding: 20px 16px 2px; }
     .nx-promobar-inner {
         flex-wrap: wrap;
         gap: 2px;
-        padding: 12px 20px 6px;
+        padding: 12px 16px 6px;
         min-height: 0;
+        border-radius: 12px;
     }
     .nx-promobar .site-banner-track { flex: 1 1 100%; }
     .nx-promobar .site-hero-slide { font-size: 14px; }
