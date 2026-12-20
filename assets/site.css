@@ -2572,7 +2572,7 @@
     }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1200px) {
     .site-menu {
         display: none !important;
     }
@@ -6575,3 +6575,62 @@ html { overflow-x: clip; }
     .site-vps-buy { white-space: nowrap; }
     .site-vps-buy-link { font-size: 11.5px; margin-right: 5px; }
 }
+
+/* ---------- Shell fixes, 20 Dec ---------- */
+
+/* 1. The drawer was switched off from 768px up while the Menu button is shown up to
+   1199px, so between 720 and 1199 the button opened nothing. It is hidden only where the
+   inline nav takes over at 1200px, and it scrolls when the grouped list is taller than
+   the window. */
+@media (max-width: 1199px) {
+    .site-menu.is-open {
+        display: block;
+        max-height: calc(100vh - 96px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* 2. .site-btn is content-box, so a block button was 22px of padding plus 2px of border
+   wider than the card holding it: 324px inside 320px, which pushed the page sideways. */
+.site-btn-block { box-sizing: border-box; }
+
+/* 3. A phone number is a left-to-right run even on the Arabic pages, where the tel link
+   rendered as 6064 566 106 20+ without this. */
+a[href^='tel:'] { direction: ltr; unicode-bidi: isolate; }
+
+/* ---------- Contrast, 20 Dec ----------
+   Measured on the live site: white on the brand orange was 3.79:1 on the header quote
+   button and 2.8:1 on the orange .nx buttons; orange on white was 2.59:1 on the provider
+   "Visit" link and 2.78:1 on the SOLUTIONS line. The stylesheet already carried an AA-safe
+   orange (--site-secondary-fill #c2410c, 5.18:1 with white) and a text orange
+   (--site-secondary-text #b23c00, 5.93:1 on white); these elements now use them. The brand
+   orange stays on large fills and on dark backgrounds, where it reads fine. */
+.site-header-cta { background: var(--site-secondary-fill); }
+.site-header-cta:hover { background: var(--site-secondary-fill-dark); }
+.nx-btn-primary { background: var(--site-secondary-fill); box-shadow: 0 8px 20px rgba(194, 65, 12, 0.28); }
+.nx-btn-primary:hover { background: var(--site-secondary-fill-dark); }
+.nx-f-form button,
+.site-footer-news-form button { background: var(--site-secondary-fill); }
+.site-vps-buy-link,
+.site-vps-buy-link.is-quote:hover,
+.site-vps-annual { color: var(--site-secondary-text); }
+.site-vps-buy-link,
+.site-vps-annual { border-bottom-color: rgba(178, 60, 0, 0.35); }
+.site-vps-buy-link.is-quote:hover { border-bottom-color: var(--site-secondary-text); }
+.site-article-more { color: var(--site-secondary-text); }
+.site-plan-scope { color: var(--site-secondary-text); }
+.site-brand-sub { color: #0e6b8c; }
+
+/* Arabic price runs stay left-to-right: a bare $8.00 inside an RTL card reordered to
+   8.00$. The elements below carry the price only, so the direction is safe to set. */
+[dir='rtl'] .site-plan-card-price,
+[dir='rtl'] .site-plan-price,
+[dir='rtl'] .site-vps-billing,
+[dir='rtl'] .nx-offer-price,
+[dir='rtl'] .site-floor-value,
+[dir='rtl'] .site-related-price { direction: ltr; unicode-bidi: isolate; }
+
+/* the readonly Service field on a service page clipped mid-word on a phone */
+input.site-input[readonly] { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
