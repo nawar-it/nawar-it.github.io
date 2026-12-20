@@ -274,8 +274,11 @@
             }
         }
 
+        var paused = false;
+
         function start() {
             stop();
+            if (paused) return;
             if (reduce && reduce.matches) return;
             timer = window.setInterval(function () {
                 if (document.visibilityState === 'hidden') return;
@@ -290,6 +293,17 @@
                 show(parseInt(dot.getAttribute('data-hero-dot'), 10) || 0);
             });
         });
+
+        var pauseBtn = root.querySelector('[data-hero-pause]');
+        if (pauseBtn) {
+            pauseBtn.addEventListener('click', function () {
+                paused = !paused;
+                pauseBtn.classList.toggle('is-paused', paused);
+                pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+                pauseBtn.setAttribute('aria-label', paused ? pauseBtn.getAttribute('data-label-play') : pauseBtn.getAttribute('data-label-pause'));
+                if (paused) { stop(); } else { start(); }
+            });
+        }
 
         root.addEventListener('mouseenter', function () { hovering = true; stop(); });
         root.addEventListener('mouseleave', function () { hovering = false; start(); });
