@@ -6112,13 +6112,22 @@ summary:focus-visible {
     .site-header-inner > a:first-child,
     .site-brand { flex: 0 1 auto; min-width: 0; }
     .site-header-cta { padding: 0 11px; font-size: 12px; min-height: 40px; letter-spacing: 0; }
+}
+
+/* Phone: the wide orange glow spilled across the top of the hero as a brown band,
+   so on small screens it is a corner light instead of a wash. */
+@media (max-width: 767px) {
     .site-lhero-glow-a {
-        width: 320px;
-        height: 320px;
-        top: auto;
-        bottom: -140px;
+        width: 280px;
+        height: 280px;
         inset-inline-end: -120px;
-        opacity: 0.55;
+        top: -140px;
     }
-    .site-lhero-glow-b { opacity: 0.45; }
+
+    .site-lhero-glow-b {
+        width: 300px;
+        height: 300px;
+        inset-inline-start: -150px;
+        bottom: -200px;
+    }
 }
