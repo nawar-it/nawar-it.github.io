@@ -6553,9 +6553,9 @@ html { overflow-x: clip; }
     .site-vps-table { font-size: 12px; }
     .site-vps-table .site-vps-price { min-width: 104px; }
     .site-vps-table th,
-    .site-vps-table td { padding: 10px 6px; }
+    .site-vps-table td { padding: 10px 4px; }
     .site-vps-tpnote { display: none; }
-    .site-vps-buy-link { display: block; margin: 0 0 4px; font-size: 12.5px; }
+    .site-vps-buy-link { margin-right: 6px; font-size: 12px; }
 }
 
 /* The price cell read as three stacked lines, which made every row about 82px tall against
@@ -6565,3 +6565,13 @@ html { overflow-x: clip; }
 .site-vps-table .site-vps-price { line-height: 1.25; }
 .site-vps-unit { font-size: 11px; }
 .site-vps-billing { font-size: 10.5px; line-height: 1.35; }
+
+/* tablet widths: the long exit label costs the column more room than it carries, so the
+   short form is used there instead of stacking the two exits */
+.buy-s { display: none; }
+@media (max-width: 1199px) {
+    .buy-l { display: none; }
+    .buy-s { display: inline; }
+    .site-vps-buy { white-space: nowrap; }
+    .site-vps-buy-link { font-size: 11.5px; margin-right: 5px; }
+}
