@@ -6342,3 +6342,9 @@ summary:focus-visible {
     unicode-bidi: isolate;
     text-align: right;
 }
+
+/* comparison table: the price column carries a vendor currency, a dollar approximation
+   and a billing term, so give it room and keep each part on one line */
+.site-vps-table .site-vps-price{min-width:152px}
+.site-vps-table .site-vps-unit,
+.site-vps-table .site-vps-billing{white-space:nowrap}
