@@ -6521,3 +6521,8 @@ summary:focus-visible {
         transform: translateY(-50%);
     }
 }
+
+/* The four-colour bar under the header was part of the boxed layout: it stopped at the
+   content column while the bands below it now run to both edges of the window, so it read
+   as a strip belonging to no band. It is decoration only, so it goes. */
+.site-colourbar { display: none !important; }
