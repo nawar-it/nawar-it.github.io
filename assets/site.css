@@ -6095,3 +6095,27 @@ summary:focus-visible {
     }
     .site-vps-table td.site-vps-tp .site-star-shape.is-filled { width: 16px; }
 }
+
+/* contrast: the managed band sits on the purple gradient, so its text is light, not slate */
+.site-plan-band .site-plan-desc,
+.site-plan-band .site-plan-name {
+    color: rgba(255, 255, 255, 0.88);
+}
+.site-plan-band .site-plan-desc { font-size: 15px; line-height: 1.65; max-width: 560px; margin: 12px 0 0; }
+
+/* 390px: the header CTA must not crowd the wordmark, and the hero glow must not read as a brown band */
+@media (max-width: 430px) {
+    .site-header-inner { gap: 8px; padding: 8px 12px; }
+    .site-header-inner > a:first-child,
+    .site-brand { flex: 0 1 auto; min-width: 0; }
+    .site-header-cta { padding: 0 11px; font-size: 12px; min-height: 40px; letter-spacing: 0; }
+    .site-lhero-glow-a {
+        width: 320px;
+        height: 320px;
+        top: auto;
+        bottom: -140px;
+        inset-inline-end: -120px;
+        opacity: 0.55;
+    }
+    .site-lhero-glow-b { opacity: 0.45; }
+}
