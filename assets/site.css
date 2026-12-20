@@ -6355,3 +6355,20 @@ summary:focus-visible {
 .site-spec-sort .site-vps-sort{padding:0;font-size:11px}
 .site-vps-annual{color:#F58220;text-decoration:none;border-bottom:1px solid rgba(245,130,32,.35)}
 .site-vps-table tbody td:nth-child(6){white-space:nowrap}
+
+/* ---------- full-bleed bands ----------
+   The page sits in a 1160px container, so from 1200px up the header, the hero band and
+   the footer stopped short of the window and the page background showed beside them.
+   They now span the window, with their inner content held where it was. */
+@media (min-width: 1200px) {
+    html { overflow-x: clip; }
+    .site-header,
+    .site-banner,
+    .site-footer {
+        margin-inline: calc(50% - 50vw);
+        padding-inline: calc(50vw - 50%);
+    }
+}
+
+.site-footer { background: #07152B; }
+.site-footer .nx-f { background: transparent; }
