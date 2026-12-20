@@ -533,4 +533,61 @@
 
         apply();
     });
+
+    /* ---------- mobile menu ---------- */
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-site-menu-toggle]'), function (button) {
+        var panel = document.getElementById(button.getAttribute('aria-controls') || 'site-menu');
+        if (!panel) return;
+
+        function setOpen(open) {
+            if (open) {
+                panel.removeAttribute('hidden');
+                panel.classList.add('is-open');
+            } else {
+                panel.setAttribute('hidden', '');
+                panel.classList.remove('is-open');
+            }
+            button.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        setOpen(false);
+        button.addEventListener('click', function (event) {
+            event.preventDefault();
+            setOpen(panel.hasAttribute('hidden'));
+        });
+        panel.addEventListener('click', function (event) {
+            if (event.target && event.target.closest && event.target.closest('a')) setOpen(false);
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !panel.hasAttribute('hidden')) {
+                setOpen(false);
+                button.focus();
+            }
+        });
+        document.addEventListener('click', function (event) {
+            if (panel.hasAttribute('hidden')) return;
+            if (panel.contains(event.target) || button.contains(event.target)) return;
+            setOpen(false);
+        });
+    });
+
+    /* ---------- plan anchors fill the request form ---------- */
+
+    (function () {
+        var form = document.getElementById('request');
+        if (!form) return;
+
+        function preselect() {
+            var match = /^#plan-(.+)$/.exec(window.location.hash || '');
+            if (!match) return;
+            var select = form.querySelector('[name="service"]');
+            if (!select || select.tagName !== 'SELECT') return;
+            select.value = match[1];
+        }
+
+        window.addEventListener('hashchange', preselect);
+        preselect();
+    });
+
 })();
