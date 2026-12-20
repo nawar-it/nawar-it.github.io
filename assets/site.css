@@ -5449,3 +5449,18 @@ summary:focus-visible {
     color: var(--site-neutral);
     text-decoration: none;
 }
+
+/* Logos sit in their own colours on a white tile, so a multi-colour mark keeps its identity */
+.site-store-art-mark.has-logo {
+    align-self: flex-start;
+    padding: 8px 10px;
+    min-height: 46px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+.site-store-art-mark.has-logo img {
+    filter: none;
+    max-height: 28px;
+    max-width: 132px;
+}
