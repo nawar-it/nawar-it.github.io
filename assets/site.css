@@ -6534,3 +6534,24 @@ html { overflow-x: clip; }
    content column while the bands below it now run to both edges of the window, so it read
    as a strip belonging to no band. It is decoration only, so it goes. */
 .site-colourbar { display: none !important; }
+
+/* The comparison table was 1307px wide inside a 1160px card, so the last column, the one
+   that carries the two exits, was cut off at the window edge and needed a sideways scroll
+   to reach. Tighten the table so the whole row fits the card at desktop widths; below that
+   the scroll container inside the card still takes over. */
+.site-vps-table { font-size: 13px; }
+.site-vps-table th,
+.site-vps-table td { padding: 10px 8px; }
+.site-vps-table .site-vps-price { min-width: 0; }
+.site-vps-table .site-vps-unit,
+.site-vps-table .site-vps-billing { white-space: normal; }
+.site-vps-buy-link { margin-right: 8px; }
+@media (max-width: 1199px) {
+    /* below the desktop card width the row is a little wider than its card; give the table
+       back the space the review-count note was taking so it still fits at tablet widths */
+    .site-vps-table { font-size: 12.5px; }
+    .site-vps-table th,
+    .site-vps-table td { padding: 10px 6px; }
+    .site-vps-tpnote { display: none; }
+    .site-vps-buy-link { display: block; margin: 0 0 4px; font-size: 12.5px; }
+}
