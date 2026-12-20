@@ -4385,6 +4385,7 @@ summary:focus-visible {
 .site-lhero-stage {
     position: relative;
     z-index: 2;
+    box-sizing: border-box;
     width: 100%;
     max-width: 1180px;
     margin: 0 auto;
@@ -4582,7 +4583,7 @@ summary:focus-visible {
     .site-lhero { min-height: 0; }
     .site-lhero-mid {
         width: 100%;
-        opacity: 0.5;
+        opacity: 0.28;
         transform: none;
         transition: none;
     }
@@ -4660,6 +4661,7 @@ summary:focus-visible {
 /* ---------- Supplier comparison ---------- */
 
 .site-sup {
+    box-sizing: border-box;
     max-width: 1180px;
     margin: 0 auto;
     padding: 44px 20px 72px;
