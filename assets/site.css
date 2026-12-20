@@ -5260,25 +5260,27 @@ summary:focus-visible {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    gap: 4px;
+    gap: 6px;
     min-height: 132px;
     padding: 16px;
     color: #fff;
-    background: linear-gradient(150deg, #2d144b, #4a2472);
+    background:
+        radial-gradient(320px 120px at 88% 0%, rgba(230, 81, 0, 0.22), transparent 70%),
+        linear-gradient(150deg, #2d144b, #3d1b63);
+    border-bottom: 2px solid var(--site-secondary);
 }
-.site-store-art[data-tone='bitdefender'] { background: linear-gradient(150deg, #2d144b, #6d2f8f); }
-.site-store-art[data-tone='eset'] { background: linear-gradient(150deg, #12315e, #1f6fb2); }
-.site-store-art[data-tone='avira'] { background: linear-gradient(150deg, #8c1414, #c22b2b); }
-.site-store-art[data-tone='kaspersky'] { background: linear-gradient(150deg, #0f3d33, #1c7a63); }
-.site-store-art[data-tone='malwarebytes'] { background: linear-gradient(150deg, #12294d, #2b6bb0); }
-.site-store-art[data-tone='avg'] { background: linear-gradient(150deg, #2b1d5e, #6b3fb0); }
-.site-store-art[data-tone='norton'] { background: linear-gradient(150deg, #3a1c00, #b45309); }
-.site-store-art[data-tone='mcafee'] { background: linear-gradient(150deg, #7a1010, #c62828); }
-.site-store-art[data-tone='acronis'] { background: linear-gradient(150deg, #0e2b3d, #17627f); }
-.site-store-art[data-tone='veeam'] { background: linear-gradient(150deg, #0f3a1c, #1f7a3a); }
-.site-store-art[data-tone='microsoft'] { background: linear-gradient(150deg, #1b2a4a, #3f6fb5); }
-.site-store-art[data-tone='plesk'] { background: linear-gradient(150deg, #1a2f4a, #2f6f9e); }
-.site-store-art[data-tone='cpanel'] { background: linear-gradient(150deg, #3a2a12, #b07a1e); }
+.site-store-art-mark {
+    display: flex;
+    align-items: center;
+    min-height: 34px;
+}
+.site-store-art-mark img {
+    max-height: 30px;
+    width: auto;
+    max-width: 150px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
 .site-store-art-brand {
     font-size: 19px;
     font-weight: 700;
@@ -5288,18 +5290,6 @@ summary:focus-visible {
     font-size: 12.5px;
     color: rgba(255, 255, 255, 0.82);
     line-height: 1.35;
-}
-.site-store-art-tag {
-    position: absolute;
-    top: 12px;
-    inset-inline-end: 12px;
-    font-size: 9.5px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.32);
-    border-radius: 999px;
-    padding: 3px 8px;
 }
 .site-store-body {
     display: flex;
