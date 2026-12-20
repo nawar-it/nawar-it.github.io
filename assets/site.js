@@ -806,3 +806,11 @@
     applySort();
     applyFilters();
 })();
+
+/* The footer year is printed at build time for the static page and then corrected to the
+   visitor's own clock, so a page built in December does not show last year in January. */
+(function () {
+    var year = String(new Date().getFullYear());
+    var nodes = document.querySelectorAll('[data-site-year]');
+    for (var i = 0; i < nodes.length; i += 1) nodes[i].textContent = year;
+})();
