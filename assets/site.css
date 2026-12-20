@@ -6543,6 +6543,7 @@ html { overflow-x: clip; }
 .site-vps-table th,
 .site-vps-table td { padding: 10px 8px; }
 .site-vps-table .site-vps-price { min-width: 0; }
+.site-vps-table .site-vps-price { min-width: 124px; }
 .site-vps-table .site-vps-unit,
 .site-vps-table .site-vps-billing { white-space: normal; }
 .site-vps-buy-link { margin-right: 8px; }
