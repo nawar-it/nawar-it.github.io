@@ -5895,3 +5895,30 @@ summary:focus-visible {
 @media (max-width: 1000px) {
     .site-vps-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* filter labels sit above their control, never on top of it */
+.site-vps-controls label,
+.site-hp-controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.site-vps-controls .site-store-search-label,
+.site-hp-controls .site-store-search-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--site-muted);
+}
+.site-vps-controls select,
+.site-vps-controls input,
+.site-hp-controls select,
+.site-hp-controls input {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--site-line);
+    border-radius: 10px;
+    background: #fff;
+    font: inherit;
+    color: inherit;
+}
