@@ -6,6 +6,7 @@
     'use strict';
 
     var site = window.NAWAR_SITE || { email: '', whatsappDigits: '' };
+    var siteArabic = (document.documentElement.getAttribute('lang') || 'en').toLowerCase().indexOf('ar') === 0;
 
     /* ---------- category filters ---------- */
 
@@ -37,12 +38,27 @@
                 });
             if (counter) {
                     var label = chip.getAttribute('data-label') || '';
-                    counter.textContent =
-                        'Showing ' + shown + ' of ' + total + ' services' +
-                        (category === 'all' ? '' : ' in ' + label);
+                    counter.textContent = siteArabic
+                        ? ('عرض ' + shown + ' من ' + total + ' خدمة' + (category === 'all' ? '' : ' في ' + label))
+                        : ('Showing ' + shown + ' of ' + total + ' services' +
+                        (category === 'all' ? '' : ' in ' + label));
                 }
             });
         });
+
+        /* the header menu links to /services?category=windows and friends: honour it, so a
+           buyer who picks a category in the menu lands on that category, not on all 28 */
+        var requested = '';
+        try {
+            requested = (new URLSearchParams(window.location.search).get('category') || '').toLowerCase();
+        } catch (error) {
+            requested = '';
+        }
+        if (requested) {
+            chips.forEach(function (chip) {
+                if ((chip.getAttribute('data-category') || '') === requested) chip.click();
+            });
+        }
     });
 
     /* ---------- request form ---------- */
@@ -51,6 +67,44 @@
     if (!section) return;
 
     var initialMarkup = section.innerHTML;
+    var lastValues = null;
+    var t = siteArabic ? {
+        errName: 'اكتب الاسم الكامل.',
+        errEmail: 'اكتب بريد إلكتروني صحيح.',
+        errService: 'اختر الخدمة المطلوبة.',
+        errDetails: 'اكتب سطرين عن السيرفر أو المشروع.',
+        heading: 'طلبك جاهز للإرسال',
+        intro: 'الصفحة لا ترسل الرسائل بنفسها. استخدم واتساب أو البريد أدناه ويصل الطلب كاملًا كما كتبته.',
+        wa: 'إرسال على واتساب',
+        mail: 'إرسال بالبريد',
+        edit: 'تعديل الطلب',
+        service: 'الخدمة',
+        name: 'الاسم',
+        email: 'البريد الإلكتروني',
+        company: 'الشركة',
+        method: 'طريقة التواصل المفضلة',
+        details: 'تفاصيل المشروع',
+        missing: 'غير مذكور',
+        subject: 'طلب خدمة: '
+    } : {
+        errName: 'Enter your name.',
+        errEmail: 'Enter a valid email address.',
+        errService: 'Choose the service you need.',
+        errDetails: 'Add a few lines about the server or project.',
+        heading: 'Your request is ready to send',
+        intro: 'This page cannot send messages by itself. Use WhatsApp or email below and the whole request arrives as written.',
+        wa: 'Send on WhatsApp',
+        mail: 'Send by email',
+        edit: 'Edit request',
+        service: 'Service',
+        name: 'Name',
+        email: 'Email',
+        company: 'Company',
+        method: 'Preferred contact',
+        details: 'Project details',
+        missing: 'Not provided',
+        subject: 'Service request: '
+    };
     var contactButtons = Array.prototype.slice.call(section.querySelectorAll('.site-choice'));
 
     contactButtons.forEach(function (button) {
@@ -118,12 +172,12 @@
     }
 
     function buildMessage(values) {
-        return 'Service: ' + values.service + '\n' +
-            'Name: ' + values.name + '\n' +
-            'Email: ' + values.email + '\n' +
-            'Company: ' + (values.company || 'Not provided') + '\n' +
-            'Preferred contact: ' + values.method + '\n\n' +
-            'Project details:\n' + values.details;
+        return t.service + ': ' + values.service + '\n' +
+            t.name + ': ' + values.name + '\n' +
+            t.email + ': ' + values.email + '\n' +
+            t.company + ': ' + (values.company || t.missing) + '\n' +
+            t.method + ': ' + values.method + '\n\n' +
+            t.details + ':\n' + values.details;
     }
 
     function submit() {
@@ -144,50 +198,51 @@
 
         var ok = true;
         if (!values.name) {
-            showError(nameInput, 'Enter your name.');
+            showError(nameInput, t.errName);
             ok = false;
         }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
-            showError(emailInput, 'Enter a valid email address.');
+            showError(emailInput, t.errEmail);
             ok = false;
         }
         if (!values.service) {
-            showError(serviceInput, 'Choose the service you need.');
+            showError(serviceInput, t.errService);
             ok = false;
         }
         if (values.details.length < 10) {
-            showError(detailsInput, 'Add a few lines about the server or project.');
+            showError(detailsInput, t.errDetails);
             ok = false;
         }
         if (!ok) return;
 
         var message = buildMessage(values);
-        var subject = 'Service request: ' + values.service.split(' — ')[0];
+        lastValues = values;
+        var subject = t.subject + values.service.split(' — ')[0];
         var rows = [
-            ['Service', values.service],
-            ['Name', values.name],
-            ['Email', values.email]
+            [t.service, values.service],
+            [t.name, values.name],
+            [t.email, values.email]
         ];
-        if (values.company) rows.push(['Company', values.company]);
-        rows.push(['Preferred contact', values.method]);
-        rows.push(['Project details', values.details]);
+        if (values.company) rows.push([t.company, values.company]);
+        rows.push([t.method, values.method]);
+        rows.push([t.details, values.details]);
 
         var summary = rows.map(function (row) {
-            var valueClass = row[0] === 'Project details' ? ' class="site-summary-details"' : '';
+            var valueClass = row[0] === t.details ? ' class="site-summary-details"' : '';
             return '<div><dt>' + escapeHtml(row[0]) + '</dt><dd' + valueClass + '>' +
                 escapeHtml(row[1]) + '</dd></div>';
         }).join('');
 
         section.innerHTML =
-            '<h2 class="site-h3" id="site-request-sent">Your request is ready to send</h2>' +
-            '<p class="site-form-intro">This page cannot send messages by itself. Use WhatsApp or email below and the whole request arrives as written.</p>' +
+            '<h2 class="site-h3" id="site-request-sent">' + escapeHtml(t.heading) + '</h2>' +
+            '<p class="site-form-intro">' + escapeHtml(t.intro) + '</p>' +
             '<dl class="site-summary">' + summary + '</dl>' +
             '<div class="site-form-actions">' +
             '<a class="site-btn site-btn-accent" target="_blank" rel="noreferrer" href="https://wa.me/' +
-            encodeURIComponent(site.whatsappDigits) + '?text=' + encodeURIComponent(message) + '">Send on WhatsApp</a>' +
+            encodeURIComponent(site.whatsappDigits) + '?text=' + encodeURIComponent(message) + '">' + escapeHtml(t.wa) + '</a>' +
             '<a class="site-btn site-btn-primary" href="mailto:' + encodeURIComponent(site.email) +
-            '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message) + '">Send by email</a>' +
-            '<button type="button" class="site-btn site-btn-ghost" data-edit-request>Edit request</button>' +
+            '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message) + '">' + escapeHtml(t.mail) + '</a>' +
+            '<button type="button" class="site-btn site-btn-ghost" data-edit-request>' + escapeHtml(t.edit) + '</button>' +
             '</div>';
 
         var edit = section.querySelector('[data-edit-request]');
@@ -195,6 +250,37 @@
             edit.addEventListener('click', function () {
                 section.innerHTML = initialMarkup;
                 bindForm();
+                restore(lastValues);
+            });
+        }
+    }
+
+    /* Edit request used to hand back an empty form, because the markup it restored was the
+       markup the page shipped with. It now puts the visitor's answers back. */
+    function restore(values) {
+        if (!values) return;
+        ['name', 'email', 'company', 'details'].forEach(function (name) {
+            var input = field(name);
+            if (input) input.value = values[name] || '';
+        });
+        var select = field('service');
+        if (select) {
+            if (select.tagName === 'SELECT') {
+                for (var i = 0; i < select.options.length; i += 1) {
+                    if (select.options[i].textContent.trim() === values.service) {
+                        select.selectedIndex = i;
+                        break;
+                    }
+                }
+            } else {
+                select.value = values.service || '';
+            }
+        }
+        if (values.method) {
+            Array.prototype.forEach.call(section.querySelectorAll('.site-choice'), function (button) {
+                var active = button.textContent.trim() === values.method;
+                button.classList.toggle('is-active', active);
+                button.setAttribute('aria-pressed', active ? 'true' : 'false');
             });
         }
     }
