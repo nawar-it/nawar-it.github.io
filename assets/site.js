@@ -700,7 +700,7 @@
     apply();
 })();
 
-/* ---------- VPS plan comparison: sort and filter ---------- */
+/* ---------- Plan comparison: filter, sort, and carry the choice forward ---------- */
 (function () {
     var root = document.querySelector('.site-vps-table-wrap');
     if (!root) return;
@@ -713,6 +713,8 @@
     var price = root.querySelector('[data-vps-price]');
     var ram = root.querySelector('[data-vps-ram]');
     var disk = root.querySelector('[data-vps-disk]');
+    var cpu = root.querySelector('[data-vps-cpu]');
+    var loc = root.querySelector('[data-vps-loc]');
     var counter = root.querySelector('[data-vps-count]');
     var empty = root.querySelector('[data-vps-empty]');
     var sortButtons = Array.prototype.slice.call(root.querySelectorAll('[data-vps-sort]'));
@@ -726,12 +728,21 @@
         return isNaN(n) ? null : n;
     }
 
+    function chosen(control) {
+        if (!control) return null;
+        var v = String(control.value || '');
+        if (v === '' || v === 'all') return null;
+        return v;
+    }
+
     function applyFilters() {
         var query = search ? String(search.value || '').trim().toLowerCase() : '';
         var typeValue = type ? type.value : 'all';
-        var priceMax = price && price.value !== 'all' ? parseFloat(price.value) : null;
-        var ramMin = ram && ram.value !== 'all' ? parseFloat(ram.value) : null;
-        var diskMin = disk && disk.value !== 'all' ? parseFloat(disk.value) : null;
+        var priceMax = chosen(price) === null ? null : parseFloat(chosen(price));
+        var ramMin = chosen(ram) === null ? null : parseFloat(chosen(ram));
+        var diskMin = chosen(disk) === null ? null : parseFloat(chosen(disk));
+        var cpuMin = chosen(cpu) === null ? null : parseFloat(chosen(cpu));
+        var locValue = chosen(loc);
         var shown = 0;
         rows.forEach(function (row) {
             var match = true;
@@ -748,6 +759,11 @@
                 var d = value(row, 'disk');
                 if (d === null || d < diskMin) match = false;
             }
+            if (cpuMin !== null) {
+                var c = value(row, 'cpu');
+                if (c === null || c < cpuMin) match = false;
+            }
+            if (locValue !== null && row.getAttribute('data-region') !== locValue) match = false;
             if (query && (row.getAttribute('data-name') || '').indexOf(query) === -1) match = false;
             if (match) {
                 row.removeAttribute('hidden');
@@ -780,6 +796,20 @@
         });
     }
 
+    function syncAddress() {
+        if (!window.URLSearchParams || !window.history || !history.replaceState) return;
+        var params = new URLSearchParams();
+        if (search && String(search.value || '').trim()) params.set('q', String(search.value).trim());
+        if (chosen(type)) params.set('type', chosen(type));
+        if (chosen(price)) params.set('price-range', chosen(price));
+        if (chosen(ram)) params.set('ram', chosen(ram));
+        if (chosen(disk)) params.set('storage', chosen(disk));
+        if (chosen(cpu)) params.set('cpu-cores', chosen(cpu));
+        if (chosen(loc)) params.set('location', chosen(loc));
+        var qs = params.toString();
+        history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+    }
+
     sortButtons.forEach(function (button) {
         button.addEventListener('click', function () {
             var key = button.getAttribute('data-vps-sort');
@@ -791,20 +821,80 @@
             sortButtons.forEach(function (other) {
                 var arrow = other.querySelector('.site-vps-arrow');
                 if (!arrow) return;
-                arrow.textContent = other === button ? (sortDir === 1 ? '↑' : '↓') : '↕';
+                arrow.textContent = other === button ? (sortDir === 1 ? '\u2191' : '\u2193') : '\u2195';
             });
             applySort();
         });
     });
 
-    [search, type, price, ram, disk].forEach(function (control) {
+    [search, type, price, ram, disk, cpu, loc].forEach(function (control) {
         if (!control) return;
-        control.addEventListener('input', applyFilters);
-        control.addEventListener('change', applyFilters);
+        control.addEventListener('input', function () { applyFilters(); syncAddress(); });
+        control.addEventListener('change', function () { applyFilters(); syncAddress(); });
     });
+
+    /* The homepage search panel sends its five choices in the address bar. */
+    (function () {
+        if (!window.URLSearchParams) return;
+        var params = new URLSearchParams(window.location.search);
+        function pick(control, names) {
+            if (!control) return;
+            for (var i = 0; i < names.length; i += 1) {
+                var wanted = params.get(names[i]);
+                if (!wanted) continue;
+                for (var j = 0; j < control.options.length; j += 1) {
+                    if (control.options[j].value === wanted) {
+                        control.value = wanted;
+                        return;
+                    }
+                }
+            }
+        }
+        pick(search, ['q', 'search']);
+        pick(type, ['type']);
+        pick(price, ['price-range', 'price']);
+        pick(ram, ['ram']);
+        pick(disk, ['storage', 'disk']);
+        pick(cpu, ['cpu-cores', 'cpu']);
+        pick(loc, ['location', 'loc']);
+        if (search && params.get('q')) search.value = params.get('q');
+    })();
 
     applySort();
     applyFilters();
+})();
+
+/* ---------- "Set it up": carry the plan into the request form ---------- */
+(function () {
+    var details = document.querySelector('textarea[name="details"]');
+    if (!details) return;
+    var arabic = (document.documentElement.getAttribute('lang') || '').indexOf('ar') === 0;
+
+    function line(provider, plan) {
+        if (arabic) {
+            return 'أراجع خطة ' + plan + ' من ' + provider + ' في صفحة المقارنة، وأريد تجهيزها.';
+        }
+        return 'I am looking at the ' + plan + ' plan from ' + provider + ' on your comparison page. I would like it set up.';
+    }
+
+    function fill(provider, plan) {
+        if (!plan) return;
+        var text = line(provider, plan);
+        var current = String(details.value || '');
+        if (!current.trim()) details.value = text;
+        else if (current.indexOf(plan) === -1) details.value = current.replace(/\s+$/, '') + '\n' + text;
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-quote-plan]'), function (link) {
+        link.addEventListener('click', function () {
+            fill(link.getAttribute('data-quote-provider') || '', link.getAttribute('data-quote-plan') || '');
+        });
+    });
+
+    if (window.URLSearchParams) {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('plan')) fill(params.get('provider') || '', params.get('plan'));
+    }
 })();
 
 /* The footer year is printed at build time for the static page and then corrected to the
