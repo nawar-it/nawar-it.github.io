@@ -6289,3 +6289,32 @@ summary:focus-visible {
 .nx-offer { position: relative; }
 .nx-offer-mark { position: absolute; top: 14px; right: 14px; max-height: 30px; width: auto; }
 [dir='rtl'] .nx-offer-mark { right: auto; left: 14px; }
+
+/* Footer built to his design: four columns, the newsletter, the social squares and the bottom bar. */
+.nx-f { background: #071b3d; color: #d6e2f6; }
+.nx-f-inner { max-width: 1200px; margin: 0 auto; padding: 34px 20px 18px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1.3fr; gap: 26px; }
+.nx-f-brand .site-brand-mark-footer { height: 42px; width: auto; }
+.nx-f-name { margin: 10px 0 0; font-size: 17px; font-weight: 800; color: #fff; }
+.nx-f-tag { margin: 4px 0 0; font-size: 13px; font-weight: 700; color: #f97316; }
+.nx-f-line { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: #a9bfe0; }
+.nx-f-head { margin: 0 0 10px; font-size: 14px; font-weight: 800; color: #fff; }
+.nx-f-link { display: block; margin: 0 0 7px; font-size: 13px; color: #c7d7f0; text-decoration: none; }
+.nx-f-link:hover { color: #fff; }
+.nx-f-form { display: flex; gap: 8px; margin-top: 10px; }
+.nx-f-form input { flex: 1 1 auto; min-width: 0; padding: 9px 11px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); background: #fff; color: #101828; font-size: 13px; }
+.nx-f-form button { padding: 9px 14px; border: 0; border-radius: 8px; background: #f97316; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
+.nx-f-social { max-width: 1200px; margin: 0 auto; padding: 0 20px 18px; display: flex; gap: 10px; }
+.nx-f-sq { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; }
+.nx-f-sq.is-linkedin { background: #0a66c2; }
+.nx-f-sq.is-youtube { background: #ff0000; }
+.nx-f-sq.is-x { background: #111827; }
+.nx-f-sq.is-facebook { background: #1877f2; }
+.nx-f-sq.is-instagram { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
+.nx-f-base { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 12px 20px; font-size: 12.5px; background: #04122e; color: #9fb4d4; }
+.nx-f-legal { display: flex; gap: 16px; }
+.nx-f-legal a { color: #c7d7f0; text-decoration: none; }
+.nx-f-legal a:hover { color: #fff; }
+@media (max-width: 900px) { .nx-f-inner { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .nx-f-inner { grid-template-columns: 1fr; } .nx-f-base { flex-direction: column; align-items: flex-start; } }
+.nx-brandlist li { padding: 10px 14px; background: #fff; border: 1px solid #e6e9f0; }
+.nx-brandlist li img { display: block; max-height: 26px; width: auto; }
