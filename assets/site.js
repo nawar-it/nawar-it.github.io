@@ -33,10 +33,6 @@
                         card.setAttribute('hidden', '');
                     }
                 });
-                shown = (tableRows.length ? tableRows : cards).filter(function (record) {
-                return !record.hasAttribute('hidden');
-            }).length;
-
             if (counter) {
                     var label = chip.getAttribute('data-label') || '';
                     counter.textContent =
@@ -469,6 +465,10 @@
                     if (cardDetail) cardDetail.setAttribute('hidden', '');
                 }
             });
+
+            shown = (tableRows.length ? tableRows : cards).filter(function (record) {
+                return !record.hasAttribute('hidden');
+            }).length;
 
             if (counter) {
                 var template = counter.getAttribute('data-template') || 'Showing {shown} of {total} records';
