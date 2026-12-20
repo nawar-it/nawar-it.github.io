@@ -636,3 +636,65 @@
     });
 
 })();
+
+/* ---------- hosting provider comparison: search and filters ---------- */
+(function () {
+    var root = document.querySelector('.site-hp-catalogue');
+    if (!root) return;
+    var search = root.querySelector('[data-hp-search]');
+    var band = root.querySelector('[data-hp-band]');
+    var payout = root.querySelector('[data-hp-payout]');
+    var chips = Array.prototype.slice.call(root.querySelectorAll('[data-hp-recurring]'));
+    var cards = Array.prototype.slice.call(root.querySelectorAll('[data-hp-card]'));
+    var counter = root.querySelector('[data-hp-count]');
+    var empty = root.querySelector('[data-hp-empty]');
+    if (!cards.length) return;
+    var recurring = 'all';
+
+    function apply() {
+        var query = search ? String(search.value || '').trim().toLowerCase() : '';
+        var bandValue = band ? band.value : 'all';
+        var payoutValue = payout ? payout.value : 'all';
+        var shown = 0;
+        cards.forEach(function (card) {
+            var match = true;
+            if (recurring !== 'all' && card.getAttribute('data-recurring') !== recurring) match = false;
+            if (bandValue !== 'all' && card.getAttribute('data-band') !== bandValue) match = false;
+            if (payoutValue !== 'all' && card.getAttribute('data-payout') !== payoutValue) match = false;
+            if (query && (card.getAttribute('data-name') || '').indexOf(query) === -1) match = false;
+            if (match) {
+                card.removeAttribute('hidden');
+                shown += 1;
+            } else {
+                card.setAttribute('hidden', '');
+            }
+        });
+        if (counter) {
+            var template = counter.getAttribute('data-template') || 'Showing {shown} of {total} providers';
+            counter.textContent = template.replace('{shown}', String(shown)).replace('{total}', String(cards.length));
+        }
+        if (empty) {
+            if (shown) empty.setAttribute('hidden', '');
+            else empty.removeAttribute('hidden');
+        }
+    }
+
+    chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+            recurring = chip.getAttribute('data-hp-recurring') || 'all';
+            chips.forEach(function (other) {
+                var on = other === chip;
+                other.classList.toggle('is-active', on);
+                other.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            apply();
+        });
+    });
+    if (search) {
+        search.addEventListener('input', apply);
+        search.addEventListener('search', apply);
+    }
+    if (band) band.addEventListener('change', apply);
+    if (payout) payout.addEventListener('change', apply);
+    apply();
+})();
