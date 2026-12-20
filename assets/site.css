@@ -6362,6 +6362,8 @@ summary:focus-visible {
    They now span the window, with their inner content held where it was. */
 @media (min-width: 1200px) {
     html { overflow-x: clip; }
+    /* the page container clips its children; the full-bleed bands must paint past it */
+    .file-card.file-card { overflow: visible; }
     .site-header,
     .site-banner,
     .site-footer {
