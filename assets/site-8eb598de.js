@@ -939,6 +939,13 @@
         var params = new URLSearchParams(window.location.search);
         function pick(control, names, dir) {
             if (!control) return;
+            if (!control.options) {
+                for (var k = 0; k < names.length; k += 1) {
+                    var raw = params.get(names[k]);
+                    if (raw) { control.value = raw; return; }
+                }
+                return;
+            }
             for (var i = 0; i < names.length; i += 1) {
                 var wanted = params.get(names[i]);
                 if (!wanted) continue;
