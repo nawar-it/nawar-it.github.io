@@ -6241,3 +6241,29 @@ summary:focus-visible {
     .nx-filters { grid-template-columns: minmax(0, 1fr); }
     .nx-tab { padding: 9px 12px; font-size: 13px; }
 }
+
+/* ---------- Utility strip above the header, and the footer extras ---------- */
+.site-utility { background: #071b3d; color: #cfe0f7; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.site-utility-inner { max-width: 1200px; margin: 0 auto; padding: 7px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.site-utility-left { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.site-utility-item { font-size: 12.5px; color: #cfe0f7; text-decoration: none; }
+.site-utility-item:hover { color: #fff; }
+.site-utility-right .site-lang-link { color: #cfe0f7; }
+.site-utility-right .site-lang-on { color: #fff; font-weight: 700; }
+.nx-hero-badge { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-right: 8px; border-radius: 50%; background: #16a34a; color: #fff; font-size: 11px; font-weight: 700; }
+[dir='rtl'] .nx-hero-badge { margin-right: 0; margin-left: 8px; }
+.site-footer-extra { max-width: 1200px; margin: 0 auto; padding: 22px 20px 6px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.site-footer-news-title { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: #fff; }
+.site-footer-news-form { display: flex; gap: 8px; }
+.site-footer-news-form input { padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.06); color: #fff; font-size: 13.5px; min-width: 220px; }
+.site-footer-news-form input::placeholder { color: #9fb4d4; }
+.site-footer-news-form button { padding: 10px 16px; border: 0; border-radius: 8px; background: #f97316; color: #fff; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.site-footer-social { display: flex; gap: 14px; }
+.site-footer-social a { font-size: 13px; color: #cfe0f7; text-decoration: none; }
+.site-footer-social a:hover { color: #fff; }
+@media (max-width: 700px) {
+    .site-utility-inner { flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px 14px; }
+    .site-utility-left { gap: 12px; }
+    .site-footer-news-form { width: 100%; }
+    .site-footer-news-form input { min-width: 0; width: 100%; }
+}
