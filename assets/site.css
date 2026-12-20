@@ -5153,3 +5153,18 @@ summary:focus-visible {
     .site-sup-field { grid-template-columns: 1fr auto; }
     .site-sup-notes { padding: 18px; }
 }
+
+/* Anchored plan sections keep clear of the sticky header. */
+[id^='plan-'],
+#request {
+    scroll-margin-top: 96px;
+}
+.site-menu-btn[aria-expanded='true'] .site-menu-bars {
+    background: transparent;
+}
+.site-menu-btn[aria-expanded='true'] .site-menu-bars::before {
+    transform: translateY(6px) rotate(45deg);
+}
+.site-menu-btn[aria-expanded='true'] .site-menu-bars::after {
+    transform: translateY(-6px) rotate(-45deg);
+}
