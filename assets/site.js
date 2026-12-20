@@ -568,9 +568,10 @@
             });
             if (counter) {
                 var template = counter.getAttribute('data-template') || 'Showing {shown} of {total} products';
+                var totalProducts = counter.getAttribute('data-store-total') || String(cards.length);
                 counter.textContent = template
                     .replace('{shown}', String(shown))
-                    .replace('{total}', String(cards.length));
+                    .replace('{total}', String(totalProducts));
             }
             if (empty) {
                 if (shown) empty.setAttribute('hidden', '');
