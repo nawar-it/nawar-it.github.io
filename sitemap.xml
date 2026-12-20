@@ -26,11 +26,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nawar-it.github.io/hosting-providers/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://nawar-it.github.io/services/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.8</priority>
@@ -297,11 +292,6 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/dedicated/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nawar-it.github.io/ar/hosting-providers/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.6</priority>
   </url>
