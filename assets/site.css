@@ -6638,3 +6638,16 @@ input.site-input[readonly] { overflow: hidden; white-space: nowrap; text-overflo
 
 a.site-vps-name { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(37,99,235,.35); }
 a.site-vps-name:hover { border-bottom-color: currentColor; }
+
+/* ---------- Footer and Arabic menu, 20 Dec ---------- */
+
+/* The newsletter column is gone from the footer, so the grid is four columns, not five. */
+.nx-f-inner { grid-template-columns: 1.4fr 1fr 1fr 1.4fr; }
+@media (max-width: 900px) { .nx-f-inner { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .nx-f-inner { grid-template-columns: 1fr; } }
+
+/* The Arabic services dropdown carries the 28 service pages as well as the seven
+   categories: it needs a readable width, wrapping titles and its own scroll. */
+.site-nav-panel-svc { min-width: 320px; max-height: 70vh; overflow-y: auto; overscroll-behavior: contain; }
+.site-nav-panel-svc .site-nav-child { white-space: normal; line-height: 1.45; }
+.site-nav-svc { font-size: 13px; }
