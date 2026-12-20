@@ -6635,3 +6635,6 @@ a[href^='tel:'] { direction: ltr; unicode-bidi: isolate; }
 
 /* the readonly Service field on a service page clipped mid-word on a phone */
 input.site-input[readonly] { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+a.site-vps-name { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(37,99,235,.35); }
+a.site-vps-name:hover { border-bottom-color: currentColor; }
