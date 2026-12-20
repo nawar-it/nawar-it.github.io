@@ -1,5 +1,7 @@
-/* Nawar IT Solutions - static site behaviour: category filters and the request form.
-   The pages are pre-rendered HTML; this file adds only the two interactive parts. */
+/* Nawar IT Solutions - static site behaviour.
+   The pages are pre-rendered HTML; this file adds the interactive parts: the mobile menu,
+   the service category filters, the layered hero, the supplier comparison, the managed plan
+   anchors and the request form. Nothing here needs a framework. */
 (function () {
     'use strict';
 
