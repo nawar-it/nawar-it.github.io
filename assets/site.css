@@ -6374,3 +6374,150 @@ summary:focus-visible {
 
 .site-footer { background: #07152B; }
 .site-footer .nx-f { background: transparent; }
+
+/* ---------- Homepage banner bar ----------
+   His artwork already carries the headline, the sub-line and the two buttons, so the four
+   messages sit in a slim bar under the picture rather than over it: the picture stays
+   exactly as he drew it, and nothing is masked. One system with the interior banner band:
+   same navy, same full width, one message at a time. */
+@media (min-width: 1200px) {
+    .nx-hero-art,
+    .nx-promobar,
+    .nx-truststrip {
+        margin-inline: calc(50% - 50vw);
+    }
+    .nx-truststrip-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding-inline: 20px;
+    }
+}
+.nx-promobar {
+    background: #04122e;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    color: #e6eefc;
+}
+.nx-promobar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 58px;
+}
+.nx-promobar .site-banner-track {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.nx-promobar .site-hero-slide {
+    margin: 0;
+    padding: 0;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #e6eefc;
+}
+.nx-promobar-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+}
+.nx-promobar .site-banner-dots { gap: 4px; }
+.nx-promobar-dot {
+    position: relative;
+    width: 30px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+.nx-promobar-dot::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.3);
+}
+.nx-promobar-dot.is-active::after { background: #f97316; }
+.nx-promobar-dot:hover::after { background: rgba(255, 255, 255, 0.55); }
+.nx-promobar-dot.is-active:hover::after { background: #ff8c3a; }
+.nx-promobar-dot:focus-visible { outline: 2px solid #f97316; outline-offset: -4px; }
+.nx-promobar-pause {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 50%;
+    background: transparent;
+    color: #ffffff;
+    cursor: pointer;
+}
+.nx-promobar-pause:hover { border-color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+.nx-promobar-pause:focus-visible { outline: 2px solid #f97316; outline-offset: 2px; }
+.nx-promobar-pause svg { width: 14px; height: 14px; display: block; fill: currentColor; }
+.nx-promobar-pause .ic-play { display: none; }
+.nx-promobar-pause.is-paused .ic-play { display: block; }
+.nx-promobar-pause.is-paused .ic-pause { display: none; }
+
+@media (max-width: 719px) {
+    .nx-promobar-inner {
+        flex-wrap: wrap;
+        gap: 2px;
+        padding: 12px 20px 6px;
+        min-height: 0;
+    }
+    .nx-promobar .site-banner-track { flex: 1 1 100%; }
+    .nx-promobar .site-hero-slide { font-size: 14px; }
+    .nx-promobar-controls {
+        flex: 1 1 100%;
+        justify-content: space-between;
+        margin-top: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-banner-track > .site-hero-slide { transition: none; }
+    .nx-promobar-pause { display: none; }
+}
+
+/* ---------- Interior banner: shorter than the homepage, same artwork treatment ---------- */
+.site-banner-inner {
+    min-height: 264px;
+    padding: 30px 24px;
+    gap: 40px;
+}
+.site-banner-anchor img {
+    width: 200px;
+    height: 200px;
+}
+@media (max-width: 900px) {
+    .site-banner-inner { min-height: 0; padding: 32px 24px; }
+}
+
+/* the software pages wrap the banner in .site-section--banner, whose own -20px margin is
+   more specific than the full-bleed rule; give them the same treatment from 1200px up */
+@media (min-width: 1200px) {
+    .site-section--banner .site-banner {
+        margin-inline: calc(50% - 50vw);
+        padding-inline: calc(50vw - 50%);
+    }
+}
+
+/* The two hero buttons are drawn into his artwork; on a narrow screen the band is only
+   about 100px tall, so give the real links over them a tap area a finger can hit. */
+@media (max-width: 719px) {
+    .nx-hot {
+        top: 69.75%;
+        height: 44px;
+        transform: translateY(-50%);
+    }
+}
