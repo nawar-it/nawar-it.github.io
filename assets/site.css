@@ -6321,7 +6321,7 @@ summary:focus-visible {
 
 /* plan comparison: the two exits in the last column */
 .site-vps-buy{white-space:nowrap}
-.site-vps-buy-link{display:inline-block;font-size:13px;font-weight:600;line-height:1.3;color:#F58220;text-decoration:none;border-bottom:1px solid rgba(245,130,32,.35);padding:3px 0;margin-right:14px}
+.site-vps-buy-link{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:600;line-height:1.3;color:#F58220;text-decoration:none;border-bottom:1px solid rgba(245,130,32,.35);padding:3px 0;margin-right:14px}
 .site-vps-buy-link:hover{color:#FF9A32;border-bottom-color:#FF9A32}
 .site-vps-buy-link.is-quote{color:#10213D;border-bottom-color:#DCE5F0}
 .site-vps-buy-link.is-quote:hover{color:#F58220;border-bottom-color:#F58220}
