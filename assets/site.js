@@ -33,7 +33,11 @@
                         card.setAttribute('hidden', '');
                     }
                 });
-                if (counter) {
+                shown = (tableRows.length ? tableRows : cards).filter(function (record) {
+                return !record.hasAttribute('hidden');
+            }).length;
+
+            if (counter) {
                     var label = chip.getAttribute('data-label') || '';
                     counter.textContent =
                         'Showing ' + shown + ' of ' + total + ' services' +
@@ -424,9 +428,12 @@
         var reset = root.querySelector('[data-sup-reset]');
         var counter = root.querySelector('[data-sup-count]');
         var empty = root.querySelector('[data-sup-empty]');
-        var records = Array.prototype.slice.call(root.querySelectorAll('tr[data-category], .site-sup-card'));
+        var tableRows = Array.prototype.slice.call(root.querySelectorAll('tr[data-category]'));
+        var cards = Array.prototype.slice.call(root.querySelectorAll('.site-sup-card'));
+        var records = tableRows.concat(cards);
         if (!records.length) return;
-        var total = records.length;
+        /* the table and the card list carry the same records, so the count follows one of them */
+        var total = tableRows.length || cards.length;
 
         function on(id) {
             var found = root.querySelector('[data-sup-toggle="' + id + '"]');
@@ -454,7 +461,6 @@
                 });
                 if (match) {
                     record.removeAttribute('hidden');
-                    shown += 1;
                 } else {
                     record.setAttribute('hidden', '');
                     var detail = record.nextElementSibling;
