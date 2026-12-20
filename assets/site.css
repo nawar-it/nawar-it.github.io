@@ -5168,3 +5168,222 @@ summary:focus-visible {
 .site-menu-btn[aria-expanded='true'] .site-menu-bars::after {
     transform: translateY(-6px) rotate(-45deg);
 }
+
+/* ---------- Licence catalogue ---------- */
+
+.site-store-controls {
+    display: grid;
+    gap: 14px;
+    padding: 18px;
+    margin-bottom: 22px;
+    background: var(--site-surface);
+    border: 1px solid var(--site-line);
+    border-radius: 14px;
+    box-shadow: var(--site-shadow);
+}
+.site-store-search,
+.site-store-brand {
+    display: grid;
+    gap: 6px;
+}
+.site-store-search-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--site-neutral);
+}
+.site-store-search input,
+.site-store-brand select {
+    font: inherit;
+    font-size: 15px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--site-line-strong);
+    background: #fff;
+    color: var(--site-text);
+    width: 100%;
+}
+.site-store-search input:focus-visible,
+.site-store-brand select:focus-visible {
+    outline: 2px solid var(--site-secondary-fill);
+    outline-offset: 1px;
+}
+.site-store-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.site-store-chip {
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--site-line-strong);
+    background: #fff;
+    color: var(--site-neutral);
+    cursor: pointer;
+}
+.site-store-chip:hover { border-color: var(--site-primary); color: var(--site-primary); }
+.site-store-chip.is-active { background: var(--site-primary); border-color: var(--site-primary); color: #fff; }
+.site-store-count {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--site-text);
+}
+.site-store-empty {
+    margin: 0 0 20px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: #f1f3f6;
+    color: var(--site-neutral);
+    font-size: 14px;
+}
+.site-store-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+}
+.site-store-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--site-surface);
+    border: 1px solid var(--site-line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--site-shadow);
+    transition: box-shadow 180ms ease, transform 180ms ease;
+}
+.site-store-card:hover { box-shadow: var(--site-shadow-hover); transform: translateY(-2px); }
+.site-store-art {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 4px;
+    min-height: 132px;
+    padding: 16px;
+    color: #fff;
+    background: linear-gradient(150deg, #2d144b, #4a2472);
+}
+.site-store-art[data-tone='bitdefender'] { background: linear-gradient(150deg, #2d144b, #6d2f8f); }
+.site-store-art[data-tone='eset'] { background: linear-gradient(150deg, #12315e, #1f6fb2); }
+.site-store-art[data-tone='avira'] { background: linear-gradient(150deg, #8c1414, #c22b2b); }
+.site-store-art[data-tone='kaspersky'] { background: linear-gradient(150deg, #0f3d33, #1c7a63); }
+.site-store-art[data-tone='malwarebytes'] { background: linear-gradient(150deg, #12294d, #2b6bb0); }
+.site-store-art[data-tone='avg'] { background: linear-gradient(150deg, #2b1d5e, #6b3fb0); }
+.site-store-art[data-tone='norton'] { background: linear-gradient(150deg, #3a1c00, #b45309); }
+.site-store-art[data-tone='mcafee'] { background: linear-gradient(150deg, #7a1010, #c62828); }
+.site-store-art[data-tone='acronis'] { background: linear-gradient(150deg, #0e2b3d, #17627f); }
+.site-store-art[data-tone='veeam'] { background: linear-gradient(150deg, #0f3a1c, #1f7a3a); }
+.site-store-art[data-tone='microsoft'] { background: linear-gradient(150deg, #1b2a4a, #3f6fb5); }
+.site-store-art[data-tone='plesk'] { background: linear-gradient(150deg, #1a2f4a, #2f6f9e); }
+.site-store-art[data-tone='cpanel'] { background: linear-gradient(150deg, #3a2a12, #b07a1e); }
+.site-store-art-brand {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+.site-store-art-edition {
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.35;
+}
+.site-store-art-tag {
+    position: absolute;
+    top: 12px;
+    inset-inline-end: 12px;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 999px;
+    padding: 3px 8px;
+}
+.site-store-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    flex: 1;
+}
+.site-store-name {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--site-primary);
+    line-height: 1.3;
+}
+.site-store-meta {
+    margin: 0;
+    font-size: 12px;
+    color: var(--site-muted);
+}
+.site-store-includes {
+    margin: 0;
+    padding-inline-start: 16px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--site-neutral);
+    display: grid;
+    gap: 3px;
+}
+.site-store-price {
+    margin: 4px 0 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--site-text);
+}
+.site-store-unit {
+    display: block;
+    margin-top: 2px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--site-muted);
+}
+.site-store-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--site-line);
+    flex-wrap: wrap;
+}
+.site-store-actions .site-btn {
+    font-size: 13px;
+    padding: 9px 14px;
+}
+.site-store-tp {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    color: var(--site-neutral);
+    text-decoration: none;
+}
+.site-store-tp:hover { color: var(--site-primary); }
+.site-store-tp-score { font-weight: 700; color: var(--site-text); }
+.site-store-tp-label { color: var(--site-muted); }
+.site-store-stars { display: inline-flex; gap: 1px; }
+.site-store-star {
+    width: 9px;
+    height: 9px;
+    background: #d7dbe0;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.site-store-star.is-full { background: #00b67a; }
+.site-store-star.is-half { background: linear-gradient(90deg, #00b67a 50%, #d7dbe0 50%); }
+.site-store-note {
+    margin-top: 22px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--site-muted);
+}
+@media (min-width: 768px) {
+    .site-store-controls { grid-template-columns: 1.4fr 1fr; align-items: end; }
+    .site-store-chips { grid-column: 1 / -1; }
+    .site-store-count { grid-column: 1 / -1; }
+}

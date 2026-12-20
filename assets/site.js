@@ -536,6 +536,67 @@
         apply();
     });
 
+
+    /* ---------- licence catalogue: search and filters ---------- */
+
+    Array.prototype.forEach.call(document.querySelectorAll('.site-store'), function (root) {
+        var search = root.querySelector('[data-store-search]');
+        var brand = root.querySelector('[data-store-brand]');
+        var chips = Array.prototype.slice.call(root.querySelectorAll('[data-store-chip]'));
+        var cards = Array.prototype.slice.call(root.querySelectorAll('[data-store-card]'));
+        var counter = root.querySelector('[data-store-count]');
+        var empty = root.querySelector('[data-store-empty]');
+        if (!cards.length) return;
+        var activeChip = 'all';
+
+        function apply() {
+            var query = search ? String(search.value || '').trim().toLowerCase() : '';
+            var brandValue = brand ? brand.value : '';
+            var shown = 0;
+            cards.forEach(function (card) {
+                var haystack = card.getAttribute('data-name') || '';
+                var match = true;
+                if (activeChip !== 'all' && card.getAttribute('data-category') !== activeChip) match = false;
+                if (brandValue && card.getAttribute('data-brand') !== brandValue) match = false;
+                if (query && haystack.indexOf(query) === -1) match = false;
+                if (match) {
+                    card.removeAttribute('hidden');
+                    shown += 1;
+                } else {
+                    card.setAttribute('hidden', '');
+                }
+            });
+            if (counter) {
+                var template = counter.getAttribute('data-template') || 'Showing {shown} of {total} products';
+                counter.textContent = template
+                    .replace('{shown}', String(shown))
+                    .replace('{total}', String(cards.length));
+            }
+            if (empty) {
+                if (shown) empty.setAttribute('hidden', '');
+                else empty.removeAttribute('hidden');
+            }
+        }
+
+        chips.forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                activeChip = chip.getAttribute('data-store-chip') || 'all';
+                chips.forEach(function (other) {
+                    var on = other === chip;
+                    other.classList.toggle('is-active', on);
+                    other.setAttribute('aria-pressed', on ? 'true' : 'false');
+                });
+                apply();
+            });
+        });
+        if (search) {
+            search.addEventListener('input', apply);
+            search.addEventListener('search', apply);
+        }
+        if (brand) brand.addEventListener('change', apply);
+        apply();
+    });
+
     /* ---------- mobile menu ---------- */
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-site-menu-toggle]'), function (button) {
