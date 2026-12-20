@@ -6348,3 +6348,10 @@ summary:focus-visible {
 .site-vps-table .site-vps-price{min-width:152px}
 .site-vps-table .site-vps-unit,
 .site-vps-table .site-vps-billing{white-space:nowrap}
+
+/* comparison table: CPU, memory and disk share one column so the table fits and scans */
+.site-spec{display:inline-block;margin-inline-end:12px;white-space:nowrap}
+.site-spec-sort{display:inline-flex;gap:8px;margin-inline-start:10px}
+.site-spec-sort .site-vps-sort{padding:0;font-size:11px}
+.site-vps-annual{color:#F58220;text-decoration:none;border-bottom:1px solid rgba(245,130,32,.35)}
+.site-vps-table tbody td:nth-child(6){white-space:nowrap}
