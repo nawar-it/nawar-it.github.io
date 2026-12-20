@@ -6114,9 +6114,15 @@ summary:focus-visible {
     .site-header-cta { padding: 0 11px; font-size: 12px; min-height: 40px; letter-spacing: 0; }
 }
 
-/* Phone: the wide orange glow spilled across the top of the hero as a brown band,
-   so on small screens it is a corner light instead of a wash. */
+/* Phone: the 1100px orange radial in the hero background covered the whole top of a
+   390px screen and read as a brown band, so on small screens it is a corner light. */
 @media (max-width: 767px) {
+    .site-lhero {
+        background:
+            radial-gradient(360px 220px at 100% -8%, rgba(230, 81, 0, 0.22), rgba(0, 0, 0, 0) 70%),
+            linear-gradient(152deg, #1c0c30 0%, #2d144b 46%, #3a1a5e 100%);
+    }
+
     .site-lhero-glow-a {
         width: 280px;
         height: 280px;
