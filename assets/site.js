@@ -586,6 +586,14 @@
             select.value = match[1];
         }
 
+        Array.prototype.forEach.call(document.querySelectorAll('[data-plan-link]'), function (link) {
+            link.addEventListener('click', function () {
+                var slug = link.getAttribute('data-plan-link');
+                var select = form.querySelector('[name="service"]');
+                if (select && select.tagName === 'SELECT') select.value = slug;
+            });
+        });
+
         window.addEventListener('hashchange', preselect);
         preselect();
     });
