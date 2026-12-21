@@ -1,0 +1,30 @@
+name: ar-dollars
+on:
+  push:
+    paths:
+      - '.github/workflows/ar-dollars.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Convert dollar amounts written with the word, not the symbol
+        run: |
+          set -e
+          z='ar-dollars.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "fc90e0c275060fe423bbe69c08b25e2b46b68d66ca4cb98edc765b91d4d8d85e"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/ar-dollars.yml .github/workflows/prose-prices.yml
+          echo "data-usd nodes: $(grep -rho 'data-usd=' --include='*.html' . | wc -l)"
+          test "$(grep -rho 'data-usd=' --include='*.html' . | wc -l)" -eq 840
+          test "$(grep -c '<span data-usd="11.38">' ar/hosting/index.html)" -eq 1
+          test "$(grep -c 'assets/currency.js?v=2' ar/hosting/index.html)" -eq 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Arabic prose: dollar amounts written as a number plus the word now convert too"
+          git push
