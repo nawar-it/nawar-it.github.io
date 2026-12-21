@@ -69,10 +69,16 @@ html{overflow-x:clip}
 
 /* Hero: full-bleed band at the source image's own ratio (2400x833), image covers, copy over it */
 @media (min-width:821px){
-  .nx2-hero{aspect-ratio:2400/833;min-height:0}
-  .nx2-hero-inner{max-width:1160px;min-height:0;padding:34px 20px 38px}
+  .nx2-hero{aspect-ratio:18/5;min-height:0}
+  .nx2-hero-inner{max-width:1160px;min-height:0;padding:26px 20px 30px}
+  .nx2-hero .nx2-badge{font-size:11.5px;padding:5px 12px 5px 6px}
+  .nx2-hero .nx2-badge-ico{width:18px;height:18px}
+  .nx2-hero .nx2-h1{margin-top:15px}
+  .nx2-hero .nx2-lead{margin-top:13px;font-size:clamp(12px,1vw,13px);line-height:1.5}
+  .nx2-hero .nx2-actions{margin-top:20px;gap:11px}
+  .nx2-hero .nx2-btn{padding:11px 20px;font-size:13px}
   .nx2-hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,18,40,.93) 0%,rgba(6,18,40,.86) 34%,rgba(6,18,40,.42) 60%,rgba(6,18,40,0) 88%)}
   .nx2-hero-inner{position:relative;z-index:2}
-  .nx2-h1{font-size:38px;line-height:1.14}
+  .nx2-h1{font-size:30px;line-height:1.12}
   [dir='rtl'] .nx2-hero:before{background:linear-gradient(270deg,rgba(6,18,40,.93) 0%,rgba(6,18,40,.86) 34%,rgba(6,18,40,.42) 60%,rgba(6,18,40,0) 88%)}
 }
