@@ -1,0 +1,33 @@
+name: request-header
+on:
+  push:
+    paths:
+      - '.github/workflows/request-header.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Header offers a request, not a sign-in
+        run: |
+          set -e
+          z='request-header.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "28fe7469d970a83dcecf64980c95a19037146f9864a34e97fc7e7d95cd961644"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/request-header.yml
+          echo "signin/start left: $(grep -rl 'workers.dev/signin\|workers.dev/start' --include='*.html' . | wc -l)"
+          test "$(grep -rl 'workers.dev/signin\|workers.dev/start' --include='*.html' . | wc -l)" -eq 0
+          echo "pages with the new header link: $(grep -rl 'Open a request\|اطلب الآن' --include='*.html' . | wc -l)"
+          test "$(grep -rl 'Open a request\|اطلب الآن' --include='*.html' . | wc -l)" -eq 116
+          echo "arabic pages with lang=ar: $(grep -rl 'workers.dev/request?lang=ar\|&lang=ar' --include='*.html' ar | wc -l)"
+          test "$(grep -rl '&lang=ar\|request?lang=ar' --include='*.html' ar | wc -l)" -eq 58
+          test "$(sha256sum assets/chat.js | cut -d' ' -f1)" = "5fc7ff6bcf71210acb4a6ec3a388ff9945e291a0ce0501736a559677328a8f6a"
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Header: Open a request replaces Sign in and Sign up; Arabic request links carry lang=ar"
+          git push
