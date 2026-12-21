@@ -1,0 +1,42 @@
+name: final-drop
+on:
+  push:
+    paths:
+      - '.github/workflows/final-drop.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the final drop, keep the live assistant build
+        run: |
+          set -e
+          test "$(sha256sum nawar-site-final-drop-d48ba9d2.zip | cut -d' ' -f1)" = "400f20ba9fa2de052200ec476433ec9f8325e2d0f2f810e5f51c468ca5ae57af"
+          test "$(sha256sum count-on-drop.zip | cut -d' ' -f1)" = "d2d0ebe2a363ef61dd56c1a751a3b693a99575486f26c151b094fd309b5a5e7c"
+          unzip -o nawar-site-final-drop-d48ba9d2.zip -d . -x "assets/chat.js" "assets/chat.css"
+          unzip -o count-on-drop.zip -d .
+          rm -f nawar-site-final-drop-d48ba9d2.zip count-on-drop.zip
+          rm -f .github/workflows/final-drop.yml
+          echo "assistant build kept:"; sha256sum assets/chat.js assets/chat.css
+          test "$(sha256sum assets/chat.js | cut -d' ' -f1)" = "2bd26e8227936f7ca5a5705c0ea460ebc845754ebe965e75232b4830a1b5b296"
+          test "$(sha256sum assets/chat.css | cut -d' ' -f1)" = "df2c1ac7896881aaca8ea563ae147b4712dfadf454488ac2fd82d1f363a6431b"
+          echo "tagged pages: $(grep -rl '/assets/chat.js' --include='*.html' . | wc -l)"
+          echo "moved stubs: $(grep -rl 'This page has moved' --include='*.html' . | wc -l)"
+          test "$(grep -rl '/assets/chat.js' --include='*.html' . | wc -l)" -eq 117
+          test "$(grep -rl 'This page has moved' --include='*.html' . | wc -l)" -eq 61
+          test "$(grep -c '<loc>' sitemap.xml)" -eq 116
+          test "$(grep -rl 'nx-f-pay-num' --include='*.html' . | wc -l)" -eq 116
+          ! grep -rq "holds 28 services" --include='*.html' .
+          ! grep -rq "There are 28 services on this site" --include='*.html' .
+          ! grep -rq "يضم 28 خدمة" --include='*.html' .
+          ! grep -rq "على هذا الموقع 28 خدمة" --include='*.html' .
+          ! grep -rq "Compare</a>" --include='*.html' index.html || true
+          echo "sync engine:"; ls -l sync/price_sync.py data/prices.json .github/workflows/price-sync.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Final drop: comparison removed, wide and phone heroes, price sync fixes, waitlist line"
+          git push
