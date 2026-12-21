@@ -150,3 +150,32 @@ html{overflow-x:clip}
 /* hero bottom melts into the four-item strip: no visible edge at the junction */
 .nx2-hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:58px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,26,51,0) 0%,rgba(10,26,51,.55) 45%,rgba(10,26,51,.92) 78%,#0a1a33 100%)}
 @media (max-width:900px){.nx2-hero:after{height:40px}}
+
+/* ---------- Service cards hug their content; every icon sits in one box ---------- */
+
+.nx2-card {
+    min-height: 0;
+    padding: 20px 12px;
+    justify-content: center;
+}
+.nx2-card .nx2-card-ico {
+    width: 56px;
+    height: 56px;
+    min-height: 56px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.nx2-card .nx2-card-ico img {
+    width: auto;
+    height: auto;
+    max-height: 100%;
+    max-width: 100%;
+    display: block;
+}
+@media (max-width: 620px) {
+    .nx2-card {
+        padding: 16px 8px;
+    }
+}
