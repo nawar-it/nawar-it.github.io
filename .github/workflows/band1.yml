@@ -1,0 +1,43 @@
+name: band1
+on:
+  push:
+    paths:
+      - '.github/workflows/band1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vendor band under the hero, whole-number prices
+        run: |
+          set -e
+          z='band1.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "207d9b78126c5d5cb0ec09d7adbd89e684e1cafe2b939eb705828c31ef75dd38"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/band1.yml
+          test "$(grep -o 'Math.round' assets/currency.js | wc -l)" -ge 1
+          test "$(grep -o 'toFixed(2)' assets/currency.js | wc -l)" -eq 0
+          test "$(grep -o 'currency\.js?v=3' index.html | wc -l)" -eq 0
+          test "$(grep -o 'currency\.js?v=4' index.html | wc -l)" -ge 1
+          test "$(grep -rl 'currency\.js?v=3' --include='*.html' . | wc -l)" -eq 0
+          test "$(grep -rl 'currency\.js?v=4' --include='*.html' . | wc -l)" -ge 80
+          test "$(grep -o 'home2\.css?v=15' index.html | wc -l)" -eq 1
+          test "$(grep -o 'home2\.css?v=15' ar/index.html | wc -l)" -eq 1
+          test "$(grep -o 'margin-top:0' assets/home2.css | wc -l)" -ge 1
+          python3 - <<'PY'
+          import sys
+          for f in ['index.html','ar/index.html']:
+              h=open(f,encoding='utf-8').read()
+              b=h.find('nx2-logos is-brand'); s=h.find('nx2-feats')
+              assert b>0 and s>b, (f,b,s)
+              print(f,'band before strip ok',b,s)
+          PY
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Vendor band moves under the hero; prices render as whole numbers"
+          git push
