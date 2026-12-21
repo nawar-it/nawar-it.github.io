@@ -1,0 +1,39 @@
+name: nav1
+on:
+  push:
+    paths:
+      - '.github/workflows/nav1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nav pass, hero subtext, trusted strip below the cards
+        run: |
+          set -e
+          unzip -o -q nav1.zip -d .
+          rm -f nav1.zip
+          rm -f .github/workflows/nav1.yml
+          test "$(grep -o 'Clear prices before you commit. Since 2010. 24/7.' index.html | wc -l)" -ge 1
+          test "$(grep -o 'Cloud &amp; M365' index.html | wc -l)" -ge 1
+          test "$(grep -o 'site-nav-link site-nav-parent' index.html | wc -l)" -eq 4
+          test "$(grep -o 'site-nav-link is-active' index.html | wc -l)" -eq 0
+          test "$(grep -o 'site-nav-link is-active' about/index.html | wc -l)" -ge 1
+          test "$(grep -rl 'site.css?v=nav1' --include='*.html' . | wc -l)" -ge 110
+          test "$(grep -o '/\* nav pass:' assets/site.css | wc -l)" -ge 1
+          test "$(grep -o 'width:34px;height:2px;background:#f97316' assets/home2.css | wc -l)" -ge 1
+          python3 - <<'PY'
+          for f in ['index.html','ar/index.html']:
+              h=open(f,encoding='utf-8').read()
+              b=h.find('nx2-logos is-brand'); c=h.find('nx2-solutions')
+              assert c>0 and b>c, (f,b,c)
+              print(f,'strip below cards ok',c,b)
+          PY
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Nav pass, hero subtext, trusted strip below the service cards"
+          git push
