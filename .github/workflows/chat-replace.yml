@@ -1,0 +1,28 @@
+name: chat-replace
+on:
+  push:
+    paths:
+      - '.github/workflows/chat-replace.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  replace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace assets/chat.js with the corrected build
+        run: |
+          sha256sum assets/chat.js.new
+          echo "fed0d278f1a5a4298c883b2ca725967a1e8753e27769ce044b6c1ad74c3b02c6  assets/chat.js.new" | sha256sum -c -
+          cp assets/chat.js.new assets/chat.js
+          rm assets/chat.js.new
+          sha256sum assets/chat.js
+          echo "fed0d278f1a5a4298c883b2ca725967a1e8753e27769ce044b6c1ad74c3b02c6  assets/chat.js" | sha256sum -c -
+      - name: Commit and push
+        run: |
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Assistant: plan prices by size, Arabic delivery and punctuation fixes"
+          git push
