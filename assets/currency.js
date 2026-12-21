@@ -1,7 +1,7 @@
 (function(){
   var SEL='[data-usd]';
   function pad(n){var p=n.toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return p.join('.');}
-  function fmt(v,sym){var s=pad(v);return /^[A-Z]{3}$/.test(sym)?sym+' '+s:s+s;}
+  function fmt(v,sym){var s=pad(v);return /^[A-Z]{3}$/.test(sym)?sym+' '+s:sym+s;}
   function apply(d){
     if(!d||!d.rate||!d.symbol)return;
     var nodes=document.querySelectorAll(SEL);
