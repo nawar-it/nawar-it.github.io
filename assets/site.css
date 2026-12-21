@@ -6697,3 +6697,7 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
 .site-nav-home{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;min-height:36px;border-radius:10px;background:#0b1230;color:#fff;padding:0}
 .site-nav-home:hover{background:#16295a;color:#fff}
 .site-nav-home svg{width:17px;height:17px;display:block}
+
+/* the utility-strip request link is gone; the language switcher no longer needs its divider */
+.site-utility-right > .site-lang:first-child { border-left: 0; padding-left: 0; }
+[dir='rtl'] .site-utility-right > .site-lang:first-child { border-right: 0; padding-right: 0; }
