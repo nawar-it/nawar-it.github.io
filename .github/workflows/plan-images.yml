@@ -1,0 +1,37 @@
+name: plan-images
+on:
+  push:
+    paths:
+      - '.github/workflows/plan-images.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Family images for plan cards
+        run: |
+          set -e
+          z='plan-images.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "e633ba16da398b4cc51271cca3f094b33320657d99b751ed2f429471831034e7"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/plan-images.yml .github/workflows/site-drop.yml .github/workflows/site-drop2.yml
+          nv=$(grep -rho 'request?item=NV[^"]*' --include='*.html' . | grep -c '01-new-linux-vps-setup')
+          ns=$(grep -rho 'request?item=NS[^"]*' --include='*.html' . | grep -c '10-proxmox-network-storage')
+          nd=$(grep -rho 'request?item=ND[^"]*' --include='*.html' . | grep -c '08-proxmox-ve-install')
+          echo "NV with server image: $nv | NS with storage image: $ns | ND with node image: $nd"
+          test "$nv" -ge 12
+          test "$ns" -ge 10
+          test "$nd" -ge 8
+          test "$(grep -rho 'request?item=NV[^"]*' --include='*.html' . | grep -c '24-website-server-deployment')" -eq 0
+          test "$(grep -rho 'request?item=NS[^"]*' --include='*.html' . | grep -c '24-website-server-deployment')" -eq 0
+          test "$(grep -rho 'request?item=[^"]*' --include='*.html' . | grep -c 'img=')" -ge 242
+          test "$(grep -rho 'request?item=[^"]*' --include='*.html' . | grep -c 'desc=')" -ge 242
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Plan cards: one image per plan family - server rack for compute VPS, storage for NS, node for dedicated"
+          git push
