@@ -1,0 +1,30 @@
+name: hero-smaller
+on:
+  push:
+    paths:
+      - '.github/workflows/hero-smaller.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hero block scaled down 20 percent
+        run: |
+          set -e
+          z='hero-smaller.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "7d89da3b0686229a4997ab9d9bcafc3e38153391be5b6d95ec5e6895d3385dda"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/hero-smaller.yml
+          test "$(grep -c 'aspect-ratio:18/5' assets/home2.css)" -eq 1
+          test "$(grep -c 'font-size:30px' assets/home2.css)" -eq 1
+          test "$(grep -c 'home2.css?v=6' index.html)" -eq 1
+          test "$(grep -c 'home2.css?v=6' ar/index.html)" -eq 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Hero block 20 percent smaller: band and copy scaled together, image still covers"
+          git push
