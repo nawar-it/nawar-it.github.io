@@ -6263,8 +6263,14 @@ summary:focus-visible {
 .site-footer-social a { font-size: 13px; color: #cfe0f7; text-decoration: none; }
 .site-footer-social a:hover { color: #fff; }
 @media (max-width: 700px) {
-    .site-utility-inner { flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px 14px; }
-    .site-utility-left { gap: 12px; }
+    /* One deliberate row: phone, support, WhatsApp. Email, language and socials move into the menu. */
+    .site-utility-inner { flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: 0; padding: 7px 14px; }
+    .site-utility-left { width: 100%; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+    .site-utility-left .site-utility-item { font-size: 12px; white-space: nowrap; }
+    .site-utility-left .site-utility-item + .site-utility-item { border-left: 0; padding-left: 0; margin-left: 0; }
+    .site-utility-left a[href^="mailto:"] { display: none; }
+    .site-utility-left .site-utility-wa { display: inline-flex; align-items: center; }
+    .site-utility-right { display: none; }
     .site-footer-news-form { width: 100%; }
     .site-footer-news-form input { min-width: 0; width: 100%; }
 }
@@ -6746,3 +6752,41 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
 .site-utility-item{display:inline-flex;align-items:center;gap:6px}
 .site-utility-globe{opacity:.8;flex:0 0 auto}
 @media (max-width:760px){.site-utility-item+.site-utility-item{padding-left:10px;margin-left:10px}.site-utility-onsite{display:none}}
+
+/* ---------- Mobile utility bar and menu footer ---------- */
+
+.site-utility-wa {
+    display: none;
+}
+
+.site-menu-utility {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--site-line);
+    font-size: 13px;
+}
+.site-menu-utility-mail {
+    color: var(--site-neutral);
+    text-decoration: none;
+}
+.site-menu-utility-social {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.site-menu-utility-social a {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--site-line);
+    border-radius: 50%;
+    color: var(--site-primary);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
