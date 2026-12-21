@@ -6270,7 +6270,7 @@ summary:focus-visible {
     .site-utility-left .site-utility-item + .site-utility-item { border-left: 0; padding-left: 0; margin-left: 0; }
     .site-utility-left a[href^="mailto:"] { display: none; }
     .site-utility-left .site-utility-wa { display: inline-flex; align-items: center; }
-    .site-utility-right { display: none; }
+    .site-utility-inner > .site-utility-right { display: none; }
     .site-footer-news-form { width: 100%; }
     .site-footer-news-form input { min-width: 0; width: 100%; }
 }
