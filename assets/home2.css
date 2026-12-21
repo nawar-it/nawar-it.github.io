@@ -146,3 +146,7 @@ html{overflow-x:clip}
 /* hero -> four-item strip: one continuous surface, no seam at any width */
 .nx2-feats{background:#0a1a33;border-top:0;box-shadow:0 -1px 0 0 #0a1a33}
 @media (min-width:901px){.nx2-feats{background:#0a1a33}}
+
+/* hero bottom melts into the four-item strip: no visible edge at the junction */
+.nx2-hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:58px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,26,51,0) 0%,rgba(10,26,51,.55) 45%,rgba(10,26,51,.92) 78%,#0a1a33 100%)}
+@media (max-width:900px){.nx2-hero:after{height:40px}}
