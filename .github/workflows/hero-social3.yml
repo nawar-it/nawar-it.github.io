@@ -1,0 +1,48 @@
+name: hero-social3
+on:
+  push:
+    paths:
+      - '.github/workflows/hero-social3.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Header logo, top-bar socials, headline break, hero preview
+        run: |
+          set -e
+          z='hero-social.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "0e54de7d29b157457b398ac9afa87140dcfb5db92f53fa360173d91f98b99a88"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/hero-social.yml .github/workflows/hero-social2.yml .github/workflows/hero-social3.yml
+          echo "logo bar trimmed: $(grep -rl 'site-brand-mark-svg" viewBox="18 48 983 570"' --include='*.html' . | wc -l)"
+          test "$(grep -rl 'site-brand-mark-svg" viewBox="18 48 983 570"' --include='*.html' . | wc -l)" -ge 116
+          test "$(grep -rl 'site-brand-mark-svg" viewBox="18 48 1000 570"' --include='*.html' . | wc -l)" -eq 0
+          echo "social anchors: $(grep -rho 'class="site-social-top"' --include='*.html' . | wc -l)"
+          test "$(grep -rho 'class="site-social-top"' --include='*.html' . | wc -l)" -ge 232
+          test "$(grep -rho 'facebook.com/NawarITSolutions' --include='*.html' . | wc -l)" -ge 116
+          test "$(grep -rho 'linkedin.com/in/mohamed-nawar-b7ba3514' --include='*.html' . | wc -l)" -ge 116
+          test "$(sha256sum assets/site.css | cut -c1-8)" = "68cee753"
+          echo "pages on site.css v68cee753: $(grep -rl 'site.css?v=68cee753' --include='*.html' . | wc -l)"
+          test "$(grep -rl 'site.css?v=68cee753' --include='*.html' . | wc -l)" -ge 117
+          test "$(grep -rl 'site.css?v=808025fe' --include='*.html' . | wc -l)" -eq 0
+          test "$(grep -o 'Managed IT and<br>Infrastructure' index.html | wc -l)" -eq 1
+          test "$(grep -o 'home2.css?v=3' index.html | wc -l)" -eq 1
+          test "$(grep -o 'home2.css?v=3' ar/index.html | wc -l)" -eq 1
+          test -f preview/hero/index.html
+          test -f ar/preview/hero/index.html
+          test -f assets/home2-preview.css
+          test "$(grep -c 'noindex' preview/hero/index.html)" -eq 1
+          test "$(grep -c 'home2-preview.css?v=1' ar/preview/hero/index.html)" -eq 1
+          echo "header request buttons: $(grep -rho 'class="[^"]*site-header-cta[^"]*"' --include='*.html' . | wc -l)"
+          test "$(grep -rho 'class="[^"]*site-header-cta[^"]*"' --include='*.html' . | wc -l)" -ge 233
+          test "$(grep -rl 'workers.dev/signin\|workers.dev/start' --include='*.html' . | wc -l)" -eq 0
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Header: logo bar trimmed, LinkedIn and Facebook in the top bar, English headline break; hero width preview at /preview/hero/"
+          git push
