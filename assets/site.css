@@ -6740,3 +6740,9 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
  .site-header-cta{padding:10px 14px;font-size:13.5px}
  .site-brand-name{font-size:17px}
 }
+
+/* top bar: separators and the onsite item, mockup spacing */
+.site-utility-item+.site-utility-item{border-left:1px solid rgba(255,255,255,.22);padding-left:14px;margin-left:14px}
+.site-utility-item{display:inline-flex;align-items:center;gap:6px}
+.site-utility-globe{opacity:.8;flex:0 0 auto}
+@media (max-width:760px){.site-utility-item+.site-utility-item{padding-left:10px;margin-left:10px}.site-utility-onsite{display:none}}
