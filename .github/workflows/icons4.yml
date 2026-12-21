@@ -1,0 +1,35 @@
+name: icons4
+on:
+  push:
+    paths:
+      - '.github/workflows/icons4.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Even the card icons optically and make the arrow chips solid
+        run: |
+          set -e
+          z='icons2.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "05d8f99c4ecad61170751d9eddf287e441cbabb2b1b272637e0e44f56761aedd"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/icons3.yml ".github/workflows/icons3 (2).yml"
+          test "$(grep -o 'img\[src\$="/servers.png"\]{height:56px}' assets/home2.css | wc -l)" -eq 1
+          test "$(grep -o 'img\[src\$="/gear.png"\]{height:50px}' assets/home2.css | wc -l)" -eq 1
+          test "$(grep -o 'background:#2563eb;color:#fff' assets/home2.css | wc -l)" -eq 1
+          test "$(grep -o 'background:#dbeafe' assets/home2.css | wc -l)" -eq 0
+          test "$(grep -o 'home2\.css?v=14' index.html | wc -l)" -eq 1
+          test "$(grep -o 'home2\.css?v=14' ar/index.html | wc -l)" -eq 1
+          test "$(grep -o 'nx2-card-img' index.html | wc -l)" -eq 8
+          test "$(grep -o 'nx2-feat-img' index.html | wc -l)" -eq 4
+          test "$(ls assets/icons/*.png | wc -l)" -ge 12
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Even the card icons by optical size and make the card arrow chips solid"
+          git push
