@@ -1,0 +1,30 @@
+name: orange2
+on:
+  push:
+    paths:
+      - '.github/workflows/orange2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: One brand orange behind a single variable
+        run: |
+          set -e
+          z='orange2.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "2466b349f78f09b7b28bb6011ba1b4920b4dc4d34c64007297cdf5066b3295c7"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/orange2.yml .github/workflows/orange.yml
+          test "$(grep -o '^:root{--brand-orange:#f97316' assets/site.css | wc -l)" -eq 1
+          test "$(grep -o '\-\-site-secondary-fill: var(--brand-orange)' assets/site.css | wc -l)" -eq 1
+          test "$(grep -o '#f97316\|#ff6a13\|#c2410c' assets/site.css assets/home2.css | wc -l)" -eq 1
+          test "$(grep -o 'site.css?v=b6c6941d' index.html | wc -l)" -eq 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "One brand orange, the hero's, behind a single variable with a darker tone for small text"
+          git push
