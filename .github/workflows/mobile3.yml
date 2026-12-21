@@ -1,0 +1,29 @@
+name: mobile3
+on:
+  push:
+    paths:
+      - '.github/workflows/mobile3.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Menu utility row on its own line; wedge badge stops overflowing on mobile
+        run: |
+          set -e
+          unzip -o -q mobile3.zip -d .
+          rm -f mobile3.zip .github/workflows/mobile3.yml
+          test "$(grep -o 'flex: 1 0 100%;' assets/site.css | wc -l)" -ge 1
+          test "$(grep -o 'site-menu-foot {' assets/site.css | wc -l)" -ge 1
+          test "$(grep -o 'margin:10px 0 0 auto;padding:9px 22px 9px 26px' assets/home2.css | wc -l)" -eq 1
+          test "$(grep -o 'margin:10px -14px 0 auto' assets/home2.css | wc -l)" -eq 0
+          test "$(grep -rl 'site.css?v=nav5' --include=*.html . | wc -l)" -ge 117
+          test "$(grep -rl 'home2.css?v=21' --include=*.html . | wc -l)" -eq 2
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Menu utility row gets its own line; the trusted-strip wedge stops overflowing the page"
+          git push
