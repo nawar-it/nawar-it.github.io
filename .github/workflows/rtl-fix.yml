@@ -1,0 +1,29 @@
+name: rtl-fix
+on:
+  push:
+    paths:
+      - '.github/workflows/rtl-fix.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Full-bleed bands in both directions
+        run: |
+          set -e
+          z='rtl-fix.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "0380ec2137287ef4d59d137d7ae9777efb1935256d1f6ea58399bfbab4870fe7"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/rtl-fix.yml
+          test "$(grep -c 'home2.css?v=2' index.html)" -eq 1
+          test "$(grep -c 'home2.css?v=2' ar/index.html)" -eq 1
+          test "$(grep -c 'margin-inline:calc(50% - 50vw)' assets/home2.css)" -ge 3
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Home: full-bleed hero and bands in RTL too"
+          git push
