@@ -1,0 +1,27 @@
+name: mobile4
+on:
+  push:
+    paths:
+      - '.github/workflows/mobile4.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Service cards hug their content and all eight icons share one box
+        run: |
+          set -e
+          unzip -o -q mobile4.zip -d .
+          rm -f mobile4.zip .github/workflows/mobile4.yml
+          test "$(grep -o 'min-height: 0;' assets/home2.css | wc -l)" -ge 1
+          test "$(grep -o 'width: 56px;' assets/home2.css | wc -l)" -ge 1
+          test "$(grep -o 'home2.css?v=22' index.html | wc -l)" -eq 1
+          test "$(grep -o 'home2.css?v=22' ar/index.html | wc -l)" -eq 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Service cards hug their content and all eight icons share one fixed box"
+          git push
