@@ -67,8 +67,11 @@ html{overflow-x:clip}
 [dir='rtl'] .nx2-btn-primary svg:last-child{transform:scaleX(-1)}
 [dir='rtl'] .nx2-card-a{right:auto;left:10px;transform:scaleX(-1)}
 
-/* PREVIEW ONLY: contained hero band at ~70% viewport width on desktop */
+/* PREVIEW ONLY: contained hero band at ~70% viewport width, with a scrim under the copy */
 @media (min-width:821px){
   .nx2-hero{width:min(70vw,1160px);margin-inline:auto;border-radius:18px}
   .nx2-hero-inner{max-width:100%}
+  .nx2-hero:before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background:linear-gradient(90deg,rgba(6,18,40,.93) 0%,rgba(6,18,40,.86) 34%,rgba(6,18,40,.42) 60%,rgba(6,18,40,0) 88%)}
+  .nx2-hero-inner{position:relative;z-index:2}
+  [dir='rtl'] .nx2-hero:before{background:linear-gradient(270deg,rgba(6,18,40,.93) 0%,rgba(6,18,40,.86) 34%,rgba(6,18,40,.42) 60%,rgba(6,18,40,0) 88%)}
 }
