@@ -826,11 +826,12 @@ window.__NAWAR_KB__ = {"site":{"name_en":"Nawar IT Solutions","name_ar":"نوا�
             sub: ar ? 'إجابات من صفحات الموقع' : 'Answers from this site',
             placeholder: ar ? 'اكتب سؤالك…' : 'Ask about a service or a price…',
             foot: ar
-                ? 'الإجابات مأخوذة من صفحات الموقع فقط. أي شيء آخر يذهب إلى محمد.'
-                : 'Answers come from this site only. Anything else goes to Mohamed.',
-            wa: ar ? 'واتساب' : 'WhatsApp',
+                ? 'الإجابات من صفحات الموقع فقط. أي شيء آخر، تواصل مع المهندس محمد نوار، استشاري نظم المعلومات.'
+                : 'Answers come from this site only. Anything else: talk to Mohamed Nawar, information systems consultant.',
+            footBtn: ar ? 'اضغط هنا' : 'Click here',
+            wa: ar ? 'اضغط هنا' : 'Click here',
             mail: ar ? 'بريد إلكتروني' : 'Email',
-            handoffTitle: ar ? 'أرسل سؤالك إلى محمد مباشرة' : 'Send this to Mohamed',
+            handoffTitle: ar ? 'تواصل مع المهندس محمد نوار، استشاري نظم المعلومات' : 'Talk to Mohamed Nawar, information systems consultant',
             handoffSub: ar ? 'الرد خلال يوم عمل واحد' : 'Reply within one working day',
             launcher: ar ? 'افتح مساعد الموقع' : 'Open the site assistant',
             panelLabel: ar ? 'مساعد الموقع' : 'Site assistant',
@@ -855,7 +856,14 @@ window.__NAWAR_KB__ = {"site":{"name_en":"Nawar IT Solutions","name_ar":"نوا�
         sendBtn.setAttribute('aria-label', c.sendLabel);
         closeBtn.setAttribute('aria-label', c.closeLabel);
         panel.setAttribute('aria-label', c.panelLabel);
-        foot.textContent = c.foot;
+        foot.innerHTML = '<span class="nxchat-foot-text">' + escapeHtml(c.foot) + '</span>' +
+            '<a class="nxchat-foot-btn" href="https://wa.me/' + encodeURIComponent(SITE.whatsapp_digits) +
+            '?text=' + encodeURIComponent(ar ? 'مرحبًا محمد، أنا زائر من موقع nawar-it.github.io. لدي سؤال.' :
+                'Hi Mohamed, I am a visitor from nawar-it.github.io. I have a question.') +
+            '" target="_blank" rel="noreferrer">' + escapeHtml(c.footBtn) + '</a>';
+        foot.querySelector('.nxchat-foot-btn').addEventListener('click', function () {
+            track('chat_handoff', { channel: 'whatsapp-footer' });
+        });
         launcher.setAttribute('aria-label', c.launcher);
         wrap.setAttribute('data-lang', state.lang);
     }
