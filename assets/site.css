@@ -6666,3 +6666,5 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
 
 /* spacing inside the text blocks used on the VPS and dedicated pages */
 .site-block .site-h2 { margin: 0 0 12px; }
+.nx-f-pay-num{font-size:14.5px;font-weight:700;letter-spacing:.03em;color:#fff;line-height:1.2;font-variant-numeric:tabular-nums}
+.nx-f-pay-wallet{font-size:13px;color:#b9c9e2;line-height:1.2}
