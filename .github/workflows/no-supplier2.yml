@@ -1,0 +1,37 @@
+name: no-supplier2
+on:
+  push:
+    paths:
+      - '.github/workflows/no-supplier2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove every supplier store and registrar handoff from customer pages
+        run: |
+          set -e
+          z='no-supplier-links2.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "c42083be0eee3ae2775aa91e5a0768790f1afd7ea90735a063b2bcdf8021b4c5"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/no-supplier2.yml
+          echo "store buttons left: $(grep -o 'site-order-btn' shared/index.html ar/shared/index.html | wc -l || true)"
+          test "$(grep -o 'site-order-btn' shared/index.html ar/shared/index.html | wc -l || true)" -eq 0
+          echo "supplier urls left: $(grep -o 'duoservers\|www.namecheap.com/domains/\|www.spaceship.com/domains/\|namecheap.com/domains/registration' shared/index.html ar/shared/index.html hosting/index.html ar/hosting/index.html domains/index.html ar/domains/index.html | wc -l || true)"
+          test "$(grep -o 'duoservers\|www.namecheap.com/domains/\|www.spaceship.com/domains/\|namecheap.com/domains/registration' shared/index.html ar/shared/index.html hosting/index.html ar/hosting/index.html domains/index.html ar/domains/index.html | wc -l || true)" -eq 0
+          test "$(grep -o 'class="site-btn site-btn-accent" href="https://nawar-account' shared/index.html | wc -l)" -eq 4
+          test "$(grep -o 'class="site-btn site-btn-accent" href="https://nawar-account' ar/shared/index.html | wc -l)" -eq 4
+          test "$(grep -c 'site-domain-search,form.site-domain-form' domains/index.html)" -eq 1
+          test "$(grep -c 'site-domain-search,form.site-domain-form' hosting/index.html)" -eq 1
+          test "$(grep -c 'site-domain-search,form.site-domain-form' ar/domains/index.html)" -eq 1
+          test "$(grep -c 'site-domain-search,form.site-domain-form' ar/hosting/index.html)" -eq 1
+          test "$(grep -rho 'data-usd=' --include='*.html' . | wc -l)" -eq 851
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Restore: customer pages carry no supplier store and no registrar handoff"
+          git push
