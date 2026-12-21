@@ -1,6 +1,6 @@
 (function(){
   var SEL='[data-usd]';
-  function pad(n){var p=n.toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return p.join('.');}
+  function pad(n){var s=String(Math.round(n));return s.replace(/\B(?=(\d{3})+(?!\d))/g,',');}
   function fmt(v,code){var s=pad(v);return /^[A-Z]{3}$/.test(code)?'\u200E'+s+' '+code:s;}
   function apply(d){
     if(!d||!d.rate||!(d.currency||d.symbol))return;

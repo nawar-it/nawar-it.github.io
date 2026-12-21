@@ -124,12 +124,12 @@ html{overflow-x:clip}
 
 
 /* Vendor band in the owner's reference: coloured marks on navy, label left, orange badge right */
-.nx2-logos.is-brand{background:linear-gradient(180deg,#001236 0%,#001a4d 100%);border-top:0}
-.nx2-logos.is-brand .nx2-logos-inner{justify-content:space-between;gap:24px;padding:13px 20px}
+.nx2-logos.is-brand{background:linear-gradient(180deg,#001236 0%,#001a4d 100%);border-top:0;margin-top:0}
+.nx2-logos.is-brand .nx2-logos-inner{justify-content:space-between;gap:18px;padding:13px 20px;box-sizing:border-box}
 .nx2-logos.is-brand .nx2-logos-t{color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap;flex:0 0 auto}
-.nx2-logo-marks{display:flex;align-items:center;gap:34px;flex-wrap:wrap;justify-content:center}
+.nx2-logo-marks{display:flex;align-items:center;gap:26px;flex-wrap:wrap;justify-content:center;min-width:0}
 .nx2-mark{display:block;width:auto}
 .nx2-mark-microsoft{height:21px}.nx2-mark-linux{height:20px}.nx2-mark-proxmox{height:25px}.nx2-mark-vmware{height:12px}.nx2-mark-aws{height:27px}.nx2-mark-fortinet{height:11px}
-.nx2-logos.is-brand .nx2-years{margin-inline-start:0;padding:6px 12px;border-radius:10px;font-size:12px;line-height:1.25;white-space:nowrap}
+.nx2-logos.is-brand .nx2-years{margin-inline-start:0;padding:6px 12px;border-radius:10px;font-size:12px;line-height:1.25;white-space:nowrap;flex:0 0 auto;max-width:100%}
 .nx2-logos.is-brand .nx2-years svg{width:19px;height:19px;flex:0 0 auto}
-@media (max-width:900px){.nx2-logos.is-brand .nx2-logos-inner{justify-content:center;gap:14px}.nx2-logo-marks{gap:20px;width:100%;order:3}.nx2-logos.is-brand .nx2-years{order:2}}
+@media (max-width:900px){.nx2-logos.is-brand .nx2-logos-inner{justify-content:center;gap:12px;padding:12px 14px}.nx2-logo-marks{gap:18px;width:100%;order:3}.nx2-logos.is-brand .nx2-years{order:2;font-size:11.5px;padding:5px 10px}.nx2-mark-microsoft{height:18px}.nx2-mark-linux{height:17px}.nx2-mark-proxmox{height:21px}.nx2-mark-vmware{height:11px}.nx2-mark-aws{height:23px}.nx2-mark-fortinet{height:10px}}
