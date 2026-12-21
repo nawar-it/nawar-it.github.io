@@ -1,0 +1,34 @@
+name: vps-drop
+on:
+  push:
+    paths:
+      - '.github/workflows/vps-drop.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the drop
+        run: |
+          set -e
+          echo "zip hash:"; sha256sum nawar-site-vps-dedicated-3d3bf521.zip
+          test "$(sha256sum nawar-site-vps-dedicated-3d3bf521.zip | cut -d' ' -f1)" = "e949e4178919cff47788b6610562d59433ced3fcdcd00fd2099ff85de38d0e5b"
+          test "$(sha256sum assets/chat.js | cut -d' ' -f1)" = "2bd26e8227936f7ca5a5705c0ea460ebc845754ebe965e75232b4830a1b5b296"
+          test "$(sha256sum assets/chat.css | cut -d' ' -f1)" = "df2c1ac7896881aaca8ea563ae147b4712dfadf454488ac2fd82d1f363a6431b"
+          unzip -o nawar-site-vps-dedicated-3d3bf521.zip -d .
+          rm nawar-site-vps-dedicated-3d3bf521.zip
+          rm -f .github/workflows/vps-drop.yml
+          test "$(sha256sum assets/chat.js | cut -d' ' -f1)" = "2bd26e8227936f7ca5a5705c0ea460ebc845754ebe965e75232b4830a1b5b296"
+          test "$(sha256sum assets/chat.css | cut -d' ' -f1)" = "df2c1ac7896881aaca8ea563ae147b4712dfadf454488ac2fd82d1f363a6431b"
+          n=$(grep -rl "/assets/chat.js" --include='*.html' . | wc -l); echo "pages with chat tag: $n"; test "$n" -eq 146
+          echo "changed files:"; git status --short | wc -l
+      - name: Commit and push
+        run: |
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "VPS and dedicated servers as our own plans; footer payment line"
+          git push
