@@ -1,0 +1,36 @@
+name: hero-final-a
+on:
+  push:
+    paths:
+      - '.github/workflows/hero-final-a.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ship hero variant A into both home pages
+        run: |
+          set -e
+          z='hero-final-a.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "1da4f865006390c5e8a60f31706ddb31c69253df68b56ec4b29e4ebde4fc58ec"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/hero-final-a.yml
+          rm -f preview/hero-a/index.html ar/preview/hero-a/index.html assets/home2-preview-a.css
+          rmdir preview/hero-a ar/preview/hero-a 2>/dev/null || true
+          test "$(grep -c 'home2.css?v=4' index.html)" -eq 1
+          test "$(grep -c 'home2.css?v=4' ar/index.html)" -eq 1
+          test "$(grep -c 'Hero:' assets/home2.css)" -eq 1
+          test "$(grep -c 'nx2-hero' index.html)" -ge 1
+          test "$(grep -c 'nx2-hero' ar/index.html)" -ge 1
+          test -f preview/hero/index.html
+          test -f ar/preview/hero/index.html
+          test -f assets/home2-preview.css
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Home pages: hero variant A, the full-bleed short band, on both languages; variant B preview kept"
+          git push
