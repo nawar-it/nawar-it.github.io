@@ -1,0 +1,45 @@
+name: managed-links1
+on:
+  push:
+    paths:
+      - '.github/workflows/managed-links1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Managed plan buttons carry the plan into the request form
+        run: |
+          set -e
+          unzip -o -q managed-links1.zip -d .
+          rm -f managed-links1.zip .github/workflows/managed-links1.yml
+          test "$(grep -o 'request?item=' managed-infrastructure/index.html | wc -l)" -eq 4
+          test "$(grep -o 'code=managed-infrastructure-starter' managed-infrastructure/index.html | wc -l)" -eq 1
+          test "$(grep -o 'code=managed-infrastructure-business' managed-infrastructure/index.html | wc -l)" -eq 1
+          test "$(grep -o 'code=managed-infrastructure-professional' managed-infrastructure/index.html | wc -l)" -eq 1
+          test "$(grep -o 'code=managed-infrastructure-custom' managed-infrastructure/index.html | wc -l)" -eq 1
+          test "$(grep -o 'usd=200' managed-infrastructure/index.html | wc -l)" -ge 1
+          test "$(grep -o 'usd=350' managed-infrastructure/index.html | wc -l)" -ge 1
+          test "$(grep -o 'usd=600' managed-infrastructure/index.html | wc -l)" -ge 1
+          test "$(grep -o 'charged%20monthly%2C%20one%20month%20at%20a%20time' managed-infrastructure/index.html | wc -l)" -eq 4
+          test "$(grep -o 'href="/contact/">Request this plan' managed-infrastructure/index.html | wc -l)" -eq 0
+          test "$(grep -o 'request?item=' managed-it-support/index.html | wc -l)" -eq 3
+          test "$(grep -o 'code=managed-it-support-essential' managed-it-support/index.html | wc -l)" -eq 1
+          test "$(grep -o 'code=managed-it-support-business' managed-it-support/index.html | wc -l)" -eq 1
+          test "$(grep -o 'code=managed-it-support-custom' managed-it-support/index.html | wc -l)" -eq 1
+          test "$(grep -o 'usd=500' managed-it-support/index.html | wc -l)" -ge 1
+          test "$(grep -o 'href="/contact/">Request this plan' managed-it-support/index.html | wc -l)" -eq 0
+          test "$(grep -o 'request?item=' ar/managed-infrastructure/index.html | wc -l)" -eq 4
+          test "$(grep -o 'lang=ar' ar/managed-infrastructure/index.html | wc -l)" -ge 4
+          test "$(grep -o 'code=managed-infrastructure-professional' ar/managed-infrastructure/index.html | wc -l)" -eq 1
+          test "$(grep -o 'request?item=' ar/managed-it-support/index.html | wc -l)" -eq 3
+          test "$(grep -o 'lang=ar' ar/managed-it-support/index.html | wc -l)" -ge 3
+          test "$(grep -o 'code=managed-it-support-essential' ar/managed-it-support/index.html | wc -l)" -eq 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Managed plan buttons hand the plan name, monthly price and scope to the request form"
+          git push
