@@ -1,0 +1,31 @@
+name: nav-fit
+on:
+  push:
+    paths:
+      - '.github/workflows/nav-fit.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Top-bar type that fits the bar at 1280
+        run: |
+          set -e
+          z='nav-fit.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "f9be9ca8e6f822a8e93d5e53f06937a53b128a263b174fa4368629fbeb254cf8"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/nav-fit.yml
+          test "$(grep -c 'font-size: 13px !important' assets/site.css)" -eq 1
+          test "$(grep -c 'site.css?v=110fcf0b' index.html)" -eq 1
+          echo "pages on token: $(grep -rl 'site.css?v=110fcf0b' --include='*.html' . | wc -l)"
+          test "$(grep -rl 'site.css?v=110fcf0b' --include='*.html' . | wc -l)" -ge 119
+          test "$(grep -c 'aspect-ratio:2400/833' assets/home2.css)" -eq 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Top bar: type at 13px with 600 weight so every item and the request button fit at 1280"
+          git push
