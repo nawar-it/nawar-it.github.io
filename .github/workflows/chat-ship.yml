@@ -1,0 +1,30 @@
+name: chat-ship
+on:
+  push:
+    paths:
+      - '.github/workflows/chat-ship.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swap in the new build
+        run: |
+          set -e
+          test "$(sha256sum assets/chat.js.new | cut -d' ' -f1)" = "7d4c0ff583b313b09e1468445624d5f7c1b605d9eeb99be278b2d3dbcfd75f17"
+          cp assets/chat.js.new assets/chat.js
+          rm assets/chat.js.new
+          rm -f .github/workflows/chat-ship.yml
+          test "$(sha256sum assets/chat.js | cut -d' ' -f1)" = "7d4c0ff583b313b09e1468445624d5f7c1b605d9eeb99be278b2d3dbcfd75f17"
+          test "$(sha256sum assets/chat.css | cut -d' ' -f1)" = "e311bd029c77fbdc2df5131757ba55eb0be4a69618c39379b07bd744e41df827"
+          echo "swapped and verified"
+      - name: Commit and push
+        run: |
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Assistant: Arabic answers for founder, countries and payment (chat.js 106,864)"
+          git push
