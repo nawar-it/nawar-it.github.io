@@ -1,0 +1,27 @@
+name: kick1
+on:
+  push:
+    paths:
+      - '.github/workflows/kick1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reload home2.css so the orange kicker rule lands
+        run: |
+          set -e
+          unzip -o -q kick1.zip -d .
+          rm -f kick1.zip .github/workflows/kick1.yml
+          test "$(grep -o 'home2.css?v=16' index.html | wc -l)" -eq 1
+          test "$(grep -o 'home2.css?v=16' ar/index.html | wc -l)" -eq 1
+          test "$(grep -o 'width:34px;height:2px;background:#f97316' assets/home2.css | wc -l)" -ge 1
+          test "$(grep -o 'nx2-logos is-brand' index.html | wc -l)" -ge 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Reload home2.css so the orange kicker rule renders"
+          git push
