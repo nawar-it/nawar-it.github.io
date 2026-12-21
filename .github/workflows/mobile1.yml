@@ -1,0 +1,39 @@
+name: mobile1
+on:
+  push:
+    paths:
+      - '.github/workflows/mobile1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mobile top bar, menu utility row, service cards without arrow chips
+        run: |
+          set -e
+          unzip -o -q mobile1.zip -d .
+          rm -f mobile1.zip .github/workflows/mobile1.yml
+          echo "pages with the WhatsApp item: $(grep -rl 'site-utility-wa' --include=*.html . | wc -l)"
+          test "$(grep -rl 'site-utility-wa' --include=*.html . | wc -l)" -ge 117
+          test "$(grep -rl 'site-menu-utility' --include=*.html . | wc -l)" -ge 117
+          test "$(grep -rl 'site.css?v=nav3' --include=*.html . | wc -l)" -ge 117
+          test "$(grep -rl 'site.css?v=nav2' --include=*.html . | wc -l)" -le 2
+          test "$(grep -o 'nx2-card-a' index.html | wc -l)" -eq 0
+          test "$(grep -o 'nx2-card-a' ar/index.html | wc -l)" -eq 0
+          test "$(grep -o 'class=\"nx2-card\"' index.html | wc -l)" -ge 8
+          test "$(grep -o 'class=\"nx2-card\"' ar/index.html | wc -l)" -ge 8
+          test "$(grep -o 'nx2-card-a' assets/home2.css | wc -l)" -eq 0
+          test "$(grep -o 'min-height:2.6em' assets/home2.css | wc -l)" -ge 1
+          test "$(grep -o 'padding:16px 8px 16px' assets/home2.css | wc -l)" -ge 1
+          test "$(grep -o 'site-utility-right { display: none; }' assets/site.css | wc -l)" -ge 1
+          test "$(grep -o 'site-menu-utility {' assets/site.css | wc -l)" -ge 1
+          test "$(grep -o 'home2.css?v=20' index.html | wc -l)" -eq 1
+          test "$(grep -o 'home2.css?v=20' ar/index.html | wc -l)" -eq 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Mobile top bar becomes one row; service cards lose the arrow chip and match in both languages"
+          git push
