@@ -1,0 +1,36 @@
+name: suppliers-empty
+on:
+  push:
+    paths:
+      - '.github/workflows/suppliers-empty.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Take the suppliers page out of the nav and empty its list; carry plan code and price in item links
+        run: |
+          set -e
+          z='suppliers-empty3.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "0a338398ed10c176fb5570bee6c5c4acddfcaa6fcbe0e7a8b8b58aae7e6ce4f7"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/suppliers-empty.yml
+          echo "nav links left: $(grep -rho 'href="/suppliers/" class="site-nav-child"\|href="/ar/suppliers/" class="site-nav-child"\|href="/suppliers/" class="site-menu-child"\|href="/ar/suppliers/" class="site-menu-child"' --include='*.html' . | wc -l || true)"
+          test "$(grep -rho 'href="/suppliers/" class="site-nav-child"\|href="/ar/suppliers/" class="site-nav-child"\|href="/suppliers/" class="site-menu-child"\|href="/ar/suppliers/" class="site-menu-child"' --include='*.html' . | wc -l || true)" -eq 0
+          echo "sitemap refs: $(grep -c suppliers sitemap.xml || true)"
+          test "$(grep -c suppliers sitemap.xml || true)" -eq 0
+          test "$(grep -c 'site-sup-empty' suppliers/index.html)" -eq 1
+          test "$(grep -c 'site-sup-empty' ar/suppliers/index.html)" -eq 1
+          test "$(grep -o 'avosec.com\|prolicenses.cloud\|sherweb.com' suppliers/index.html ar/suppliers/index.html | wc -l || true)" -eq 0
+          echo "item links with usd: $(grep -rho '&usd=' --include='*.html' . | wc -l)"
+          test "$(grep -rho '&usd=' --include='*.html' . | wc -l)" -ge 150
+          test "$(grep -rho 'data-usd=' --include='*.html' . | wc -l)" -eq 851
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Suppliers page off the nav and sitemap with an empty approved list; item links carry plan code and unit price"
+          git push
