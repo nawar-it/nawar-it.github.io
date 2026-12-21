@@ -1,0 +1,31 @@
+name: chatpush2
+on:
+  push:
+    paths:
+      - '.github/workflows/chatpush2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cap the chat handoff text at 120 characters
+        run: |
+          set -e
+          z='chatpush2.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "042c65fbb559165fb539183cf424abd41a78d30eb6f2224f09b4fc76a682fe4e"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/chatpush2.yml
+          test "$(sha256sum assets/chat.js | cut -d' ' -f1)" = "94f6a30ee64502154c87d61e43957149bb20d4e66ab2108ba509530c0609d3c4"
+          test "$(stat -c%s assets/chat.js)" -eq 109894
+          test "$(grep -o 'q.length > 120' assets/chat.js | wc -l)" -ge 1
+          test "$(grep -o 'q.length > 300' assets/chat.js | wc -l)" -eq 0
+          test "$(grep -o 'notes.length > 120' assets/chat.js | wc -l)" -ge 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Chat handoff: cap the question and the request notes at 120 characters"
+          git push
