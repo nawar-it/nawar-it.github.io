@@ -142,3 +142,7 @@ html{overflow-x:clip}
  .nx2-logos.is-brand .nx2-logos-inner{padding-right:0;padding-bottom:0}
  .nx2-logos.is-brand .nx2-years{margin:10px -14px 0 auto;padding:9px 22px 9px 26px;clip-path:polygon(18px 0,100% 0,100% 100%,0 100%)}
 }
+
+/* hero -> four-item strip: one continuous surface, no seam at any width */
+.nx2-feats{background:#0a1a33;border-top:0;box-shadow:0 -1px 0 0 #0a1a33}
+@media (min-width:901px){.nx2-feats{background:#0a1a33}}
