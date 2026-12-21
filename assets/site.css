@@ -6759,7 +6759,11 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
     display: none;
 }
 
+.site-menu-foot {
+    flex-wrap: wrap;
+}
 .site-menu-utility {
+    flex: 1 0 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
