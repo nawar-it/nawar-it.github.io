@@ -362,6 +362,11 @@
     background: #2d144b;
 }
 
+.nxchat-hbtn-req {
+    background: #e65100;
+    flex: 1 1 100%;
+}
+
 .nxchat-hbtn:hover {
     filter: brightness(1.08);
 }
