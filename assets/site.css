@@ -6656,3 +6656,13 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
    Arabic letters at 13px because Chrome places it from Latin baseline metrics. Offsetting
    it keeps the line under the text. Scoped to RTL so English is untouched. */
 [dir="rtl"] .site-side-link { text-underline-offset: .22em; text-decoration-thickness: 1px; }
+
+/* payment marks in the footer */
+.nx-f-pay{max-width:1200px;margin:0 auto;padding:0 20px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nx-f-pay-label{font-size:12.5px;color:#9fb4d4;letter-spacing:.02em}
+.nx-pay-mark{display:inline-flex;align-items:center;gap:8px;background:#0a1e3f;border:1px solid #1b3560;border-radius:9px;padding:5px 11px 5px 6px;color:#e8eefb;font-size:12.5px;font-weight:600;line-height:1}
+.nx-pay-logo{width:20px;height:20px;display:block;flex:0 0 auto}
+@media (max-width:560px){.nx-f-pay{padding:0 20px 12px}}
+
+/* spacing inside the text blocks used on the VPS and dedicated pages */
+.site-block .site-h2 { margin: 0 0 12px; }
