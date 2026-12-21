@@ -231,11 +231,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nawar-it.github.io/suppliers/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://nawar-it.github.io/software-licenses/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.6</priority>
@@ -502,11 +497,6 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/insights/renewals/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nawar-it.github.io/ar/suppliers/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.6</priority>
   </url>
