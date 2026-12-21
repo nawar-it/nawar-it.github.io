@@ -1,0 +1,36 @@
+name: ar-digits4
+on:
+  push:
+    paths:
+      - '.github/workflows/ar-digits4.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Convert Arabic-Indic digit prices written with the word
+        run: |
+          set -e
+          z='ar-digits-payload2.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "6fa08a54ed835cee36c48ee3e5245aee6020a982db2cd7af6ef7a71bb5427119"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/ar-digits.yml .github/workflows/ar-digits2.yml .github/workflows/ar-digits3.yml .github/workflows/ar-digits4.yml
+          echo "data-usd nodes: $(grep -rho 'data-usd=' --include='*.html' . | wc -l)"
+          test "$(grep -rho 'data-usd=' --include='*.html' . | wc -l)" -eq 851
+          echo "hosting 11.55 spans: $(grep -o 'data-usd="11.55"' ar/hosting/index.html | wc -l)"
+          test "$(grep -o 'data-usd="11.55"' ar/hosting/index.html | wc -l)" -ge 2
+          echo "hosting old amounts left: $(grep -c '١١.٥٥ دولاراً' ar/hosting/index.html || true)"
+          test "$(grep -c '١١.٥٥ دولاراً' ar/hosting/index.html || true)" -eq 0
+          echo "domains script: $(grep -c 'assets/currency.js' ar/domains/index.html)"
+          test "$(grep -c 'assets/currency.js' ar/domains/index.html)" -eq 1
+          test "$(grep -c 'assets/currency.js' ar/hosting/index.html)" -eq 1
+          test "$(grep -c 'assets/currency.js' ar/vps/index.html)" -eq 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Arabic pages: prices written in Arabic-Indic digits now convert, and the domains page loads the currency script"
+          git push
