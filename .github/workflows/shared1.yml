@@ -1,0 +1,38 @@
+name: shared1
+on:
+  push:
+    paths:
+      - '.github/workflows/shared1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: /shared/ becomes the detail page for the three hosting plans
+        run: |
+          set -e
+          unzip -o -q shared1.zip -d .
+          rm -f shared1.zip .github/workflows/shared1.yml
+          for f in shared/index.html ar/shared/index.html; do
+            test "$(grep -o 'site-plan-card"' $f | wc -l)" -ge 3
+            test "$(grep -o 'Startup' $f | wc -l)" -eq 0
+            test "$(grep -o 'Professional' $f | wc -l)" -eq 0
+            test "$(grep -o 'Enterprise' $f | wc -l)" -eq 0
+            test "$(grep -o 'data-usd="7.485"' $f | wc -l)" -ge 1
+            test "$(grep -o 'data-usd="11.985"' $f | wc -l)" -ge 1
+            test "$(grep -o 'data-usd="23.985"' $f | wc -l)" -ge 1
+            test "$(grep -o 'data-usd="5.50"' $f | wc -l)" -eq 0
+            test "$(grep -o 'code=hosting-starter' $f | wc -l)" -eq 1
+            test "$(grep -o 'code=hosting-ecommerce' $f | wc -l)" -eq 1
+          done
+          test "$(grep -o 'nx-hc-more' hosting/index.html | wc -l)" -ge 3
+          test "$(grep -o 'href="/shared/"' hosting/index.html | wc -l)" -ge 3
+          test "$(grep -o 'href="/ar/shared/"' ar/hosting/index.html | wc -l)" -ge 3
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "One shared hosting price list: /shared/ carries the same three plans as the cards"
+          git push
