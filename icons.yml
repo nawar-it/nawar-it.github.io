@@ -1,0 +1,41 @@
+name: icons
+on:
+  push:
+    paths:
+      - '.github/workflows/icons.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Coloured icons from the owner's reference and the vendor band
+        run: |
+          set -e
+          z='icons.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "e498459358693ff6aae9a9ba402645306000b1c2d3f682400f9930326cf449d4"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/icons.yml
+          echo "icons: $(ls assets/icons/*.png | wc -l) marks: $(ls assets/platforms/*-c.png | wc -l)"
+          test "$(ls assets/icons/*.png | wc -l)" -ge 12
+          test "$(ls assets/platforms/*-c.png | wc -l)" -ge 6
+          test "$(grep -o 'nx2-feat-img' index.html | wc -l)" -eq 4
+          test "$(grep -o 'nx2-feat-img' ar/index.html | wc -l)" -eq 4
+          test "$(grep -o 'nx2-card-img' index.html | wc -l)" -eq 8
+          test "$(grep -o 'nx2-card-img' ar/index.html | wc -l)" -eq 8
+          test "$(grep -o 'nx-platforms' index.html | wc -l)" -eq 0
+          test "$(grep -o 'nx-platforms' ar/index.html | wc -l)" -eq 0
+          test "$(grep -o 'nx2-logos is-brand' index.html | wc -l)" -eq 1
+          test "$(grep -o 'nx2-logos is-brand' ar/index.html | wc -l)" -eq 1
+          test "$(grep -o 'nx2-mark-fortinet' index.html | wc -l)" -eq 1
+          test "$(grep -o '\.nx2-logos\.is-brand' assets/home2.css | wc -l)" -ge 1
+          test "$(grep -o 'home2\.css?v=13' index.html | wc -l)" -eq 1
+          test "$(grep -o 'home2\.css?v=13' ar/index.html | wc -l)" -eq 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Coloured icons cropped from the owner's reference for the feature strip and the service cards; vendor band rebuilt as the reference has it"
+          git push
