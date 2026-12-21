@@ -1,0 +1,34 @@
+name: currency
+on:
+  push:
+    paths:
+      - '.github/workflows/currency.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show prices in the visitor's currency from the worker's rate endpoint
+        run: |
+          set -e
+          z='currency.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "50c0c171405d0d3b4fedfeaab38a68f07c25b788f7f2d439b1f0c1df7e1e049c"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/currency.yml .github/workflows/plan-images.yml
+          echo "price nodes: $(grep -rho 'data-usd=' --include='*.html' . | wc -l)"
+          test "$(grep -rho 'data-usd=' --include='*.html' . | wc -l)" -eq 146
+          test -f assets/currency.js
+          test "$(grep -c 'workers.dev/geo' assets/currency.js)" -eq 1
+          test "$(grep -c 'sessionStorage' assets/currency.js)" -ge 2
+          test "$(grep -rl 'assets/currency.js' --include='*.html' . | wc -l)" -eq 75
+          test "$(grep -rho 'request?item=[^"]*' --include='*.html' . | grep -c 'desc=')" -ge 242
+          test "$(grep -c 'site-social-top' assets/site.css)" -ge 2
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Prices display in the visitor's currency from the worker rate endpoint, cached for the day, with the dollar price as the source of truth"
+          git push
