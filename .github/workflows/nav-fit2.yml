@@ -1,0 +1,32 @@
+name: nav-fit2
+on:
+  push:
+    paths:
+      - '.github/workflows/nav-fit2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Top-bar type that fits the bar at 1280
+        run: |
+          set -e
+          z='nav-fit2.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "30fc6d326841d0b80f23d713616429a6755bea54602fe5eafb1379a8402a42f1"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/nav-fit2.yml .github/workflows/nav-fit.yml
+          test "$(grep -c 'site-nav-link { font-size: 13px; font-weight: 600; letter-spacing: .1px; }' assets/site.css)" -eq 1
+          test "$(grep -c 'site-nav-link { font-size: 13px !important; font-weight: 600; }' assets/site.css)" -eq 1
+          echo "pages on token: $(grep -rl 'site.css?v=110fcf0b' --include='*.html' . | wc -l)"
+          test "$(grep -rl 'site.css?v=110fcf0b' --include='*.html' . | wc -l)" -ge 119
+          test "$(sha256sum assets/site.css | cut -c1-8)" = "110fcf0b"
+          test "$(grep -c 'aspect-ratio:2400/833' assets/home2.css)" -eq 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Top bar: nav type at 13px with 600 weight so every item and the request button fit at 1280"
+          git push
