@@ -77,11 +77,32 @@
     overflow: hidden;
 }
 
+.nxchat-panel {
+    --nxchat-head-h: 60px;
+}
+
+.nxchat-panel::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: var(--nxchat-head-h);
+    height: 18px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, #faf9fd 12%, rgba(250, 249, 253, 0));
+    opacity: 0;
+    transition: opacity .15s ease;
+}
+
+.nxchat-panel[data-scrolled="true"]::after {
+    opacity: 1;
+}
+
 .nxchat-panel[dir="rtl"] {
     font-family: 'Plex Arabic', 'Segoe UI', system-ui, sans-serif;
 }
 
 .nxchat-head {
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -178,6 +199,7 @@
 
 .nxchat-log {
     flex: 1 1 auto;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -342,6 +364,7 @@
 /* ---------- chips ---------- */
 
 .nxchat-chips {
+    flex: 0 0 auto;
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
@@ -373,6 +396,7 @@
 /* ---------- input ---------- */
 
 .nxchat-form {
+    flex: 0 0 auto;
     display: flex;
     gap: 8px;
     padding: 10px 12px;
@@ -430,6 +454,7 @@
 }
 
 .nxchat-foot {
+    flex: 0 0 auto;
     margin: 0;
     padding: 0 14px 11px;
     font-size: 11px;
