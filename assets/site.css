@@ -6716,3 +6716,27 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
 .site-nav-more .site-nav-panel { left: auto; right: 0; min-width: 250px; }
 [dir='rtl'] .site-nav-more .site-nav-panel { right: auto; left: 0; }
 .site-nav-panel-more { max-height: 70vh; overflow-y: auto; overscroll-behavior: contain; }
+
+/* nav pass: even spacing, one baseline, centred against the logo, aligned carets, active item */
+.site-header-inner{align-items:center}
+.site-nav{display:flex;align-items:center;gap:0 !important;flex-wrap:nowrap;align-self:center;height:auto}
+.site-nav-group{display:flex;align-items:center;height:auto}
+.site-nav-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 13px;border-radius:9px;line-height:1.15;font-size:14.5px;font-weight:600;letter-spacing:0;color:#0f172a;position:relative}
+.site-nav-link:hover{background:#eef3fb}
+.site-nav-link.is-active{color:#c2410c}
+.site-nav-link.is-active:after{content:"";position:absolute;left:13px;right:13px;bottom:2px;height:2px;border-radius:2px;background:#f97316}
+.site-nav-home.is-active:after{display:none}
+.site-nav-home.is-active{background:#16295a}
+.site-nav-caret{display:inline-block;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;margin-left:1px;transform:translateY(1px);opacity:.75}
+.site-nav-parent:hover .site-nav-caret{opacity:1}
+@media (max-width:1100px){.site-nav-link{padding:8px 9px;font-size:14px}}
+
+/* nav pass: fit at 1280 without crowding the CTA */
+.site-header-inner{display:flex;align-items:center;gap:12px}
+.site-header-inner .site-nav{margin-inline:auto}
+@media (max-width:1400px){
+ .site-nav-link{padding:8px 9px;font-size:13.8px}
+ .site-nav-link.is-active:after{left:9px;right:9px}
+ .site-header-cta{padding:10px 14px;font-size:13.5px}
+ .site-brand-name{font-size:17px}
+}
