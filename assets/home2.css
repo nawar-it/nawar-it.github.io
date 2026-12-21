@@ -140,7 +140,7 @@ html{overflow-x:clip}
 .nx2-logos.is-brand .nx2-years{align-self:stretch;display:flex;align-items:center;gap:9px;border-radius:0;margin-left:auto;padding:10px 26px 10px 30px;clip-path:polygon(22px 0,100% 0,100% 100%,0 100%)}
 @media (max-width:900px){
  .nx2-logos.is-brand .nx2-logos-inner{padding-right:0;padding-bottom:0}
- .nx2-logos.is-brand .nx2-years{margin:10px -14px 0 auto;padding:9px 22px 9px 26px;clip-path:polygon(18px 0,100% 0,100% 100%,0 100%)}
+ .nx2-logos.is-brand .nx2-years{margin:10px 0 0 auto;padding:9px 22px 9px 26px;clip-path:polygon(18px 0,100% 0,100% 100%,0 100%)}
 }
 
 /* hero -> four-item strip: one continuous surface, no seam at any width */
