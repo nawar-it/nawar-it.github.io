@@ -1,5 +1,4 @@
 {
- "generated_at": "2026-12-21T12:08:32+00:00",
  "margin": 1.5,
  "eur_usd": 1.2,
  "plans": {
@@ -90,7 +89,62 @@
    "eur_incl_vat": 40.0,
    "source": "https://source-a.com/en/storage-vps/",
    "stock_signal": false
+  },
+  "ND 1": {
+   "vendor": "source-b",
+   "cost_usd": 49.0,
+   "price": 73.5,
+   "source": "https://www.source-b.net/dedicated-servers/",
+   "stock_signal": true
+  },
+  "ND 2": {
+   "vendor": "source-b",
+   "cost_usd": 99.0,
+   "price": 148.5,
+   "source": "https://www.source-b.net/dedicated-servers/",
+   "stock_signal": true
   }
  },
- "dedicated": []
+ "dedicated": [
+  {
+   "vendor": "source-b",
+   "name": "Server Intel Special",
+   "cores": 4,
+   "ram": "32GB",
+   "disk": "DDR3 1TB SSD",
+   "cost_usd": 49.0,
+   "price": 73.5,
+   "stock": [
+    [
+     "Details United States New York City Metro",
+     "68"
+    ],
+    [
+     "Details United States New York City Metro",
+     "12"
+    ]
+   ],
+   "pre_order": false,
+   "source": "https://www.source-b.net/dedicated-servers/",
+   "stock_signal": true
+  },
+  {
+   "vendor": "source-b",
+   "name": "Server Intel Special 64GB",
+   "cores": 4,
+   "ram": "64GB",
+   "disk": "DDR4 2x2TB SSD",
+   "cost_usd": 99.0,
+   "price": 148.5,
+   "stock": [
+    [
+     "Details United States New York City Metro",
+     "12"
+    ]
+   ],
+   "pre_order": false,
+   "source": "https://www.source-b.net/dedicated-servers/",
+   "stock_signal": true
+  }
+ ]
 }
