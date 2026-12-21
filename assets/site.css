@@ -3968,14 +3968,14 @@ summary:focus-visible {
 }
 @media (min-width: 1200px) and (max-width: 1399px) {
     .site-header .site-nav { gap: 4px 9px; }
-    .site-header .site-nav-link { font-size: 14.5px; font-weight: 600; letter-spacing: .1px; }
+    .site-header .site-nav-link { font-size: 13px; font-weight: 600; letter-spacing: .1px; }
     .site-header-actions { gap: 10px; }
     .site-header-cta { padding: 10px 14px; font-size: 13.5px; }
     .site-lang { font-size: 12.5px; padding-left: 12px; }
 }
 @media (min-width: 1200px) and (max-width: 1399px) {
     .site-header .site-nav { gap: 4px 7px !important; }
-    .site-header .site-nav-link { font-size: 14.5px !important; font-weight: 600; }
+    .site-header .site-nav-link { font-size: 13px !important; font-weight: 600; }
     .site-header-cta { padding: 10px 12px !important; font-size: 13px !important; }
     .site-brand-name { font-size: 15px !important; }
     .site-brand-sub { font-size: 7.5px !important; }
@@ -6650,7 +6650,7 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
    categories: it needs a readable width, wrapping titles and its own scroll. */
 .site-nav-panel-svc { min-width: 320px; max-height: 70vh; overflow-y: auto; overscroll-behavior: contain; }
 .site-nav-panel-svc .site-nav-child { white-space: normal; line-height: 1.45; }
-.site-nav-svc { font-size: 14.5px; font-weight: 600; }
+.site-nav-svc { font-size: 13px; font-weight: 600; }
 
 /* Arabic descenders: the default underline on .site-side-link sat inside the loop of
    Arabic letters at 13px because Chrome places it from Latin baseline metrics. Offsetting
