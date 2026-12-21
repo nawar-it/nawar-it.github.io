@@ -1,0 +1,32 @@
+name: foot-push
+on:
+  push:
+    paths:
+      - '.github/workflows/foot-push.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Footer number
+        run: |
+          set -e
+          test "$(sha256sum footer-vodafone-number-4960b85a.zip | cut -d' ' -f1)" = "f14f496a8a30236e3ed1d6ee479abcc9b84554b5bd3b550edac4625cfea6f226"
+          unzip -o footer-vodafone-number-4960b85a.zip -d .
+          rm footer-vodafone-number-4960b85a.zip
+          rm -f .github/workflows/foot-push.yml
+          echo "pages with the number: $(grep -rl 'nx-f-pay-num' --include='*.html' . | wc -l)"
+          test "$(grep -rl 'nx-f-pay-num' --include='*.html' . | wc -l)" -eq 145
+          test "$(grep -rl 'site.css?v=9c1a4e77' --include='*.html' . | wc -l)" -eq 145
+          grep -q "nx-f-pay-num" assets/site.css
+          test "$(sha256sum assets/chat.js | cut -d' ' -f1)" = "2bd26e8227936f7ca5a5705c0ea460ebc845754ebe965e75232b4830a1b5b296"
+          test "$(sha256sum assets/chat.css | cut -d' ' -f1)" = "df2c1ac7896881aaca8ea563ae147b4712dfadf454488ac2fd82d1f363a6431b"
+          test "$(grep -rl '/assets/chat.js' --include='*.html' . | wc -l)" -eq 146
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Footer: Vodafone Cash number and wallet name beside the mark; site.css key bumped"
+          git push
