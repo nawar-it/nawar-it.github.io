@@ -1,0 +1,33 @@
+name: psync-push2
+on:
+  push:
+    paths:
+      - '.github/workflows/psync-push2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the price sync engine
+        run: |
+          set -e
+          test "$(sha256sum price-sync.zip | cut -d' ' -f1)" = "aeefb16ae875b39125ffdf1cf363eceb51b2ebf6187b1da6f94cc7333a81845e"
+          unzip -o price-sync.zip -d .
+          rm price-sync.zip
+          rm -f .github/workflows/psync-push.yml .github/workflows/psync-push2.yml
+          ls -l sync data .github/workflows
+          python3 -m py_compile sync/price_sync.py && echo "price_sync.py compiles"
+          python3 -c "import json;d=json.load(open('data/prices.json'));print('prices.json plans:',len(d['plans']),'dedicated:',len(d['dedicated']),'margin:',d['margin'])"
+          grep -q "cron: '17 3 \* \* \*'" .github/workflows/price-sync.yml && echo "cron line present"
+          grep -q "OUR_MARGIN = 1.5" sync/price_sync.py && echo "margin constant present"
+          test "$(grep -rl '/assets/chat.js' --include='*.html' . | wc -l)" -eq 146
+          test "$(sha256sum assets/chat.js | cut -d' ' -f1)" = "2bd26e8227936f7ca5a5705c0ea460ebc845754ebe965e75232b4830a1b5b296"
+          echo "changed:"; git status --short
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Price sync: daily vendor price engine, margin in one constant, prices baseline"
+          git push
