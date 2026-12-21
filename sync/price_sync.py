@@ -58,6 +58,15 @@ def our_price(cost_usd):
     return float((Decimal(str(cost_usd)) * Decimal(str(OUR_MARGIN))).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
 
 
+# Which vendor row backs each of our dedicated plans. Vendor rows change name rarely;
+# if one disappears the plan keeps its last price and the report says so.
+DEDICATED_MAP = {
+    'Server Intel Special': 'ND 1',
+    'Server Intel Special 64GB': 'ND 2',
+    'Server Intel Core i7 9700K': 'ND 3',
+    'Server AMD Ryzen 3700X': 'ND 4',
+}
+
 # ---- vendors ----------------------------------------------------------------
 def contabo(kind):
     """kind: 'vps' or 'storage'. Returns {code: {vendor_price_eur, specs, ...}}."""
@@ -85,7 +94,7 @@ def reliablesite():
     """
     url = 'https://www.reliablesite.net/dedicated-servers/'
     cache = os.path.join(ROOT, 'sync', 'cache', 'reliablesite.html')
-    if os.path.exists(cache) and os.path.getsize(cache) > 20000:
+    if os.path.exists(cache) and os.path.getsize(cache) > 200:
         text = to_html_text(open(cache, encoding='utf-8', errors='replace').read())
     else:
         text = to_html_text(fetch(url))
@@ -122,8 +131,12 @@ def main():
             }
         report.append('contabo %s: %d plans read' % (kind, len(got)))
 
+    previous = json.load(open(os.path.join(ROOT, 'data', 'prices.json'))) if os.path.exists(
+        os.path.join(ROOT, 'data', 'prices.json')) else {}
     try:
         rows = reliablesite()
+        if not rows:
+            raise RuntimeError('no rows parsed')
         for r in rows:
             prices['dedicated'].append({
                 'vendor': 'reliablesite', 'name': r['name'], 'cores': r['cores'],
@@ -132,8 +145,26 @@ def main():
                 'pre_order': r['pre_order'], 'source': r['url'],
                 'stock_signal': True,
             })
-        report.append('reliablesite: %d dedicated rows read' % len(rows))
+        # a dedicated row we sell becomes a plan like any other, so the writer and the
+        # comparison both see it
+        for r in rows:
+            code = DEDICATED_MAP.get(r['name'])
+            if not code:
+                continue
+            prices['plans'][code] = {
+                'vendor': 'reliablesite', 'cost_usd': r['usd'], 'price': our_price(r['usd']),
+                'source': r['url'], 'stock_signal': True,
+            }
+        report.append('reliablesite: %d dedicated rows read, %d of them ours' % (
+            len(rows), sum(1 for r in rows if r['name'] in DEDICATED_MAP)))
     except Exception as e:
+        # never wipe the dedicated baseline because their page was blocked today
+        for code, row in (previous.get('plans') or {}).items():
+            if row.get('vendor') == 'reliablesite':
+                prices['plans'][code] = row
+        if previous.get('dedicated'):
+            prices['dedicated'] = previous['dedicated']
+            report.append('reliablesite: kept last known dedicated rows (%d)' % len(previous['dedicated']))
         msg = str(e)
         if '403' in msg:
             report.append('reliablesite: blocked by their bot protection (403) - the browser step did not get through; dedicated prices left as they are')
@@ -167,7 +198,21 @@ def main():
         return 0
 
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    json.dump(prices, open(path, 'w'), indent=1, ensure_ascii=False)
+    # the timestamp lives outside prices.json: it must not be the thing that makes a
+    # no-change night look like a change
+    stamp = prices.get('generated_at', '')
+    with open(os.path.join(ROOT, 'sync', 'last-run.txt'), 'w') as f:
+        f.write(stamp + '\n')
+    body = {k: v for k, v in prices.items() if k != 'generated_at'}
+    same = False
+    if os.path.exists(path):
+        old_body = json.load(open(path))
+        same = json.dumps(old_body, sort_keys=True) == json.dumps(body, sort_keys=True)
+    if same:
+        print('nothing to write: prices identical to the file on disk')
+    else:
+        json.dump(body, open(path, 'w'), indent=1, ensure_ascii=False)
+        print('prices.json rewritten')
 
     # ---- write the prices into the pages ----
     written = 0
@@ -194,7 +239,7 @@ def main():
 
     os.makedirs(os.path.join(ROOT, 'sync'), exist_ok=True)
     with open(os.path.join(ROOT, 'sync', 'last-report.md'), 'w') as f:
-        f.write('# Price sync %s\n\n' % prices['generated_at'])
+        f.write('# Price sync %s\n\n' % stamp)
         f.write('\n'.join('- ' + r for r in report) + '\n\n')
         f.write('## Changes\n\n' + ('\n'.join('- ' + c for c in changes) if changes else '- none') + '\n')
     return 0
