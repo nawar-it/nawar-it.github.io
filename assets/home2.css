@@ -7,13 +7,13 @@ html{overflow-x:clip}
 .nx2-badge-ico{width:22px;height:22px;border-radius:6px;background:#22c55e;display:grid;place-items:center;flex:0 0 auto}
 .nx2-badge-ico svg{width:13px;height:13px;color:#fff}
 .nx2-h1{margin:20px 0 0;font-size:clamp(30px,3.7vw,52px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
-.nx2-h1 em{font-style:normal;color:#ff6a13;position:relative;white-space:nowrap;display:inline-block;padding-bottom:.16em}
-.nx2-h1 em:after{content:"";position:absolute;left:-2px;right:-2px;bottom:0;height:4px;border-radius:50%;background:#ff6a13;transform:rotate(-.7deg)}
+.nx2-h1 em{font-style:normal;color:var(--brand-orange);position:relative;white-space:nowrap;display:inline-block;padding-bottom:.16em}
+.nx2-h1 em:after{content:"";position:absolute;left:-2px;right:-2px;bottom:0;height:4px;border-radius:50%;background:var(--brand-orange);transform:rotate(-.7deg)}
 .nx2-lead{margin:18px 0 0;max-width:33em;color:#dbe4f5;font-size:clamp(14px,1.2vw,16px);line-height:1.55}
 .nx2-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
 .nx2-btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:15px 26px;font-weight:700;font-size:15px;text-decoration:none;line-height:1;transition:transform .16s ease,background .16s ease}
 .nx2-btn svg{flex:0 0 auto}
-.nx2-btn-primary{background:#f97316;color:#fff;box-shadow:0 8px 20px rgba(249,115,22,.32)}
+.nx2-btn-primary{background:var(--brand-orange);color:#fff;box-shadow:0 8px 20px rgba(249,115,22,.32)}
 .nx2-btn-primary:hover{background:#ea6a0c;transform:translateY(-1px)}
 .nx2-btn-ghost{border:1.5px solid rgba(255,255,255,.85);color:#fff}
 .nx2-btn-ghost:hover{background:rgba(255,255,255,.12)}
@@ -24,7 +24,7 @@ html{overflow-x:clip}
 .nx2-feats-inner{max-width:1160px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);align-items:center}
 .nx2-feat{display:flex;align-items:center;gap:14px;padding:20px 18px}
 .nx2-feat+.nx2-feat{border-inline-start:1px solid rgba(255,255,255,.22)}
-.nx2-feat-ico{flex:0 0 auto;color:#f97316}
+.nx2-feat-ico{flex:0 0 auto;color:var(--brand-orange-ink)}
 .nx2-feat-ico svg{width:28px;height:28px;display:block}
 .nx2-feat-t{color:#fff;font-size:14px;font-weight:600;line-height:1.35}
 @media (max-width:900px){.nx2-feats-inner{grid-template-columns:1fr 1fr}.nx2-feat{padding:16px 12px}.nx2-feat:nth-child(3){border-inline-start:0}.nx2-feat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.18)}}
@@ -51,7 +51,7 @@ html{overflow-x:clip}
 .nx2-logos-inner{max-width:1160px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
 .nx2-logos-t{font-size:13px;font-weight:700;color:#0b1a35}
 .nx2-logo{font-size:14px;font-weight:700;color:#334155;letter-spacing:.01em}
-.nx2-years{margin-inline-start:auto;background:#f97316;color:#fff;font-size:12.5px;font-weight:700;border-radius:8px;padding:10px 14px;display:inline-flex;align-items:center;gap:8px;line-height:1.2}
+.nx2-years{margin-inline-start:auto;background:var(--brand-orange);color:#fff;font-size:12.5px;font-weight:700;border-radius:8px;padding:10px 14px;display:inline-flex;align-items:center;gap:8px;line-height:1.2}
 .nx2-years svg{width:16px;height:16px}
 @media (max-width:820px){.nx2-logos-inner{gap:10px 16px}.nx2-logos-t{flex:0 0 100%}.nx2-years{margin-inline-start:0}.nx2-logo{font-size:13px}}
 

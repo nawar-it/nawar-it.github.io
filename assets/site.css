@@ -1,3 +1,4 @@
+:root{--brand-orange:#f97316;--brand-orange-ink:#c2410c;--brand-orange-dark:#ea580c}
 /* Nawar IT Solutions - site styles
    Brand palette: primary #2D144B, secondary #E65100, success #2E7D32,
    neutral #455A64, background #F7F8FA, surface #FFFFFF, text #202124. */
@@ -9,7 +10,7 @@
     --site-secondary: #e65100;
     --site-secondary-dark: #cc4700;
     /* AA-safe orange: 5.18:1 white-on-fill, 5.93:1 orange-on-white */
-    --site-secondary-fill: #c2410c;
+    --site-secondary-fill: var(--brand-orange);
     --site-secondary-fill-dark: #a8380a;
     --site-secondary-text: #b23c00;
     --site-success: #2e7d32;
@@ -6155,11 +6156,11 @@ summary:focus-visible {
 .nx-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: center; padding-top: 54px; padding-bottom: 54px; }
 .nx-hero-eyebrow { margin: 0 0 12px; font-size: 13px; color: #a9c3ee; }
 .nx-hero-title { margin: 0; font-size: clamp(30px, 4.4vw, 52px); line-height: 1.06; letter-spacing: -0.02em; font-weight: 800; }
-.nx-accent { color: #f97316; }
+.nx-accent { color: var(--brand-orange-ink); }
 .nx-hero-sub { margin: 16px 0 0; max-width: 46ch; font-size: 16px; line-height: 1.55; color: #d3dff5; }
 .nx-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .nx-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 15px; text-decoration: none; }
-.nx-btn-primary { background: #f97316; color: #fff; box-shadow: 0 8px 20px rgba(249, 115, 22, 0.28); }
+.nx-btn-primary { background: var(--brand-orange); color: #fff; box-shadow: 0 8px 20px rgba(249, 115, 22, 0.28); }
 .nx-btn-primary:hover { background: #ea6a0d; }
 .nx-btn-ghost { background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
 .nx-btn-ghost:hover { background: rgba(255, 255, 255, 0.16); }
@@ -6169,7 +6170,7 @@ summary:focus-visible {
 .nx-truststrip { background: #081a3a; border-top: 1px solid rgba(255, 255, 255, 0.08); }
 .nx-truststrip-inner { display: flex; flex-wrap: wrap; gap: 28px; padding: 14px 20px; }
 .nx-trust-item { display: inline-flex; align-items: center; gap: 9px; font-size: 13.5px; color: #cfdcf3; }
-.nx-trust-dot { width: 8px; height: 8px; border-radius: 50%; background: #f97316; }
+.nx-trust-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand-orange); }
 .nx-search { padding: 26px 0 6px; }
 .nx-search-card { background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(16, 24, 40, 0.08); padding: 20px; }
 .nx-search-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -6201,7 +6202,7 @@ summary:focus-visible {
 .nx-why-item { display: grid; gap: 5px; padding: 12px 14px; border-left: 1px solid rgba(255, 255, 255, 0.16); }
 .nx-why-title { font-weight: 700; font-size: 14px; }
 .nx-why-note { font-size: 12.5px; color: #b9cbe9; line-height: 1.4; }
-.nx-why-years { display: grid; place-content: center; text-align: center; padding: 14px; border-radius: 12px; background: #f97316; color: #fff; }
+.nx-why-years { display: grid; place-content: center; text-align: center; padding: 14px; border-radius: 12px; background: var(--brand-orange); color: #fff; }
 .nx-why-years strong { font-size: 20px; }
 .nx-why-years span { font-size: 12.5px; }
 .nx-offers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
@@ -6257,7 +6258,7 @@ summary:focus-visible {
 .site-footer-news-form { display: flex; gap: 8px; }
 .site-footer-news-form input { padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.06); color: #fff; font-size: 13.5px; min-width: 220px; }
 .site-footer-news-form input::placeholder { color: #9fb4d4; }
-.site-footer-news-form button { padding: 10px 16px; border: 0; border-radius: 8px; background: #f97316; color: #fff; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.site-footer-news-form button { padding: 10px 16px; border: 0; border-radius: 8px; background: var(--brand-orange); color: #fff; font-weight: 700; font-size: 13.5px; cursor: pointer; }
 .site-footer-social { display: flex; gap: 14px; }
 .site-footer-social a { font-size: 13px; color: #cfe0f7; text-decoration: none; }
 .site-footer-social a:hover { color: #fff; }
@@ -6278,8 +6279,8 @@ summary:focus-visible {
 .nx-hot { position: absolute; display: block; border-radius: 999px; }
 .nx-hot.is-primary { left: 4.1%; top: 61%; width: 20.5%; height: 17.5%; }
 .nx-hot.is-ghost { left: 25.6%; top: 61%; width: 14.5%; height: 17.5%; }
-.nx-hot:focus-visible { outline: 3px solid #f97316; outline-offset: 3px; }
-.nx-trust-ico { display: inline-flex; color: #f97316; }
+.nx-hot:focus-visible { outline: 3px solid var(--brand-orange); outline-offset: 3px; }
+.nx-trust-ico { display: inline-flex; color: var(--brand-orange-ink); }
 .nx-card-icon { display: inline-flex; }
 .nx-card-icon.is-vps { color: #1d4ed8; }
 .nx-card-icon.is-dedicated { color: #0f766e; }
@@ -6296,14 +6297,14 @@ summary:focus-visible {
 .nx-f-inner { max-width: 1200px; margin: 0 auto; padding: 34px 20px 18px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1.3fr; gap: 26px; }
 .nx-f-brand .site-brand-mark-footer { height: 42px; width: auto; }
 .nx-f-name { margin: 10px 0 0; font-size: 17px; font-weight: 800; color: #fff; }
-.nx-f-tag { margin: 4px 0 0; font-size: 13px; font-weight: 700; color: #f97316; }
+.nx-f-tag { margin: 4px 0 0; font-size: 13px; font-weight: 700; color: var(--brand-orange-ink); }
 .nx-f-line { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: #a9bfe0; }
 .nx-f-head { margin: 0 0 10px; font-size: 14px; font-weight: 800; color: #fff; }
 .nx-f-link { display: block; margin: 0 0 7px; font-size: 13px; color: #c7d7f0; text-decoration: none; }
 .nx-f-link:hover { color: #fff; }
 .nx-f-form { display: flex; gap: 8px; margin-top: 10px; }
 .nx-f-form input { flex: 1 1 auto; min-width: 0; padding: 9px 11px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); background: #fff; color: #101828; font-size: 13px; }
-.nx-f-form button { padding: 9px 14px; border: 0; border-radius: 8px; background: #f97316; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
+.nx-f-form button { padding: 9px 14px; border: 0; border-radius: 8px; background: var(--brand-orange); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
 .nx-f-social { max-width: 1200px; margin: 0 auto; padding: 0 20px 18px; display: flex; gap: 10px; }
 .nx-f-sq { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; }
 .nx-f-sq.is-linkedin { background: #0a66c2; }
@@ -6451,10 +6452,10 @@ html { overflow-x: clip; }
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.3);
 }
-.nx-promobar-dot.is-active::after { background: #f97316; }
+.nx-promobar-dot.is-active::after { background: var(--brand-orange); }
 .nx-promobar-dot:hover::after { background: rgba(255, 255, 255, 0.55); }
 .nx-promobar-dot.is-active:hover::after { background: #ff8c3a; }
-.nx-promobar-dot:focus-visible { outline: 2px solid #f97316; outline-offset: -4px; }
+.nx-promobar-dot:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: -4px; }
 .nx-promobar-pause {
     display: inline-flex;
     align-items: center;
@@ -6469,7 +6470,7 @@ html { overflow-x: clip; }
     cursor: pointer;
 }
 .nx-promobar-pause:hover { border-color: #ffffff; background: rgba(255, 255, 255, 0.08); }
-.nx-promobar-pause:focus-visible { outline: 2px solid #f97316; outline-offset: 2px; }
+.nx-promobar-pause:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 2px; }
 .nx-promobar-pause svg { width: 14px; height: 14px; display: block; fill: currentColor; }
 .nx-promobar-pause .ic-play { display: none; }
 .nx-promobar-pause.is-paused .ic-play { display: block; }
@@ -6605,7 +6606,7 @@ a[href^='tel:'] { direction: ltr; unicode-bidi: isolate; }
    Measured on the live site: white on the brand orange was 3.79:1 on the header quote
    button and 2.8:1 on the orange .nx buttons; orange on white was 2.59:1 on the provider
    "Visit" link and 2.78:1 on the SOLUTIONS line. The stylesheet already carried an AA-safe
-   orange (--site-secondary-fill #c2410c, 5.18:1 with white) and a text orange
+   orange (--site-secondary-fill var(--brand-orange-ink), 5.18:1 with white) and a text orange
    (--site-secondary-text #b23c00, 5.93:1 on white); these elements now use them. The brand
    orange stays on large fills and on dark backgrounds, where it reads fine. */
 .site-header-cta { background: var(--site-secondary-fill); }
