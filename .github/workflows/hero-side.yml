@@ -1,0 +1,29 @@
+name: hero-side
+on:
+  push:
+    paths:
+      - '.github/workflows/hero-side.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hero composition - photograph beside the copy at its own ratio
+        run: |
+          set -e
+          z='hero-side.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "3316176a7b3fd6a67564af78d18c22a182bb8d01b7bb6f0e391b8b1287164a9a"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/hero-side.yml
+          test "$(grep -o 'home2.css?v=11' index.html | wc -l)" -eq 1
+          test "$(grep -o 'background-size:auto 100%' assets/home2.css | wc -l)" -eq 1
+          test "$(grep -o 'background-position:right center' assets/home2.css | wc -l)" -ge 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Hero: photograph composed beside the copy at its own ratio, scrim only where they meet"
+          git push
