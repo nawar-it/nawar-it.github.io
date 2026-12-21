@@ -1,0 +1,39 @@
+name: hero-scrim
+on:
+  push:
+    paths:
+      - '.github/workflows/hero-scrim.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hero preview scrim and a smaller header request button
+        run: |
+          set -e
+          z='hero-scrim.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "e28fc19719f59ed30149c39a951671c52ac336bad488685ad7f7b7bb76180e8c"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/hero-scrim.yml .github/workflows/hero-social.yml .github/workflows/hero-social2.yml
+          test "$(sha256sum assets/site.css | cut -c1-8)" = "92fe33c9"
+          echo "pages on site.css v92fe33c9: $(grep -rl 'site.css?v=92fe33c9' --include='*.html' . | wc -l)"
+          test "$(grep -rl 'site.css?v=92fe33c9' --include='*.html' . | wc -l)" -ge 119
+          test "$(grep -rl 'site.css?v=68cee753' --include='*.html' . | wc -l)" -eq 0
+          test "$(grep -c 'Header request button: smaller' assets/site.css)" -eq 1
+          test "$(grep -c 'PREVIEW ONLY' assets/home2-preview.css)" -eq 1
+          test "$(grep -c "dir='rtl'\] .nx2-hero:before" assets/home2-preview.css)" -ge 1
+          test -f preview/hero/index.html
+          test -f ar/preview/hero/index.html
+          test "$(grep -c 'home2.css?v=3' index.html)" -eq 1
+          test "$(grep -c 'home2.css?v=3' ar/index.html)" -eq 1
+          echo "header request buttons: $(grep -rho 'class="[^"]*site-header-cta[^"]*"' --include='*.html' . | wc -l)"
+          test "$(grep -rho 'class="[^"]*site-header-cta[^"]*"' --include='*.html' . | wc -l)" -ge 233
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Hero preview: scrim under the copy, contained band; header request button smaller and rounded"
+          git push
