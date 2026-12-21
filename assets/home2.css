@@ -66,3 +66,12 @@ html{overflow-x:clip}
 [dir='rtl'] .nx2-lead{line-height:1.75}
 [dir='rtl'] .nx2-btn-primary svg:last-child{transform:scaleX(-1)}
 [dir='rtl'] .nx2-card-a{right:auto;left:10px;transform:scaleX(-1)}
+
+/* Hero: full-bleed wide short band with a scrim under the copy */
+@media (min-width:821px){
+  .nx2-hero-inner{max-width:1160px;min-height:0;padding:40px 20px 44px}
+  .nx2-hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,18,40,.93) 0%,rgba(6,18,40,.86) 34%,rgba(6,18,40,.42) 60%,rgba(6,18,40,0) 88%)}
+  .nx2-hero-inner{position:relative;z-index:2}
+  .nx2-h1{font-size:38px;line-height:1.14}
+  [dir='rtl'] .nx2-hero:before{background:linear-gradient(270deg,rgba(6,18,40,.93) 0%,rgba(6,18,40,.86) 34%,rgba(6,18,40,.42) 60%,rgba(6,18,40,0) 88%)}
+}
