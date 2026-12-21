@@ -1,0 +1,32 @@
+name: orange
+on:
+  push:
+    paths:
+      - '.github/workflows/orange.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: One brand orange behind a single variable
+        run: |
+          set -e
+          z='orange.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "653ef7c3ef697e557154663e72a428458379f06826838ca746d3ff07c5620e24"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/orange.yml
+          echo "tokens: $(grep -o '\-\-brand-orange' assets/site.css | wc -l)"
+          test "$(grep -o '\-\-brand-orange:#f97316' assets/site.css | wc -l)" -eq 1
+          test "$(grep -o '\-\-site-secondary-fill: var(--brand-orange)' assets/site.css | wc -l)" -eq 1
+          echo "old hexes left: $(grep -o '#f97316\|#ff6a13\|#c2410c' assets/site.css assets/home2.css | wc -l)"
+          test "$(grep -o '#f97316\|#ff6a13\|#c2410c' assets/site.css assets/home2.css | wc -l)" -eq 0
+          test "$(grep -o 'site.css?v=e1ba08c9' index.html | wc -l)" -eq 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "One brand orange: the hero's, behind a single variable, with a darker tone for small text on white"
+          git push
