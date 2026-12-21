@@ -1,0 +1,32 @@
+name: chat-handoff
+on:
+  push:
+    paths:
+      - '.github/workflows/chat-handoff.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swap in the handoff build
+        run: |
+          set -e
+          test "$(sha256sum assets/chat.js.new | cut -d' ' -f1)" = "2bd26e8227936f7ca5a5705c0ea460ebc845754ebe965e75232b4830a1b5b296"
+          test "$(sha256sum assets/chat.css.new | cut -d' ' -f1)" = "df2c1ac7896881aaca8ea563ae147b4712dfadf454488ac2fd82d1f363a6431b"
+          cp assets/chat.js.new assets/chat.js
+          cp assets/chat.css.new assets/chat.css
+          rm assets/chat.js.new assets/chat.css.new
+          rm -f .github/workflows/chat-handoff.yml
+          test "$(sha256sum assets/chat.js | cut -d' ' -f1)" = "2bd26e8227936f7ca5a5705c0ea460ebc845754ebe965e75232b4830a1b5b296"
+          test "$(sha256sum assets/chat.css | cut -d' ' -f1)" = "df2c1ac7896881aaca8ea563ae147b4712dfadf454488ac2fd82d1f363a6431b"
+          echo "swapped and verified"
+      - name: Commit and push
+        run: |
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Assistant: handoff card names Mohamed, green button, card overflow fixed"
+          git push
