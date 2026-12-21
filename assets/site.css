@@ -3046,6 +3046,9 @@ summary:focus-visible {
     .site-section {
         padding: var(--sp-section) 18px;
     }
+    .site-section--banner .site-banner {
+        margin-inline: -18px;
+    }
     .site-facts-inner {
         padding: 20px 18px;
         gap: 18px;
@@ -5290,7 +5293,7 @@ summary:focus-visible {
 .site-store-art-mark img {
     max-height: 30px;
     width: auto;
-    max-width: 150px;
+    max-width: min(150px, 100%);
     object-fit: contain;
     filter: brightness(0) invert(1);
 }
