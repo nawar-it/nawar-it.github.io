@@ -1,0 +1,39 @@
+name: ar heading (one-off)
+
+on:
+  push:
+    paths:
+      - '.github/workflows/ar-heading.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace the Arabic software-licences heading
+        run: |
+          python3 - <<'PYEOF'
+          import io
+          f='ar/software-licenses/index.html'
+          s=io.open(f,encoding='utf-8').read()
+          old='<h1 class="site-banner-title">من المحادثة إلى الربح</h1>'
+          new='<h1 class="site-banner-title">البرمجيات والتراخيص الرقمية</h1>'
+          assert s.count(old)==1, 'found %d' % s.count(old)
+          io.open(f,'w',encoding='utf-8').write(s.replace(old,new))
+          print('heading replaced')
+          PYEOF
+      - name: Commit it
+        run: |
+          git config user.name "instinct-shell"
+          git config user.email "agent@instinct.com"
+          git add ar/software-licenses/index.html
+          git commit -m "Arabic software licences: heading names the page, not the banner tagline"
+          git push
+      - name: Remove this one-off workflow
+        run: |
+          git rm -f .github/workflows/ar-heading.yml
+          git commit -m "Remove the one-off heading workflow"
+          git push
