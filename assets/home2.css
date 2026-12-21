@@ -1,6 +1,6 @@
 html{overflow-x:clip}
 /* Home page rebuild: two-column hero, eight solution cards, footer logo row */
-.nx2-hero{position:relative;background:#0b1230;color:#fff;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw)}
+.nx2-hero{position:relative;background:#0b1230;color:#fff;overflow:hidden;width:100vw;margin-inline:calc(50% - 50vw)}
 .nx2-hero-inner{max-width:1200px;margin:0 auto;padding:40px 20px 38px;display:grid;grid-template-columns:1.06fr .94fr;gap:34px;align-items:center}
 .nx2-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#e9eefc;font-size:12.5px;font-weight:600;letter-spacing:.02em;border-radius:999px;padding:7px 14px}
 .nx2-badge svg{width:15px;height:15px;color:#3ddc97}
@@ -35,14 +35,14 @@ html{overflow-x:clip}
 .nx2-card-a{margin-top:auto;align-self:flex-end;color:#ff6a13;font-size:13px;font-weight:700;line-height:1}
 @media (max-width:1100px){.nx2-grid{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:620px){.nx2-grid{grid-template-columns:repeat(2,1fr)}}
-.nx2-logos{background:#0a1e3f;padding:20px 0;width:100vw;margin-left:calc(50% - 50vw);margin-bottom:0}
+.nx2-logos{background:#0a1e3f;padding:20px 0;width:100vw;margin-inline:calc(50% - 50vw);margin-bottom:0}
 .nx2-logos-inner{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
 .nx2-logos-t{font-size:12px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:#9fb4d4}
 .nx2-logo{font-size:13.5px;font-weight:700;color:#dce6f7;opacity:.92}
 .nx2-years{margin-left:auto;background:#ff6a13;color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:8px 12px}
 @media (max-width:700px){.nx2-years{margin-left:0}}
 
-.nx-truststrip{width:100vw;margin-left:calc(50% - 50vw)}
+.nx-truststrip{width:100vw;margin-inline:calc(50% - 50vw)}
 
 .nx2-eyebrow{display:block;text-align:center;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ff6a13;margin:0 0 8px}
 .nx2-solutions .nx2-h2{text-align:center}
