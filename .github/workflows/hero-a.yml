@@ -1,0 +1,37 @@
+name: hero-a
+on:
+  push:
+    paths:
+      - '.github/workflows/hero-a.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hero variant A preview (full-bleed, short band)
+        run: |
+          set -e
+          z='hero-a.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "a04c901c34a5707606fd300efee149315c362ea8210faba07e53977392f232a4"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/hero-a.yml .github/workflows/hero-scrim.yml
+          test -f assets/home2-preview-a.css
+          test -f preview/hero-a/index.html
+          test -f ar/preview/hero-a/index.html
+          test "$(grep -c 'PREVIEW VARIANT A' assets/home2-preview-a.css)" -eq 1
+          test "$(grep -c 'noindex' preview/hero-a/index.html)" -eq 1
+          test "$(grep -c 'noindex' ar/preview/hero-a/index.html)" -eq 1
+          test "$(grep -c 'home2-preview-a.css?v=1' ar/preview/hero-a/index.html)" -eq 1
+          test "$(grep -c 'home2.css?v=3' index.html)" -eq 1
+          test "$(grep -c 'home2.css?v=3' ar/index.html)" -eq 1
+          test "$(sha256sum assets/site.css | cut -c1-8)" = "92fe33c9"
+          test -f preview/hero/index.html
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Hero preview variant A: full-bleed wide short band with the scrim; variant B unchanged at /preview/hero/"
+          git push
