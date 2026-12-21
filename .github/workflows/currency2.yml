@@ -1,0 +1,28 @@
+name: currency2
+on:
+  push:
+    paths:
+      - '.github/workflows/currency2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix the currency formatter so the symbol prints and the number does not double
+        run: |
+          set -e
+          z='currency2.zip'
+          test "$(sha256sum "$z" | cut -d' ' -f1)" = "8dbc3dc36bf597d1129a3a182764bf43256b50c704ba414d23479e5203d5218d"
+          unzip -o -q "$z" -d .
+          rm "$z"
+          rm -f .github/workflows/currency2.yml .github/workflows/currency.yml
+          test "$(grep -c "sym+' '+s:sym+s" assets/currency.js)" -eq 1
+          test "$(grep -c "s+s;" assets/currency.js)" -eq 0
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Fix the currency formatter: print the symbol and stop doubling the number"
+          git push
