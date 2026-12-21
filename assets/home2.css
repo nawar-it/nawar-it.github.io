@@ -91,3 +91,13 @@ html{overflow-x:clip}
 .nx-plat-item{display:flex;align-items:center;justify-content:center}
 .nx-plat-mark{display:block;background-color:#2b2438;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:100% 100%;mask-size:100% 100%}.nx-plat-microsoft{width:22px;height:22px;-webkit-mask-image:url(/assets/platforms/microsoft.png);mask-image:url(/assets/platforms/microsoft.png)}.nx-plat-linux{width:20px;height:24px;-webkit-mask-image:url(/assets/platforms/linux.png);mask-image:url(/assets/platforms/linux.png)}.nx-plat-proxmox{width:24px;height:21px;-webkit-mask-image:url(/assets/platforms/proxmox.png);mask-image:url(/assets/platforms/proxmox.png)}.nx-plat-vmware{width:100px;height:16px;-webkit-mask-image:url(/assets/platforms/vmware.png);mask-image:url(/assets/platforms/vmware.png)}.nx-plat-aws{width:30px;height:18px;-webkit-mask-image:url(/assets/platforms/aws.png);mask-image:url(/assets/platforms/aws.png)}.nx-plat-fortinet{width:29px;height:21px;-webkit-mask-image:url(/assets/platforms/fortinet.png);mask-image:url(/assets/platforms/fortinet.png)}[dir='rtl'] .nx-plat-list{flex-direction:row-reverse}
 @media (max-width:820px){.nx-plat-list{gap:22px}}
+
+/* Hero composition: the photograph sits to the side at its own ratio, the copy gets the dark field */
+@media (min-width:821px){
+  .nx2-hero{background-color:#0a1a33;background-image:url(/assets/hero-bg.jpg);background-size:auto 100%;background-position:right center;background-repeat:no-repeat}
+  [dir='rtl'] .nx2-hero{background-image:url(/assets/hero-bg-ar.jpg);background-position:left center}
+  .nx2-hero:before{background:linear-gradient(90deg,#0a1a33 0%,rgba(10,26,51,.97) 26%,rgba(10,26,51,.78) 44%,rgba(10,26,51,.34) 60%,rgba(10,26,51,0) 74%)}
+  [dir='rtl'] .nx2-hero:before{background:linear-gradient(270deg,#0a1a33 0%,rgba(10,26,51,.97) 26%,rgba(10,26,51,.78) 44%,rgba(10,26,51,.34) 60%,rgba(10,26,51,0) 74%)}
+  .nx2-hero-inner{max-width:1160px}
+}
+
