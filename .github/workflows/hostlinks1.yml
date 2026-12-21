@@ -1,0 +1,33 @@
+name: hostlinks1
+on:
+  push:
+    paths:
+      - '.github/workflows/hostlinks1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hosting cards pass plan data to the request form
+        run: |
+          set -e
+          unzip -o -q hostlinks1.zip -d .
+          rm -f hostlinks1.zip .github/workflows/hostlinks1.yml
+          test "$(grep -o 'code=hosting-starter' hosting/index.html | wc -l)" -eq 1
+          test "$(grep -o 'code=hosting-business' hosting/index.html | wc -l)" -eq 1
+          test "$(grep -o 'code=hosting-ecommerce' hosting/index.html | wc -l)" -eq 1
+          test "$(grep -o 'usd=7.485' hosting/index.html | wc -l)" -ge 1
+          test "$(grep -o 'usd=11.985' hosting/index.html | wc -l)" -ge 1
+          test "$(grep -o 'usd=23.985' hosting/index.html | wc -l)" -ge 1
+          test "$(grep -o 'item=Shared%20hosting%20Starter' hosting/index.html | wc -l)" -eq 1
+          test "$(grep -o '12-month%20term' hosting/index.html | wc -l)" -ge 3
+          test "$(grep -o 'code=hosting-starter' ar/hosting/index.html | wc -l)" -eq 1
+          test "$(grep -o 'lang=ar' ar/hosting/index.html | wc -l)" -ge 3
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Hosting cards hand the plan name, price, term and renewal to the request form"
+          git push
