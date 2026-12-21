@@ -944,7 +944,8 @@ var NAWAR_REQUEST_URL = 'https://nawar-account.nwarictpro.workers.dev/request';
         var rq = el('a', 'nxchat-hbtn nxchat-hbtn-req', ICON_TICKET +
             '<span>' + escapeHtml(ar ? 'افتح طلبًا على الموقع' : 'Open a request') + '</span>');
         rq.href = NAWAR_REQUEST_URL + '?item=' + encodeURIComponent(item || notes || '') +
-            (notes ? '&notes=' + encodeURIComponent(notes) : '');
+            (notes ? '&notes=' + encodeURIComponent(notes) : '') +
+            (ar ? '&lang=ar' : '');
         rq.addEventListener('click', function () { track('chat_handoff', { channel: 'request' }); });
         row.appendChild(rq);
 
