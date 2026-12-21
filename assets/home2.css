@@ -82,3 +82,14 @@ html{overflow-x:clip}
   .nx2-h1{font-size:30px;line-height:1.12}
   [dir='rtl'] .nx2-hero:before{background:linear-gradient(270deg,rgba(6,18,40,.93) 0%,rgba(6,18,40,.86) 34%,rgba(6,18,40,.42) 60%,rgba(6,18,40,0) 88%)}
 }
+
+/* Supported platforms strip: the vendor marks, no links */
+.nx-platforms{padding:26px 0 6px;background:#fff}
+.nx-plat-wrap{display:flex;align-items:center;gap:26px;flex-wrap:wrap;justify-content:center}
+.nx-plat-label{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6b6580;font-weight:700}
+.nx-plat-list{display:flex;align-items:center;gap:30px;margin:0;padding:0;list-style:none;flex-wrap:wrap}
+.nx-plat-item{display:flex;align-items:center;opacity:.72;transition:opacity .18s ease}
+.nx-plat-item:hover{opacity:1}
+.nx-plat-item img{height:26px;width:auto;display:block}
+[dir='rtl'] .nx-plat-list{flex-direction:row-reverse}
+@media (max-width:820px){.nx-plat-list{gap:18px}.nx-plat-item img{height:22px}}
