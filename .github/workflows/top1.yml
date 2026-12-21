@@ -1,0 +1,32 @@
+name: top1
+on:
+  push:
+    paths:
+      - '.github/workflows/top1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Top bar onsite item, separators, excellence wedge
+        run: |
+          set -e
+          unzip -o -q top1.zip -d .
+          rm -f top1.zip .github/workflows/top1.yml
+          test "$(grep -o 'site-utility-onsite' index.html | wc -l)" -eq 1
+          test "$(grep -o 'site-utility-onsite' ar/index.html | wc -l)" -eq 1
+          test "$(grep -o 'site-utility-globe' index.html | wc -l)" -eq 1
+          test "$(grep -rl 'site-utility-onsite' --include='*.html' . | wc -l)" -ge 110
+          test "$(grep -o 'site-utility-item+.site-utility-item' assets/site.css | wc -l)" -ge 1
+          test "$(grep -o 'excellence badge: wedge' assets/home2.css | wc -l)" -ge 1
+          test "$(grep -o 'home2.css?v=17' index.html | wc -l)" -eq 1
+          test "$(grep -rl 'site.css?v=nav2' --include='*.html' . | wc -l)" -ge 110
+          test "$(grep -o 'nx2-years' assets/home2.css | wc -l)" -ge 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Top bar: Remote & Onsite with separators; excellence badge wedged into the strip"
+          git push
