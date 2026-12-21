@@ -437,8 +437,8 @@ var NAWAR_REQUEST_URL = 'https://nawar-account.nwarictpro.workers.dev/request';
     }
 
     function buildHandoffText(question, ar, what) {
-        var q = String(question || '').trim();
-        if (q.length > 300) { q = q.slice(0, 300) + '…'; }
+        var q = String(question || '').replace(/[\r\n]+/g, ' ').trim();
+        if (q.length > 120) { q = q.slice(0, 120).trim() + '…'; }
         if (ar) {
             return 'مرحبًا محمد، أنا زائر من موقع nawar-it.github.io.\n' +
                 (what ? 'الخدمة: ' + what + '\n' : '') +
@@ -935,6 +935,8 @@ var NAWAR_REQUEST_URL = 'https://nawar-account.nwarictpro.workers.dev/request';
 
     function handoffCard(text, item, notes) {
         var ar = state.lang === 'ar';
+        notes = String(notes || '').replace(/[\r\n]+/g, ' ').trim();
+        if (notes.length > 120) { notes = notes.slice(0, 120).trim() + '…'; }
         var c = copy();
         var card = el('div', 'nxchat-handoff');
         card.innerHTML = '<p class="nxchat-handoff-title">' + escapeHtml(c.handoffTitle) + '</p>' +
