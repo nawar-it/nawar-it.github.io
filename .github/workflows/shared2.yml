@@ -1,0 +1,26 @@
+name: shared2
+on:
+  push:
+    paths:
+      - '.github/workflows/shared2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix the repeated sentence in the lowest-price note
+        run: |
+          set -e
+          unzip -o -q shared2.zip -d .
+          rm -f shared2.zip .github/workflows/shared2.yml
+          test "$(grep -o 'This is my lowest shared hosting price' shared/index.html | wc -l)" -eq 1
+          test "$(grep -o 'أقل سعر للاستضافة المشتركة لديّ' ar/shared/index.html | wc -l)" -eq 1
+          test "$(grep -o 'data-usd="7.485"' shared/index.html | wc -l)" -ge 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Lowest-price note on /shared/: remove the repeated sentence"
+          git push
