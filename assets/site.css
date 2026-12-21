@@ -3046,9 +3046,6 @@ summary:focus-visible {
     .site-section {
         padding: var(--sp-section) 18px;
     }
-    .site-section--banner .site-banner {
-        margin-inline: -18px;
-    }
     .site-facts-inner {
         padding: 20px 18px;
         gap: 18px;
@@ -5293,7 +5290,7 @@ summary:focus-visible {
 .site-store-art-mark img {
     max-height: 30px;
     width: auto;
-    max-width: min(150px, 100%);
+    max-width: 150px;
     object-fit: contain;
     filter: brightness(0) invert(1);
 }
@@ -6797,3 +6794,11 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
     font-weight: 700;
     text-decoration: none;
 }
+
+/* ---- Review fixes -------------------------------------------------------- */
+/* the page banner is full-bleed: match the section gutter at phone widths */
+@media (max-width: 767px) {
+    .site-section--banner .site-banner { margin-inline: -18px; }
+}
+/* a licence card logo must never spill out of its art panel */
+.site-store-card .site-store-art-mark.has-logo img { max-width: min(150px, 100%); }
