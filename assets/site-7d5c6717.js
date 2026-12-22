@@ -16,51 +16,61 @@
         var scope = group.parentNode;
         var grid = scope.querySelector('.site-grid');
         var counter = scope.querySelector('.site-result-count');
+        var search = scope.querySelector('[data-svc-search]');
         var chips = Array.prototype.slice.call(group.querySelectorAll('.site-chip'));
         var cards = grid ? Array.prototype.slice.call(grid.querySelectorAll('.site-service-card')) : [];
         var total = cards.length;
+        var category = 'all';
+        var label = '';
+        var inLabel = counter && counter.getAttribute('data-in-label') ? counter.getAttribute('data-in-label') : ' in ';
+        var arabic = counter && counter.getAttribute('data-digits') === 'ar';
+
+        function toArabic(value) {
+            return arabic ? String(value).replace(/[0-9]/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.charAt(+d); }) : String(value);
+        }
+
+        function apply() {
+            var query = search ? String(search.value || '').trim().toLowerCase() : '';
+            var shown = 0;
+            cards.forEach(function (card) {
+                var okCategory = category === 'all' || card.getAttribute('data-category') === category;
+                var okQuery = !query || (card.textContent || '').toLowerCase().indexOf(query) !== -1;
+                if (okCategory && okQuery) {
+                    card.removeAttribute('hidden');
+                    shown += 1;
+                } else {
+                    card.setAttribute('hidden', '');
+                }
+            });
+            if (counter) {
+                var template = counter.getAttribute('data-template') || 'Showing {shown} of {total} services';
+                var text = template
+                    .replace('{shown}', toArabic(shown))
+                    .replace('{total}', toArabic(total));
+                if (category !== 'all' && label) text += inLabel + label;
+                if (query) text += inLabel + (search.value || '').trim();
+                counter.textContent = text;
+            }
+        }
 
         chips.forEach(function (chip) {
             chip.addEventListener('click', function () {
-                var category = chip.getAttribute('data-category') || 'all';
+                category = chip.getAttribute('data-category') || 'all';
+                label = chip.getAttribute('data-label') || '';
                 chips.forEach(function (other) {
                     var active = other === chip;
                     other.classList.toggle('is-active', active);
                     other.setAttribute('aria-pressed', active ? 'true' : 'false');
                 });
-                var shown = 0;
-                cards.forEach(function (card) {
-                    var match = category === 'all' || card.getAttribute('data-category') === category;
-                    if (match) {
-                        card.removeAttribute('hidden');
-                        shown += 1;
-                    } else {
-                        card.setAttribute('hidden', '');
-                    }
-                });
-            if (counter) {
-                    var label = chip.getAttribute('data-label') || '';
-                    counter.textContent = siteArabic
-                        ? ('عرض ' + shown + ' من ' + total + ' خدمة' + (category === 'all' ? '' : ' في ' + label))
-                        : ('Showing ' + shown + ' of ' + total + ' services' +
-                        (category === 'all' ? '' : ' in ' + label));
-                }
+                apply();
             });
         });
 
-        /* the header menu links to /services?category=windows and friends: honour it, so a
-           buyer who picks a category in the menu lands on that category, not on all 28 */
-        var requested = '';
-        try {
-            requested = (new URLSearchParams(window.location.search).get('category') || '').toLowerCase();
-        } catch (error) {
-            requested = '';
+        if (search) {
+            search.addEventListener('input', apply);
+            search.addEventListener('search', apply);
         }
-        if (requested) {
-            chips.forEach(function (chip) {
-                if ((chip.getAttribute('data-category') || '') === requested) chip.click();
-            });
-        }
+        apply();
     });
 
     /* ---------- request form ---------- */
