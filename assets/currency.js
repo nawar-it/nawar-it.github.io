@@ -1,7 +1,21 @@
 (function(){
   var SEL='[data-usd]';
+  var AR_DIGITS='٠١٢٣٤٥٦٧٨٩';
+  var AR_LABEL={USD:'دولار',EGP:'جنيه',EUR:'يورو',GBP:'جنيه إسترليني',SAR:'ريال',AED:'درهم',QAR:'ريال قطري',KWD:'دينار',JOD:'دينار أردني',OMR:'ريال عماني',BHD:'دينار بحريني','$':'دولار','€':'يورو','£':'جنيه إسترليني'};
+  function isAr(){
+    var l=(document.documentElement.getAttribute('lang')||'').toLowerCase();
+    return l.indexOf('ar')===0||/^\/ar(\/|$)/.test(location.pathname);
+  }
+  function toAr(s){return s.replace(/[0-9]/g,function(d){return AR_DIGITS.charAt(+d);});}
   function pad(n){var s=String(Math.round(n));return s.replace(/\B(?=(\d{3})+(?!\d))/g,',');}
-  function fmt(v,code){var s=pad(v);return /^[A-Z]{3}$/.test(code)?'\u200E'+s+' '+code:s;}
+  function fmt(v,code){
+    var s=pad(v);
+    if(isAr()){
+      var lbl=AR_LABEL[code]||code;
+      return '\u200F'+toAr(s)+(lbl?' '+lbl:'');
+    }
+    return /^[A-Z]{3}$/.test(code)?'\u200E'+s+' '+code:s;
+  }
   function apply(d){
     if(!d||!d.rate||!(d.currency||d.symbol))return;
     var nodes=document.querySelectorAll(SEL);
