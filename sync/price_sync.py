@@ -447,7 +447,7 @@ def main():
         html = open(p).read()
         before = html
         for code, row in prices['plans'].items():
-            new = '$%.2f' % row['price']
+            new = '$%d' % int(Decimal(str(row['price'])).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
             # only inside this plan's own card
             i = html.find('>%s</h2>' % code)
             if i < 0:
