@@ -1,0 +1,33 @@
+name: compare1
+on:
+  push:
+    paths:
+      - '.github/workflows/compare1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sortable VPS comparison table
+        run: |
+          set -e
+          git pull --rebase origin main
+          unzip -o -q compare1.zip -d .
+          rm -f compare1.zip .github/workflows/compare1.yml
+          test "$(grep -o 'site-compare-table' assets/site.css | wc -l)" -ge 3
+          test "$(grep -o 'table\[data-compare\]' assets/site-7d5c6717.js | wc -l)" -ge 1
+          test "$(grep -o 'data-compare-search' assets/site-7d5c6717.js | wc -l)" -ge 1
+          test "$(grep -o '6 months total' vps/index.html | wc -l)" -ge 1
+          test "$(grep -o 'data-compare-search="true"' vps/index.html | wc -l)" -ge 1
+          test "$(grep -o 'إجمالي ٦ شهور' ar/vps/index.html | wc -l)" -ge 1
+          test "$(grep -o 'data-vcpu=' vps/index.html | wc -l)" -ge 11
+          test "$(grep -o 'data-vcpu=' ar/vps/index.html | wc -l)" -ge 11
+          test "$(grep -o 'site-compare' ar/vps/index.html | wc -l)" -ge 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Sortable VPS plan comparison with search"
+          git push
