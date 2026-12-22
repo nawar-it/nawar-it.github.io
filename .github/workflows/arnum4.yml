@@ -1,0 +1,27 @@
+name: arnum4
+on:
+  push:
+    paths:
+      - '.github/workflows/arnum4.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Arabic shared hosting cards read /شهر not /month
+        run: |
+          set -e
+          git pull --rebase origin main
+          unzip -o -q arnum4.zip -d .
+          rm -f arnum4.zip .github/workflows/arnum4.yml
+          test "$(grep -o '<span>/month' ar/shared/index.html | wc -l)" -eq 0
+          test "$(grep -o '<span>/شهر' ar/shared/index.html | wc -l)" -ge 3
+          test "$(grep -o 'data-usd="7.485"' ar/shared/index.html | wc -l)" -ge 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Arabic shared hosting price cards read /شهر"
+          git push
