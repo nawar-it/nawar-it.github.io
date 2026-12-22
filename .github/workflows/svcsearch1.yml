@@ -1,0 +1,31 @@
+name: svcsearch1
+on:
+  push:
+    paths:
+      - '.github/workflows/svcsearch1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Text search on the services catalogue
+        run: |
+          set -e
+          git pull --rebase origin main
+          unzip -o -q svcsearch1.zip -d .
+          rm -f svcsearch1.zip .github/workflows/svcsearch1.yml
+          test "$(grep -o 'data-svc-search' assets/site-7d5c6717.js | wc -l)" -ge 1
+          test "$(grep -o 'toArabic' assets/site-7d5c6717.js | wc -l)" -ge 2
+          test "$(grep -o 'data-svc-search="true"' services/index.html | wc -l)" -ge 1
+          test "$(grep -o 'data-template="Showing {shown} of {total} services"' services/index.html | wc -l)" -ge 1
+          test "$(grep -o 'data-svc-search="true"' ar/services/index.html | wc -l)" -ge 1
+          test "$(grep -o 'data-template="عرض {shown} من {total} خدمة"' ar/services/index.html | wc -l)" -ge 1
+          test "$(grep -rho 'site-7d5c6717.js?v=nav8' --include='*.html' . | wc -l)" -ge 120
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Search the services catalogue by text"
+          git push
