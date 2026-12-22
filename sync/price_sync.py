@@ -58,8 +58,118 @@ def our_price(cost_usd):
     return float((Decimal(str(cost_usd)) * Decimal(str(OUR_MARGIN))).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
 
 
+# ---- the browser read ------------------------------------------------------
+# The runner is refused by both vendors' Cloudflare, so the daily read happens in our
+# own browser and lands here as evidence. Nothing is inferred from a page we cannot see:
+# a plan that does not classify cleanly is held, never guessed.
+CACHE = os.path.join(ROOT, 'sync', 'cache', 'vendor-read.json')
+CACHE_MAX_HOURS = 36
+
+
+def load_browser_read():
+    """The evidence file the browser wrote, if it is there and still fresh."""
+    if not os.path.exists(CACHE):
+        return None
+    try:
+        data = json.load(open(CACHE))
+        when = datetime.fromisoformat(data['read_at'].replace('Z', '+00:00'))
+    except Exception:
+        return None
+    age = (datetime.now(timezone.utc) - when).total_seconds() / 3600.0
+    if age > CACHE_MAX_HOURS:
+        return None
+    return data
+
+
+def classify(ev):
+    """One plan's evidence -> (ex-VAT euros, the reasoning) or (None, why it is unreadable).
+
+    The vendor's page shows up to three figures: a struck regular price, the price in
+    force today, and that same price excluding VAT, sometimes with a promotional
+    qualifier ("for the first 24 months"). We always want the regular monthly price on
+    the same ex-VAT basis the file already uses, so a promo or a VAT display switch
+    cannot reprice the shop.
+    """
+    def num(v):
+        if v is None:
+            return None
+        try:
+            return float(str(v).replace('€', '').replace(',', '').strip())
+        except Exception:
+            return None
+    prev, cur, net = num(ev.get('previous')), num(ev.get('current')), num(ev.get('net'))
+    legal = (ev.get('legal') or '').strip()
+    if prev is None and cur is None:
+        return None, 'no price figure on the page'
+    if legal:
+        incl, basis = prev, 'took the struck regular price, page carries a promo (%s)' % legal
+    else:
+        incl, basis = (cur if cur is not None else prev), 'took the current price'
+    if incl is None:
+        return None, 'no regular price to take (%s)' % basis
+    factor = None
+    if cur and net:
+        factor = cur / net
+        if not (1.0 <= factor <= 1.3):
+            return None, 'VAT factor %.3f from %.2f/%.2f is outside 1.0-1.3' % (factor, cur, net)
+    if factor:
+        ex = money(incl / factor)
+        return ex, '%s; VAT factor %.4f; %.2f incl -> %.2f ex' % (basis, factor, incl, ex)
+    if not legal and net:
+        return net, '%s; page shows %.2f excluding VAT' % (basis, net)
+    return None, 'no ex-VAT figure to derive from (%s)' % basis
+
+
+def from_browser_read(data):
+    """Turn the evidence into plans + dedicated rows, with one log line per plan."""
+    plans, dedicated, log = {}, [], []
+    for kind in ('vps', 'storage'):
+        for ev in (data.get('contabo', {}).get(kind) or []):
+            name = (ev.get('name') or '').strip()
+            m = re.match(r'^(Cloud|Storage) VPS (\d+)$', name)
+            if not m:
+                log.append('contabo %s: unreadable, name "%s" is not a plan name' % (kind, name))
+                continue
+            code = (CONTABO_PREFIX[kind].strip() + ' ' + (m.group(2) if kind == 'vps' else str(int(m.group(2)) // 10)))
+            ex, why = classify(ev)
+            if ex is None:
+                log.append('%s: held - %s' % (code, why))
+                continue
+            plans[code] = {'vendor': 'contabo', 'eur_ex_vat': ex}
+            log.append('%s: %.2f ex-VAT - %s' % (code, ex, why))
+    for row in (data.get('reliablesite') or []):
+        name = (row.get('name') or '').strip()
+        usd = row.get('usd')
+        if not name or usd in (None, ''):
+            log.append('reliablesite: held - row "%s" has no name or price' % name)
+            continue
+        try:
+            usd = float(str(usd).replace('$', '').replace(',', '').strip())
+        except Exception:
+            log.append('reliablesite: held - row "%s" price "%s" is not a number' % (name, row.get('usd')))
+            continue
+        dedicated.append({'name': name, 'cores': row.get('cores'), 'ram': row.get('ram'),
+                          'disk': row.get('disk'), 'usd': usd, 'stock': row.get('stock') or [],
+                          'pre_order': bool(row.get('pre_order')), 'url': row.get('url', '')})
+        log.append('reliablesite %s: $%.2f - read from the row' % (name, usd))
+    return plans, dedicated, log
+
+
+def dedicated_code(name):
+    """Map a vendor row name to our plan code, tolerant of the 'Server ' prefix the
+    page used to print and no longer does."""
+    flat = ' '.join(str(name).split()).lower()
+    for vendor_name, code in DEDICATED_MAP.items():
+        if ' '.join(vendor_name.split()).lower() == flat:
+            return code
+        if ' '.join(vendor_name.split()).lower().replace('server ', '') == flat.replace('server ', ''):
+            return code
+    return None
+
+
 # Which codes each Contabo page owns, so a failed read can hand back exactly its own rows.
 CONTABO_PREFIX = {'vps': 'NV ', 'storage': 'NS '}
+CONTABO_URL = {'vps': 'https://contabo.com/en/vps/', 'storage': 'https://contabo.com/en/storage-vps/'}
 
 
 def too_few(read_n, previous_n):
@@ -144,73 +254,139 @@ def main():
     previous = json.load(open(path)) if os.path.exists(path) else {}
     read_ok = False
 
-    for kind in ('vps', 'storage'):
-        try:
-            got = contabo(kind)
-            if not got:
-                raise RuntimeError('no plans parsed')
-            was_n = previous_count(previous, 'contabo', CONTABO_PREFIX[kind])
+    browser = load_browser_read()
+    read_log = []
+    if browser:
+        plans, dedicated, read_log = from_browser_read(browser)
+        # one kind at a time, so a short read holds exactly that kind's rows
+        for kind in ('vps', 'storage'):
+            prefix = CONTABO_PREFIX[kind]
+            got = {c: r for c, r in plans.items() if c.startswith(prefix)}
+            was_n = previous_count(previous, 'contabo', prefix)
             if too_few(len(got), was_n):
-                raise RuntimeError('read only %d of the %d plans held last time' % (len(got), was_n))
-        except Exception as e:                     # a vendor page that moves must not stop the rest
-            report.append('contabo %s: could not read (%s)' % (kind, e))
-            held = hold_previous(prices, previous, 'contabo', CONTABO_PREFIX[kind])
-            if held:
-                report.append('contabo %s: kept last known rows (%d)' % (kind, held))
-            continue
-        read_ok = True
-        for code, row in got.items():
-            cost = money(row['eur_incl_vat'] * EUR_USD)
-            prices['plans'][code] = {
-                'vendor': 'contabo', 'cost_usd': cost, 'price': our_price(cost),
-                'eur_incl_vat': row['eur_incl_vat'], 'source': row['url'],
-                'stock_signal': False,          # contabo publishes none: waitlist presentation
-            }
-        report.append('contabo %s: %d plans read' % (kind, len(got)))
-
-    try:
-        rows = reliablesite()
-        if not rows:
-            raise RuntimeError('no rows parsed')
-        was_d = len(previous.get('dedicated') or [])
-        if too_few(len(rows), was_d):
-            raise RuntimeError('read only %d of the %d dedicated rows held last time' % (len(rows), was_d))
-        for r in rows:
-            prices['dedicated'].append({
+                read_log.append('contabo %s: held - read only %d of the %d plans held last time'
+                                % (kind, len(got), was_n))
+                for code, row in (previous.get('plans') or {}).items():
+                    if row.get('vendor') == 'contabo' and code.startswith(prefix):
+                        prices['plans'][code] = row
+                continue
+            for code, row in got.items():
+                cost = money(row['eur_ex_vat'] * EUR_USD)
+                prices['plans'][code] = {
+                    'vendor': 'contabo', 'cost_usd': cost, 'price': our_price(cost),
+                    'eur_incl_vat': row['eur_ex_vat'], 'source': CONTABO_URL[kind],
+                    'stock_signal': False,
+                }
+            read_ok = read_ok or bool(got)
+            # a plan the read did not carry keeps its last price rather than disappearing
+            for code, row in (previous.get('plans') or {}).items():
+                if row.get('vendor') == 'contabo' and code.startswith(prefix) and code not in prices['plans']:
+                    prices['plans'][code] = row
+                    read_log.append('%s: held - not in the browser read' % code)
+        was_rows = {dedicated_code(x.get('name')): x for x in (previous.get('dedicated') or [])}
+        for r in dedicated:
+            code = dedicated_code(r['name'])
+            row = {
                 'vendor': 'reliablesite', 'name': r['name'], 'cores': r['cores'],
                 'ram': r['ram'], 'disk': r['disk'], 'cost_usd': r['usd'],
-                'price': our_price(r['usd']), 'stock': r['stock'],
-                'pre_order': r['pre_order'], 'source': r['url'],
+                'price': our_price(r['usd']), 'stock': r['stock'], 'pre_order': r['pre_order'],
+                'source': r['url'] or 'https://www.reliablesite.net/dedicated-servers/',
                 'stock_signal': True,
-            })
-        # a dedicated row we sell becomes a plan like any other, so the writer and the
-        # comparison both see it
-        for r in rows:
-            code = DEDICATED_MAP.get(r['name'])
-            if not code:
-                continue
-            prices['plans'][code] = {
-                'vendor': 'reliablesite', 'cost_usd': r['usd'], 'price': our_price(r['usd']),
-                'source': r['url'], 'stock_signal': True,
             }
-        report.append('reliablesite: %d dedicated rows read, %d of them ours' % (
-            len(rows), sum(1 for r in rows if r['name'] in DEDICATED_MAP)))
-        read_ok = True
-    except Exception as e:
-        # never wipe the dedicated baseline because their page was blocked today
+            # the price is what this job is for: keep the wording and the stock detail we
+            # already hold unless the row itself changed
+            was = was_rows.get(code)
+            if was and abs((was.get('price') or 0) - row['price']) < 0.01:
+                for k in ('name', 'ram', 'disk', 'stock', 'pre_order'):
+                    if was.get(k) not in (None, '', []):
+                        row[k] = was[k]
+                read_log.append('reliablesite %s: price unchanged at $%.2f, kept the wording and stock we hold'
+                                % (code or r['name'], row['price']))
+            prices['dedicated'].append(row)
+            if code:
+                prices['plans'][code] = {
+                    'vendor': 'reliablesite', 'cost_usd': r['usd'], 'price': our_price(r['usd']),
+                    'source': r['url'] or 'browser read', 'stock_signal': True,
+                }
+        if too_few(len(dedicated), len(previous.get('dedicated') or [])):
+            read_log.append('reliablesite: held - read only %d of the %d dedicated rows held last time'
+                            % (len(dedicated), len(previous.get('dedicated') or [])))
+            prices['dedicated'] = previous.get('dedicated') or []
         for code, row in (previous.get('plans') or {}).items():
-            if row.get('vendor') == 'reliablesite':
+            if row.get('vendor') == 'reliablesite' and code not in prices['plans']:
                 prices['plans'][code] = row
-        if previous.get('dedicated'):
-            prices['dedicated'] = previous['dedicated']
-            report.append('reliablesite: kept last known dedicated rows (%d)' % len(previous['dedicated']))
-        msg = str(e)
-        if 'read only' in msg:
-            report.append('reliablesite: %s - treated as a blocked or changed page, kept last known rows' % msg)
-        elif '403' in msg:
-            report.append('reliablesite: blocked by their bot protection (403) - the browser step did not get through; dedicated prices left as they are')
-        else:
-            report.append('reliablesite: could not read (%s)' % msg)
+                read_log.append('%s: held - not in the browser read' % code)
+        read_ok = read_ok or bool(dedicated)
+        report.append('browser read %s: %d contabo plans, %d dedicated rows'
+                      % (browser['read_at'], len(plans), len(dedicated)))
+    else:
+        for kind in ('vps', 'storage'):
+            try:
+                got = contabo(kind)
+                if not got:
+                    raise RuntimeError('no plans parsed')
+                was_n = previous_count(previous, 'contabo', CONTABO_PREFIX[kind])
+                if too_few(len(got), was_n):
+                    raise RuntimeError('read only %d of the %d plans held last time' % (len(got), was_n))
+            except Exception as e:                     # a vendor page that moves must not stop the rest
+                report.append('contabo %s: could not read (%s)' % (kind, e))
+                held = hold_previous(prices, previous, 'contabo', CONTABO_PREFIX[kind])
+                if held:
+                    report.append('contabo %s: kept last known rows (%d)' % (kind, held))
+                continue
+            read_ok = True
+            for code, row in got.items():
+                cost = money(row['eur_incl_vat'] * EUR_USD)
+                prices['plans'][code] = {
+                    'vendor': 'contabo', 'cost_usd': cost, 'price': our_price(cost),
+                    'eur_incl_vat': row['eur_incl_vat'], 'source': row['url'],
+                    'stock_signal': False,          # contabo publishes none: waitlist presentation
+                }
+            report.append('contabo %s: %d plans read' % (kind, len(got)))
+
+        try:
+            rows = reliablesite()
+            if not rows:
+                raise RuntimeError('no rows parsed')
+            was_d = len(previous.get('dedicated') or [])
+            if too_few(len(rows), was_d):
+                raise RuntimeError('read only %d of the %d dedicated rows held last time' % (len(rows), was_d))
+            for r in rows:
+                prices['dedicated'].append({
+                    'vendor': 'reliablesite', 'name': r['name'], 'cores': r['cores'],
+                    'ram': r['ram'], 'disk': r['disk'], 'cost_usd': r['usd'],
+                    'price': our_price(r['usd']), 'stock': r['stock'],
+                    'pre_order': r['pre_order'], 'source': r['url'],
+                    'stock_signal': True,
+                })
+            # a dedicated row we sell becomes a plan like any other, so the writer and the
+            # comparison both see it
+            for r in rows:
+                code = dedicated_code(r['name'])
+                if not code:
+                    continue
+                prices['plans'][code] = {
+                    'vendor': 'reliablesite', 'cost_usd': r['usd'], 'price': our_price(r['usd']),
+                    'source': r['url'], 'stock_signal': True,
+                }
+            report.append('reliablesite: %d dedicated rows read, %d of them ours' % (
+                len(rows), sum(1 for r in rows if dedicated_code(r['name']))))
+            read_ok = True
+        except Exception as e:
+            # never wipe the dedicated baseline because their page was blocked today
+            for code, row in (previous.get('plans') or {}).items():
+                if row.get('vendor') == 'reliablesite':
+                    prices['plans'][code] = row
+            if previous.get('dedicated'):
+                prices['dedicated'] = previous['dedicated']
+                report.append('reliablesite: kept last known dedicated rows (%d)' % len(previous['dedicated']))
+            msg = str(e)
+            if 'read only' in msg:
+                report.append('reliablesite: %s - treated as a blocked or changed page, kept last known rows' % msg)
+            elif '403' in msg:
+                report.append('reliablesite: blocked by their bot protection (403) - the browser step did not get through; dedicated prices left as they are')
+            else:
+                report.append('reliablesite: could not read (%s)' % msg)
 
     # ---- nothing read at all: say so and leave every file alone ----
     if not read_ok:
@@ -286,6 +462,11 @@ def main():
     print('pages updated:', written)
 
     os.makedirs(os.path.join(ROOT, 'sync'), exist_ok=True)
+    if read_log:
+        with open(os.path.join(ROOT, 'sync', 'last-read.md'), 'w') as f:
+            f.write('# Vendor read %s\n\n' % (browser['read_at'] if browser else stamp))
+            f.write('Per plan: the figures the page showed, which one was taken, and the VAT factor used.\n\n')
+            f.write('\n'.join('- ' + r for r in read_log) + '\n')
     with open(os.path.join(ROOT, 'sync', 'last-report.md'), 'w') as f:
         f.write('# Price sync %s\n\n' % stamp)
         f.write('\n'.join('- ' + r for r in report) + '\n\n')
