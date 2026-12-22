@@ -1021,3 +1021,26 @@
     var nodes = document.querySelectorAll('[data-site-year]');
     for (var i = 0; i < nodes.length; i += 1) nodes[i].textContent = year;
 })();
+
+
+/* nav: the submenu opens on hover and on focus, so the link that owns it keeps
+   aria-expanded in step with what is actually on screen (aria-expanded sync). */
+(function () {
+    var groups = document.querySelectorAll('.site-nav-group');
+    Array.prototype.forEach.call(groups, function (group) {
+        var link = group.querySelector('.site-nav-parent');
+        var panel = group.querySelector('.site-nav-panel');
+        if (!link || !panel) { return; }
+        function set(open) { link.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+        group.addEventListener('mouseenter', function () { set(true); });
+        group.addEventListener('mouseleave', function () { set(false); });
+        group.addEventListener('focusin', function () { set(true); });
+        group.addEventListener('focusout', function (event) {
+            if (!group.contains(event.relatedTarget)) { set(false); }
+        });
+        group.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' || event.key === 'Esc') { set(false); }
+        });
+        set(false);
+    });
+})();
