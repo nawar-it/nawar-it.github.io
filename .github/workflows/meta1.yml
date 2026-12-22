@@ -1,0 +1,36 @@
+name: meta1
+on:
+  push:
+    paths:
+      - '.github/workflows/meta1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Metadata prices match the card price on vps, dedicated and shared
+        run: |
+          set -e
+          git pull --rebase origin main
+          unzip -o -q meta1.zip -d .
+          rm -f meta1.zip .github/workflows/meta1.yml
+          test "$(grep -o 'from \$12 a month' vps/index.html | wc -l)" -eq 3
+          test "$(grep -o 'from \$74 a month' dedicated/index.html | wc -l)" -eq 3
+          test "$(grep -o 'from \$7 a month' shared/index.html | wc -l)" -eq 4
+          test "$(grep -o 'from \$11.55 a month' vps/index.html | wc -l)" -eq 0
+          test "$(grep -o 'from \$73.50 a month' dedicated/index.html | wc -l)" -eq 0
+          test "$(grep -o 'from \$5.50 a month' shared/index.html | wc -l)" -eq 0
+          test "$(grep -o 'تبدأ من ١٢ دولاراً شهرياً' ar/vps/index.html | wc -l)" -eq 3
+          test "$(grep -o 'تبدأ من ٧٤ دولاراً شهرياً' ar/dedicated/index.html | wc -l)" -eq 3
+          test "$(grep -o 'تبدأ من 7 دولاراً شهرياً' ar/shared/index.html | wc -l)" -eq 4
+          test "$(grep -o 'usd=11.55' vps/index.html | wc -l)" -ge 1
+          test "$(grep -o 'data-usd="11.55"' vps/index.html | wc -l)" -ge 1
+          test "$(grep -o 'usd=73.50' dedicated/index.html | wc -l)" -ge 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Metadata prices match the card: 12 on VPS, 74 on dedicated, 7 on shared"
+          git push
