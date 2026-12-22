@@ -1,0 +1,29 @@
+name: brands2
+on:
+  push:
+    paths:
+      - '.github/workflows/brands2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Even brand tiles in the footer
+        run: |
+          set -e
+          git pull --rebase origin main
+          unzip -o -q brands2.zip -d .
+          rm -f brands2.zip .github/workflows/brands2.yml
+          test "$(grep -o 'nx-f-brand-tile{display:inline-flex' assets/site.css | wc -l)" -ge 1
+          test "$(grep -o 'width:96px' assets/site.css | wc -l)" -ge 1
+          test "$(grep -rho 'site.css?v=nav6' --include='*.html' . | wc -l)" -eq 0
+          test "$(grep -o 'site.css?v=nav7' index.html | wc -l)" -ge 1
+          test "$(grep -rl 'nx-f-brands' --include='*.html' . | wc -l)" -ge 118
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Footer brand tiles share one width"
+          git push
