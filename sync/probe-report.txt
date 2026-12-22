@@ -1,0 +1,16 @@
+current-ua      https://contabo.com/en/vps/                             HTTP 403 Forbidden
+current-ua      https://contabo.com/en/storage-vps/                     HTTP 403 Forbidden
+current-ua      https://www.reliablesite.net/dedicated-servers/         HTTP 403 Forbidden
+browser-headers https://contabo.com/en/vps/                             HTTP 403 Forbidden
+browser-headers https://contabo.com/en/storage-vps/                     HTTP 403 Forbidden
+browser-headers https://www.reliablesite.net/dedicated-servers/         HTTP 403 Forbidden
+no-headers      https://contabo.com/en/vps/                             HTTP 403 Forbidden
+no-headers      https://contabo.com/en/storage-vps/                     HTTP 403 Forbidden
+no-headers      https://www.reliablesite.net/dedicated-servers/         HTTP 403 Forbidden
+
+BROWSER https://contabo.com/en/vps/ status=403 title="Just a moment..." {"cloudVps":false,"storageVps":false,"serverIntel":false,"challenge":false}
+   text: Security check | You can reach us via e-mail at support@contabo.com.
+BROWSER https://contabo.com/en/storage-vps/ status=403 title="Just a moment..." {"cloudVps":false,"storageVps":false,"serverIntel":false,"challenge":false}
+   text: Security check | You can reach us via e-mail at support@contabo.com.
+BROWSER https://www.reliablesite.net/dedicated-servers/ status=403 title="Just a moment..." {"cloudVps":false,"storageVps":false,"serverIntel":false,"challenge":false}
+   text: www.reliablesite.net | Performing security verification | This website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot. | Ray ID: a6dc6c2de88331fa | Performance and Security by Cloudflare | Privacy
