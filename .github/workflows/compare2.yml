@@ -1,0 +1,31 @@
+name: compare2
+on:
+  push:
+    paths:
+      - '.github/workflows/compare2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Six-month total from the price on screen
+        run: |
+          set -e
+          git pull --rebase origin main
+          unzip -o -q compare2.zip -d .
+          rm -f compare2.zip .github/workflows/compare2.yml
+          test "$(grep -o 'data-six="72"' vps/index.html | wc -l)" -ge 1
+          test "$(grep -o 'data-six="564"' vps/index.html | wc -l)" -ge 1
+          test "$(grep -o 'data-six="72"' ar/vps/index.html | wc -l)" -ge 1
+          test "$(grep -o 'monthly price shown here times six' vps/index.html | wc -l)" -ge 1
+          test "$(grep -o 'السعر الشهري المعروض هنا مضروباً في ستة' ar/vps/index.html | wc -l)" -ge 1
+          test "$(grep -o '١٠٠ جيجابايت SSD' ar/vps/index.html | wc -l)" -ge 1
+          test "$(grep -o '>100 GB SSD<' ar/vps/index.html | wc -l)" -eq 0
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Six-month total follows the price shown on the page"
+          git push
