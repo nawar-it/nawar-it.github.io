@@ -58,6 +58,20 @@ def our_price(cost_usd):
     return float((Decimal(str(cost_usd)) * Decimal(str(OUR_MARGIN))).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
 
 
+# Which codes each Contabo page owns, so a failed read can hand back exactly its own rows.
+CONTABO_PREFIX = {'vps': 'NV ', 'storage': 'NS '}
+
+
+def hold_previous(prices, previous, vendor, prefix):
+    """A read that failed keeps the last known rows: good data is never replaced by nothing."""
+    held = 0
+    for code, row in (previous.get('plans') or {}).items():
+        if row.get('vendor') == vendor and code.startswith(prefix):
+            prices['plans'][code] = row
+            held += 1
+    return held
+
+
 # Which vendor row backs each of our dedicated plans. Vendor rows change name rarely;
 # if one disappears the plan keeps its last price and the report says so.
 DEDICATED_MAP = {
@@ -115,13 +129,22 @@ def main():
     report = []
     prices = {'generated_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
               'margin': OUR_MARGIN, 'eur_usd': EUR_USD, 'plans': {}, 'dedicated': []}
+    path = os.path.join(ROOT, 'data', 'prices.json')
+    previous = json.load(open(path)) if os.path.exists(path) else {}
+    read_ok = False
 
     for kind in ('vps', 'storage'):
         try:
             got = contabo(kind)
+            if not got:
+                raise RuntimeError('no plans parsed')
         except Exception as e:                     # a vendor page that moves must not stop the rest
             report.append('contabo %s: could not read (%s)' % (kind, e))
+            held = hold_previous(prices, previous, 'contabo', CONTABO_PREFIX[kind])
+            if held:
+                report.append('contabo %s: kept last known rows (%d)' % (kind, held))
             continue
+        read_ok = True
         for code, row in got.items():
             cost = money(row['eur_incl_vat'] * EUR_USD)
             prices['plans'][code] = {
@@ -131,8 +154,6 @@ def main():
             }
         report.append('contabo %s: %d plans read' % (kind, len(got)))
 
-    previous = json.load(open(os.path.join(ROOT, 'data', 'prices.json'))) if os.path.exists(
-        os.path.join(ROOT, 'data', 'prices.json')) else {}
     try:
         rows = reliablesite()
         if not rows:
@@ -157,6 +178,7 @@ def main():
             }
         report.append('reliablesite: %d dedicated rows read, %d of them ours' % (
             len(rows), sum(1 for r in rows if r['name'] in DEDICATED_MAP)))
+        read_ok = True
     except Exception as e:
         # never wipe the dedicated baseline because their page was blocked today
         for code, row in (previous.get('plans') or {}).items():
@@ -170,6 +192,13 @@ def main():
             report.append('reliablesite: blocked by their bot protection (403) - the browser step did not get through; dedicated prices left as they are')
         else:
             report.append('reliablesite: could not read (%s)' % msg)
+
+    # ---- nothing read at all: say so and leave every file alone ----
+    if not read_ok:
+        report.append('no vendor could be read: nothing to sync, nothing written')
+        print('\n'.join(report))
+        print('changes: none')
+        return 0
 
     # ---- compare with what the site holds now ----
     old = {}
