@@ -6820,3 +6820,15 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
 .site-btn-accent:hover{background:#fb8c3a;color:#1b0e2e}
 .site-header-actions .site-header-cta{color:#1b0e2e}
 .site-header-actions .site-header-cta:hover{background:#fb8c3a;color:#1b0e2e}
+
+/* ---------- Header home icon: a real house mark in brand colour ---------- */
+.site-nav-home{background:transparent;color:var(--site-primary)}
+.site-nav-home:hover{background:rgba(45,20,75,.08);color:var(--site-primary)}
+.site-nav-home.is-active{background:rgba(45,20,75,.08)}
+.site-nav-home svg{width:20px;height:20px;stroke-width:1.9}
+
+/* ---------- Check lists ---------- */
+.site-check-list{list-style:none;margin:16px 0 20px;padding:0;display:grid;gap:11px}
+.site-check-list li{display:flex;align-items:flex-start;gap:10px;line-height:1.6}
+.site-check-list li>svg{flex:0 0 auto;margin-top:4px;color:var(--site-primary)}
+@media (max-width:640px){.site-check-list{gap:9px;margin:14px 0 18px}}
