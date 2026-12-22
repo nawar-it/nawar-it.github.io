@@ -1,0 +1,28 @@
+name: stack2
+on:
+  push:
+    paths:
+      - '.github/workflows/stack2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refine the our-stack page layout
+        run: |
+          set -e
+          git pull --rebase origin main
+          unzip -o -q stack2.zip -d .
+          rm -f stack2.zip .github/workflows/stack2.yml
+          test "$(grep -o 'class="nx-stack-card"' our-stack/index.html | wc -l)" -eq 12
+          test "$(grep -o 'class="nx-stack-card"' ar/our-stack/index.html | wc -l)" -eq 12
+          test "$(grep -o 'How we choose what to run' our-stack/index.html | wc -l)" -ge 1
+          test "$(grep -o 'href="/ar/contact/"' ar/our-stack/index.html | wc -l)" -ge 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Tidy the our-stack grid and add the stack policy note"
+          git push
