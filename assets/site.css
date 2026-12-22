@@ -6802,3 +6802,21 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
 }
 /* a licence card logo must never spill out of its art panel */
 .site-store-card .site-store-art-mark.has-logo img { max-width: min(150px, 100%); }
+
+/* ---------- Footer brands and certifications ---------- */
+.nx-f-brands{max-width:1200px;margin:0 auto;padding:18px 20px 4px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;border-top:1px solid rgba(255,255,255,.12)}
+.nx-f-brands-block{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nx-f-brands-label{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.58);white-space:nowrap}
+.nx-f-brands-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:0;list-style:none}
+.nx-f-brand-tile{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 10px;border-radius:8px;background:rgba(255,255,255,.95);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.nx-f-brand-tile img{display:block;height:18px;width:auto;filter:grayscale(1);opacity:.82;transition:filter .18s ease,opacity .18s ease}
+.nx-f-brand-tile:hover img{filter:none;opacity:1}
+.nx-f-certs .nx-f-brand-tile{padding:0 8px}
+.nx-f-certs .nx-f-brand-tile img{height:24px;filter:none;opacity:.92}
+@media (max-width:640px){.nx-f-brands{padding:16px 16px 2px;gap:10px 16px}.nx-f-brand-tile{height:30px;padding:0 8px}.nx-f-brand-tile img{height:16px}.nx-f-certs .nx-f-brand-tile img{height:20px}}
+
+/* ---------- CTA contrast: dark ink on the orange fill (6.3:1 on #f97316) ---------- */
+.site-btn-accent{color:#1b0e2e}
+.site-btn-accent:hover{background:#fb8c3a;color:#1b0e2e}
+.site-header-actions .site-header-cta{color:#1b0e2e}
+.site-header-actions .site-header-cta:hover{background:#fb8c3a;color:#1b0e2e}
