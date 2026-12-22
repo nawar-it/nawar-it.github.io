@@ -1,0 +1,26 @@
+name: stack4
+on:
+  push:
+    paths:
+      - '.github/workflows/stack4.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add side padding to the stack page on mobile
+        run: |
+          set -e
+          git pull --rebase origin main
+          unzip -o -q stack4.zip -d .
+          rm -f stack4.zip .github/workflows/stack4.yml
+          test "$(grep -o 'padding:14px 18px 46px' our-stack/index.html | wc -l)" -ge 1
+          test "$(grep -o 'minmax(0,1fr)' ar/our-stack/index.html | wc -l)" -ge 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Give the stack page side padding on mobile"
+          git push
