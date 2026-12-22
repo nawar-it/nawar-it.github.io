@@ -73,6 +73,53 @@
         apply();
     });
 
+
+    /* ---------- plan comparison tables ---------- */
+
+    Array.prototype.forEach.call(document.querySelectorAll('table[data-compare]'), function (table) {
+        var body = table.tBodies[0];
+        if (!body) return;
+        var rows = Array.prototype.slice.call(body.rows);
+        var heads = Array.prototype.slice.call(table.querySelectorAll('thead th[data-sort]'));
+        var search = document.querySelector('[data-compare-search]');
+        var current = { key: 'usd', dir: 1 };
+
+        function value(row, key) {
+            var raw = row.getAttribute('data-' + key);
+            var num = parseFloat(raw);
+            return isFinite(num) ? num : 0;
+        }
+
+        function apply() {
+            var query = search ? String(search.value || '').trim().toLowerCase() : '';
+            rows.forEach(function (row) {
+                var text = (row.textContent || '').toLowerCase();
+                row.hidden = query ? text.indexOf(query) === -1 : false;
+            });
+            rows.sort(function (a, b) { return (value(a, current.key) - value(b, current.key)) * current.dir; });
+            rows.forEach(function (row) { body.appendChild(row); });
+            heads.forEach(function (th) {
+                var active = th.getAttribute('data-sort') === current.key;
+                th.setAttribute('aria-sort', active ? (current.dir === 1 ? 'ascending' : 'descending') : 'none');
+            });
+        }
+
+        heads.forEach(function (th) {
+            th.addEventListener('click', function () {
+                var key = th.getAttribute('data-sort');
+                if (current.key === key) current.dir = -current.dir;
+                else { current.key = key; current.dir = 1; }
+                apply();
+            });
+        });
+
+        if (search) {
+            search.addEventListener('input', apply);
+            search.addEventListener('search', apply);
+        }
+        apply();
+    });
+
     /* ---------- request form ---------- */
 
     var section = document.getElementById('request');
