@@ -1,0 +1,30 @@
+name: certs1
+on:
+  push:
+    paths:
+      - '.github/workflows/certs1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Only confirmed certifications are shown
+        run: |
+          set -e
+          git pull --rebase origin main
+          unzip -o -q certs1.zip -d .
+          rm -f certs1.zip .github/workflows/certs1.yml
+          test "$(grep -o 'certifications: only confirmed ones are visible' index.html | wc -l)" -ge 1
+          test "$(grep -o 'class="nx-f-brand-tile" hidden' index.html | wc -l)" -ge 5
+          test "$(grep -o 'class="nx-f-brand-tile"><img src="/assets/certs/redhat.png"' index.html | wc -l)" -ge 1
+          test "$(grep -o 'class="nx-f-brand-tile"><img src="/assets/certs/cisco.png"' index.html | wc -l)" -eq 0
+          test "$(grep -o 'brand-microsoft.png' index.html | wc -l)" -ge 1
+          test "$(grep -o 'class="nx-f-brand-tile" hidden><img src="/assets/certs/aws.png"' ar/index.html | wc -l)" -ge 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Show only the confirmed certification in the footer"
+          git push
