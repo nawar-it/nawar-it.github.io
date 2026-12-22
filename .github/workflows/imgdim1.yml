@@ -1,0 +1,29 @@
+name: imgdim1
+on:
+  push:
+    paths:
+      - '.github/workflows/imgdim1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Footer logos reserve their box and load eagerly
+        run: |
+          set -e
+          git pull --rebase origin main
+          unzip -o -q imgdim1.zip -d .
+          rm -f imgdim1.zip .github/workflows/imgdim1.yml
+          test "$(grep -o 'width="39" height="20" loading="eager"' index.html | wc -l)" -ge 1
+          test "$(grep -o 'alt="Red Hat certified" width="52" height="26" loading="eager"' index.html | wc -l)" -ge 1
+          test "$(grep -c 'nx-f-brand-tile' index.html)" -ge 1
+          test "$(grep -o 'brand-bitdefender.png" alt="Bitdefender" width="76" height="13"' ar/index.html | wc -l)" -ge 1
+          test "$(grep -rl 'width="39" height="20" loading="eager"' --include='*.html' . | wc -l)" -ge 118
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Footer logos carry width and height and load eagerly"
+          git push
