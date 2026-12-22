@@ -62,6 +62,17 @@ def our_price(cost_usd):
 CONTABO_PREFIX = {'vps': 'NV ', 'storage': 'NS '}
 
 
+def too_few(read_n, previous_n):
+    """A read that loses more than half of a vendor's rows is a block or a layout change,
+    not a vendor culling its own page. Below half, the read counts as failed."""
+    return previous_n >= 2 and read_n * 2 < previous_n
+
+
+def previous_count(previous, vendor, prefix=''):
+    return sum(1 for code, row in (previous.get('plans') or {}).items()
+               if row.get('vendor') == vendor and code.startswith(prefix))
+
+
 def hold_previous(prices, previous, vendor, prefix):
     """A read that failed keeps the last known rows: good data is never replaced by nothing."""
     held = 0
@@ -138,6 +149,9 @@ def main():
             got = contabo(kind)
             if not got:
                 raise RuntimeError('no plans parsed')
+            was_n = previous_count(previous, 'contabo', CONTABO_PREFIX[kind])
+            if too_few(len(got), was_n):
+                raise RuntimeError('read only %d of the %d plans held last time' % (len(got), was_n))
         except Exception as e:                     # a vendor page that moves must not stop the rest
             report.append('contabo %s: could not read (%s)' % (kind, e))
             held = hold_previous(prices, previous, 'contabo', CONTABO_PREFIX[kind])
@@ -158,6 +172,9 @@ def main():
         rows = reliablesite()
         if not rows:
             raise RuntimeError('no rows parsed')
+        was_d = len(previous.get('dedicated') or [])
+        if too_few(len(rows), was_d):
+            raise RuntimeError('read only %d of the %d dedicated rows held last time' % (len(rows), was_d))
         for r in rows:
             prices['dedicated'].append({
                 'vendor': 'reliablesite', 'name': r['name'], 'cores': r['cores'],
@@ -188,7 +205,9 @@ def main():
             prices['dedicated'] = previous['dedicated']
             report.append('reliablesite: kept last known dedicated rows (%d)' % len(previous['dedicated']))
         msg = str(e)
-        if '403' in msg:
+        if 'read only' in msg:
+            report.append('reliablesite: %s - treated as a blocked or changed page, kept last known rows' % msg)
+        elif '403' in msg:
             report.append('reliablesite: blocked by their bot protection (403) - the browser step did not get through; dedicated prices left as they are')
         else:
             report.append('reliablesite: could not read (%s)' % msg)
