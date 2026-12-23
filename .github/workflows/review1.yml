@@ -1,0 +1,52 @@
+name: review1
+on:
+  push:
+    paths:
+      - '.github/workflows/review1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the review fixes and the cache bump
+        run: |
+          set -e
+          unzip -o -q review1.zip -d .
+          python3 - <<'CHK'
+          import glob, re
+          css=open('assets/site.css',encoding='utf-8').read()
+          assert css.count('{')==css.count('}'), 'css braces unbalanced'
+          assert 'justify-content:flex-start;box-sizing:border-box' in css, 'footer box-sizing missing'
+          seg=css.split('.site-trustbar-inner{')[1][:200]
+          assert 'overflow-x:auto' in seg, 'trust bar overflow missing'
+          pages=glob.glob('**/*.html',recursive=True)
+          refs=[p for p in pages if 'site.css?v=' in open(p,encoding='utf-8').read()]
+          bad=[p for p in refs if 'site.css?v=nav28' not in open(p,encoding='utf-8').read()]
+          assert len(refs)==121 and not bad, 'cache buster not uniform: ' + repr(bad[:3])
+          tr=[p for p in pages if 'nawar-visits.nwarictpro.workers.dev/v.js' in open(p,encoding='utf-8').read()]
+          dbl=[p for p in tr if open(p,encoding='utf-8').read().count('nawar-visits.nwarictpro.workers.dev/v.js')>1]
+          assert len(tr)==119 and not dbl, 'tracker wrong: ' + repr((len(tr), dbl[:3]))
+          t=open('vps/index.html',encoding='utf-8').read()
+          title=re.search(r'<title>(.*?)</title>',t,re.S).group(1)
+          assert '<' not in title, 'title still has markup: ' + repr(title)
+          assert 'plan-managed-server-care' in open('managed/index.html',encoding='utf-8').read()
+          print('checks pass: ' + repr((len(refs), len(tr), title)))
+          CHK
+      - name: Commit the review fixes
+        run: |
+          set -e
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -- ar/managed-infrastructure/index.html ar/managed-it-support/index.html ar/managed/index.html assets/site.css managed-infrastructure/index.html managed-it-support/index.html managed/index.html service/active-directory-domain-controller/index.html service/active-directory-group-policy/index.html service/additional-domain-controller/index.html service/cloudflare-dns-setup/index.html service/connect-domain-to-website/index.html service/domain-registration-dns/index.html service/email-dns-authentication/index.html service/freepbx-asterisk-setup/index.html service/linux-hosting-panel/index.html service/linux-vps-hardening/index.html service/mailcow-email-server/index.html service/new-linux-vps-setup/index.html service/nodejs-vps-deployment/index.html service/php-mysql-web-server/index.html service/php-nodejs-environment/index.html service/proxmox-backup-restore/index.html service/proxmox-network-storage/index.html service/proxmox-ve-install/index.html service/proxmox-vm-lxc/index.html service/server-health-check/index.html service/server-monitoring-installation/index.html service/website-server-deployment/index.html service/website-vps-migration/index.html service/whm-cpanel-setup/index.html service/windows-dns-dhcp/index.html service/windows-server-hardening/index.html service/windows-server-setup/index.html service/zoom-phone-setup/index.html software-licenses/security/index.html software-licenses/windows/index.html technology-partnerships/index.html terms/index.html vps/index.html
+          git commit -m "Review fixes: no HTML in title, the managed server-care anchor exists, and the footer strip no longer widens the page at tablet and phone widths"
+      - name: Commit the cache bump
+        run: |
+          set -e
+          rm -f review1.zip
+          git rm -q --ignore-unmatch .github/workflows/review1.yml
+          git add -A
+          git commit -m "Cache bump: every page onto site.css v=nav28"
+          git push
