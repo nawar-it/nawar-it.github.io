@@ -1,0 +1,31 @@
+name: trust3
+on:
+  push:
+    paths:
+      - '.github/workflows/trust3.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Marks that read at size
+        run: |
+          set -e
+          unzip -o -q trust3.zip -d .
+          echo "pages with the new marks: $(grep -rl 'brand-acronis' --include='*.html' . | wc -l)"
+          echo "red hat left in the brand row: $(grep -rl 'certs/redhat.png' --include='*.html' ./index.html 2>/dev/null | wc -l)"
+          echo "nav12 pages: $(grep -rl 'site.css?v=nav12' --include='*.html' . | wc -l)"
+          grep -c 'height:22px;width:auto' assets/site.css
+      - name: Commit
+        run: |
+          set -e
+          rm -f trust3.zip
+          git rm -q --ignore-unmatch .github/workflows/trust3.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Trust bar: marks that read at size, Red Hat moves to the certification line"
+          git push
