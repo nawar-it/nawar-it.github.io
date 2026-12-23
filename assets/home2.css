@@ -190,3 +190,10 @@ html{overflow-x:clip}
   .nx-h2,.site-copy-block h2,.nx-why-copy h2{font-size:var(--fs-h2,22px)}
   .nx2-lead{font-size:var(--fs-lead,18px)}
 }
+/* the hero headline lands on one number per language, not a viewport formula */
+.nx2-hero .nx2-h1{font-size:56px;line-height:1.06}
+[dir='rtl'] .nx2-hero .nx2-h1{font-size:40px;line-height:1.28}
+@media (max-width:640px){
+  .nx2-hero .nx2-h1{font-size:34px}
+  [dir='rtl'] .nx2-hero .nx2-h1{font-size:28px}
+}
