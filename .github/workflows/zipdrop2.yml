@@ -1,0 +1,35 @@
+name: zipdrop2
+on:
+  push:
+    paths:
+      - '.github/workflows/zipdrop2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove the upload archives from the public root
+        run: |
+          set -e
+          for f in ar-digits-payload.zip ar-dollars.zip hero-frame.zip nav-fit.zip orange.zip orange2.zip platform-ink2.zip apply_analytics_patch-fd9c2429.py; do
+            if [ -f "$f" ]; then git rm -q "$f"; echo "removed $f"; fi
+          done
+      - name: Apply the price engine change
+        run: |
+          set -e
+          unzip -o -q zipdrop2.zip -d .
+          python3 -c "import ast;ast.parse(open('sync/price_sync.py').read())"
+          python3 sync/price_sync.py --dry-run | tail -3
+          test -f sync/PRICING.md
+      - name: Commit
+        run: |
+          set -e
+          rm -f zipdrop2.zip .github/workflows/zipdrop2.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Read Contabo's regular price, hold prices on a blocked read, and drop the upload archives"
+          git push
