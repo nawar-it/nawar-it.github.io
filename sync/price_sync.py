@@ -538,6 +538,37 @@ def main():
             derived += 1
     if derived:
         print('pages with derived mentions updated:', derived)
+    # ---- the "checked on" stamp: the date the figures were read ----
+    # A page that says when its prices were checked must say today, not the day the
+    # sentence was first typed.
+    AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+    AR_MONTHS = {1: 'يناير', 2: 'فبراير', 3: 'مارس', 4: 'أبريل', 5: 'مايو', 6: 'يونيو',
+                 7: 'يوليو', 8: 'أغسطس', 9: 'سبتمبر', 10: 'أكتوبر', 11: 'نوفمبر', 12: 'ديسمبر'}
+    when = datetime.now(timezone.utc)
+    if browser:
+        try:
+            when = datetime.fromisoformat(browser['read_at'].replace('Z', '+00:00'))
+        except Exception:
+            pass
+    en_date = '%d %s %d' % (when.day, when.strftime('%B'), when.year)
+    ar_date = ('%d %s %d' % (when.day, AR_MONTHS[when.month], when.year)).translate(AR_DIGITS)
+    stamped = 0
+    for rel in ('dedicated/index.html', 'hosting/index.html', 'ar/dedicated/index.html', 'ar/hosting/index.html'):
+        p2 = os.path.join(ROOT, rel)
+        if not os.path.exists(p2):
+            continue
+        html = open(p2).read()
+        before = html
+        if rel.startswith('ar/'):
+            html = re.sub(r'(تم التحقق منها في )[\u0660-\u0669]+ [\u0600-\u06FF]+ [\u0660-\u0669]+', r'\g<1>' + ar_date, html)
+        else:
+            html = re.sub(r'checked \d{1,2} [A-Z][a-z]+ \d{4}', 'checked ' + en_date, html)
+        if html != before:
+            open(p2, 'w').write(html)
+            stamped += 1
+    if stamped:
+        print('pages with the checked-on date refreshed:', stamped)
+
     print('pages updated:', written)
 
     os.makedirs(os.path.join(ROOT, 'sync'), exist_ok=True)
