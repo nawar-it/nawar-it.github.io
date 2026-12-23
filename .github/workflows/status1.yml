@@ -1,0 +1,30 @@
+name: status1
+on:
+  push:
+    paths:
+      - '.github/workflows/status1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the service status link to the footer
+        run: |
+          set -e
+          unzip -o -q status1.zip -d .
+          echo "pages with the status link: $(grep -rl 'stats.uptimerobot.com' --include='*.html' . | wc -l)"
+          echo "nav13 pages: $(grep -rl 'site.css?v=nav13' --include='*.html' . | wc -l)"
+          echo "nav12 left: $(grep -rl 'site.css?v=nav12' --include='*.html' . | wc -l)"
+      - name: Commit
+        run: |
+          set -e
+          rm -f status1.zip
+          git rm -q --ignore-unmatch .github/workflows/status1.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Footer: link the public service status page, and state that prices are in USD"
+          git push
