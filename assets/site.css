@@ -6891,3 +6891,24 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
 .nx-f-legal{display:flex;flex-wrap:wrap;column-gap:16px;row-gap:6px}
 .nx-f-usd{white-space:nowrap}
 @media (min-width:901px){.nx-f-made{margin-inline-start:auto}}
+
+/* --- design tokens, phase 1 of the rebuild brief (5.1 grid, 5.2 type, 5.3 colour) ---
+   Additive: these define the scale the page passes will apply. No existing rule is
+   remapped here, so nothing on the site moves until the next step. */
+:root{
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;
+  --space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;--space-10:128px;
+  --fs-display:56px;--fs-h1:40px;--fs-h2:28px;--fs-lead:20px;--fs-body:17px;--fs-small:15px;
+  --lh-display:1.08;--lh-body:1.55;--track-display:-0.02em;
+  --ink:#0E1633;--ink-70:rgba(14,22,51,.70);--ink-50:rgba(14,22,51,.50);--ink-10:rgba(14,22,51,.10);
+  --accent:#E65100;
+  --frame:1200px;--content:1120px;--gutter:24px;--measure:68ch;
+  --radius-card:12px;--radius-control:8px;--hairline:1px solid var(--ink-10);
+  --section-y:96px;
+}
+@media (max-width:1024px){:root{--section-y:64px}}
+@media (max-width:640px){
+  :root{--fs-display:34px;--fs-h1:28px;--fs-h2:22px;--fs-lead:18px;--fs-body:16px;--section-y:48px;--gutter:20px}
+}
+/* one focus treatment everywhere the page-specific rules do not already set one */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--site-primary);outline-offset:2px}
