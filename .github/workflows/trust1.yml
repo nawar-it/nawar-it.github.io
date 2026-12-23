@@ -1,0 +1,40 @@
+name: trust1
+on:
+  push:
+    paths:
+      - '.github/workflows/trust1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the header trust bar
+        run: |
+          set -e
+          unzip -o -q trust1.zip -d .
+          test -f assets/site.css
+          echo "trust bar on: $(grep -rl 'site-trustbar' --include=index.html . | wc -l) pages"
+          echo "css version nav10: $(grep -rl 'site.css?v=nav10' --include='*.html' . | wc -l) pages"
+          echo "preview pages clean: $(grep -rl 'site-trustbar' --include=index.html ./preview ./ar/preview 2>/dev/null | wc -l)"
+          python3 - <<'PY'
+          import re
+          s=open('index.html',encoding='utf-8').read()
+          assert s.count('site-trustbar')>=1
+          i=s.find('</header>'); j=s.find('site-trustbar')
+          assert 0 < i < j < i+400, (i,j)
+          print('placement ok on the home page')
+          PY
+      - name: Commit
+        run: |
+          set -e
+          rm -f trust1.zip
+          git rm -q --ignore-unmatch .github/workflows/trust1.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git status --porcelain | wc -l
+          git commit -m "Add the header trust bar: brands we supply, and the certification we hold"
+          git push
