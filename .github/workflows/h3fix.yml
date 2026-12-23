@@ -1,0 +1,35 @@
+name: h3fix
+on:
+  push:
+    paths:
+      - '.github/workflows/h3fix.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Subheadings onto the 20px step
+        run: |
+          set -e
+          unzip -o -q h3fix.zip -d .
+          python3 - <<'PY'
+          s=open('assets/site.css',encoding='utf-8').read()
+          assert s.count('{')==s.count('}'), 'braces unbalanced'
+          assert '.site-h3 {\n    font-size: 20px;' in s, 'h3 not on 20px'
+          print('css sane')
+          PY
+          echo "nav27 pages: $(grep -rl 'site.css?v=nav27' --include='*.html' . | wc -l)"
+          test "$(grep -rl 'site.css?v=nav27' --include='*.html' . | wc -l)" -ge 121
+      - name: Commit
+        run: |
+          set -e
+          rm -f h3fix.zip
+          git rm -q --ignore-unmatch .github/workflows/h3fix.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Type pass step 6: subheadings on the 20px step"
+          git push
