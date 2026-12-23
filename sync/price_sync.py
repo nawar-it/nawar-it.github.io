@@ -319,20 +319,27 @@ def write_own_prices(prices):
 
 # ---- vendors ----------------------------------------------------------------
 def contabo(kind):
-    """kind: 'vps' or 'storage'. Returns {code: {vendor_price_eur, specs, ...}}."""
+    """kind: 'vps' or 'storage'. Returns {code: {eur_ex_vat: the regular price, ...}}.
+
+    Each card carries two figures: the regular monthly price (struck through, class
+    previous-price) and the price in force today, which is usually a promo. We cost against
+    the regular one, so a promotion cannot reprice the shop. The card's figure is already
+    net of VAT (the same basis data/prices.json holds), so nothing is converted here. A card
+    with no regular price is left out rather than priced off its promo.
+    """
     url = 'https://contabo.com/en/%s/' % ('vps' if kind == 'vps' else 'storage-vps')
-    text = to_html_text(fetch(url))
+    page = fetch(url)
+    page = re.sub(r'(?is)<style[^>]*>.*?</style>', ' ', page)
+    page = re.sub(r'(?is)<script[^>]*>.*?</script>', ' ', page)
+    label = 'Cloud' if kind == 'vps' else 'Storage'
     out = {}
-    if kind == 'vps':
-        pattern = r'Cloud VPS (\d+)\s*€([\d.]+)'
-        code = 'NV %s'
-    else:
-        pattern = r'Storage VPS (\d+)\s*€([\d.]+)'
-        code = 'NS %s'
-    for n, eur in re.findall(pattern, text):
-        if kind == 'storage':
-            n = str(int(n) // 10)      # vendor Storage VPS 10..50 is our NS 1..5
-        out[code % n] = {'eur_incl_vat': float(eur), 'url': url}
+    for m in re.finditer(r'>%s VPS (\d+)</h2>(.*?)(?=>%s VPS \d+</h2>|\Z)' % (label, label), page, re.S):
+        n, block = m.group(1), m.group(2)
+        prev = re.search(r'previous-price">€\s*([\d.,]+)\s*<', block)
+        if not prev:
+            continue
+        code = 'NV %s' % n if kind == 'vps' else 'NS %d' % (int(n) // 10)
+        out[code] = {'eur_ex_vat': float(prev.group(1).replace(',', '')), 'url': url}
     return out
 
 
@@ -391,7 +398,7 @@ def main():
                 cost = money(row['eur_ex_vat'] * EUR_USD)
                 prices['plans'][code] = {
                     'vendor': 'contabo', 'cost_usd': cost, 'price': our_price(cost),
-                    'eur_incl_vat': row['eur_ex_vat'], 'source': CONTABO_URL[kind],
+                    'eur_ex_vat': row['eur_ex_vat'], 'source': CONTABO_URL[kind],
                     'stock_signal': False,
                 }
             read_ok = read_ok or bool(got)
@@ -431,17 +438,25 @@ def main():
                         'vendor': 'reliablesite', 'available': True, 'cost_usd': r['usd'], 'price': p,
                         'source': r['url'] or 'browser read', 'stock_signal': True,
                     }
-        if too_few(len(dedicated), len(previous.get('dedicated') or [])):
+        dedicated_held = (not dedicated) or too_few(len(dedicated), len(previous.get('dedicated') or []))
+        if dedicated_held:
             read_log.append('reliablesite: held - read only %d of the %d dedicated rows held last time'
                             % (len(dedicated), len(previous.get('dedicated') or [])))
             prices['dedicated'] = previous.get('dedicated') or []
         # A mapped plan that is not in today's catalogue is never carried at its old
         # price: the page would quote a box the vendor no longer sells, and a price the
         # vendor has moved can sit below cost. Mark it unavailable instead.
+        # A read we could not take is not a catalogue change: when the read is held, the
+        # plan keeps the price we last read, because nothing told us the box is gone.
         for code in DEDICATED_MAP.values():
             if code not in prices['plans']:
-                prices['plans'][code] = unavailable_plan(code)
-                read_log.append('%s: marked unavailable - its vendor row is not in the browser read' % code)
+                was = (previous.get('plans') or {}).get(code) or {}
+                if dedicated_held and was.get('available') and was.get('price'):
+                    prices['plans'][code] = was
+                    read_log.append('%s: kept its last price - the dedicated read was held today' % code)
+                else:
+                    prices['plans'][code] = unavailable_plan(code)
+                    read_log.append('%s: marked unavailable - its vendor row is not in the browser read' % code)
         for code, row in (previous.get('plans') or {}).items():
             if row.get('vendor') == 'reliablesite' and code not in prices['plans']:
                 read_log.append('%s: dropped - reliablesite plan no longer mapped' % code)
@@ -465,11 +480,11 @@ def main():
                 continue
             read_ok = True
             for code, row in got.items():
-                cost = money(row['eur_incl_vat'] * EUR_USD)
+                cost = money(row['eur_ex_vat'] * EUR_USD)
                 prices['plans'][code] = {
                     'vendor': 'contabo', 'cost_usd': cost, 'price': our_price(cost),
-                    'eur_incl_vat': row['eur_incl_vat'], 'source': row['url'],
-                    'stock_signal': False,          # contabo publishes none: waitlist presentation
+                    'eur_ex_vat': row['eur_ex_vat'], 'source': row['url'],
+                    'stock_signal': False,          # contabo publishes none: request presentation
                 }
             report.append('contabo %s: %d plans read' % (kind, len(got)))
 
@@ -502,9 +517,15 @@ def main():
                 len(rows), sum(1 for r in rows if dedicated_code(r['name']))))
             read_ok = True
         except Exception as e:
-            # their page was blocked today: the plans stay, but no price is invented
+            # their page was blocked today. A blocked read is not a catalogue change: the plan
+            # keeps the price we last read, and only a plan we never priced goes unavailable.
             for code in DEDICATED_MAP.values():
-                prices['plans'][code] = unavailable_plan(code, 'vendor page could not be read today')
+                was = (previous.get('plans') or {}).get(code) or {}
+                if was.get('available') and was.get('price'):
+                    prices['plans'][code] = was
+                    report.append('%s: kept its last price - the dedicated page could not be read today' % code)
+                else:
+                    prices['plans'][code] = unavailable_plan(code, 'vendor page could not be read today')
             if previous.get('dedicated'):
                 prices['dedicated'] = previous['dedicated']
                 report.append('reliablesite: kept last known dedicated rows (%d)' % len(previous['dedicated']))
@@ -519,9 +540,18 @@ def main():
     # ---- nothing read at all: say so and leave every file alone ----
     if not read_ok:
         report.append('no vendor could be read: nothing to sync, nothing written')
+        # Write the report and leave a failing exit code. A run that read nothing must not
+        # look like a run that found nothing: that is how the daily job went quiet before.
+        now = datetime.now(timezone.utc).isoformat(timespec='seconds')
+        with open(os.path.join(ROOT, 'sync', 'last-run.txt'), 'w') as f:
+            f.write(now + '\n')
+        with open(os.path.join(ROOT, 'sync', 'last-report.md'), 'w') as f:
+            f.write('# Price sync %s\n\n' % now)
+            f.write('\n'.join('- ' + r for r in report) + '\n\n## Changes\n\n- none\n')
         print('\n'.join(report))
         print('changes: none')
-        return 0
+        print('FAILED: no vendor price could be read')
+        return 2
 
     # ---- compare with what the site holds now ----
     old = {}
