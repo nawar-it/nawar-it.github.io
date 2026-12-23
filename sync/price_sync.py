@@ -62,13 +62,18 @@ def our_price(cost_usd):
 # The runner is refused by both vendors' Cloudflare, so the daily read happens in our
 # own browser and lands here as evidence. Nothing is inferred from a page we cannot see:
 # a plan that does not classify cleanly is held, never guessed.
-CACHE = os.path.join(ROOT, 'sync', 'cache', 'vendor-read.json')
+# The browser read lives in the repository, not in a cache directory: it is the evidence
+# the prices are written from, and a run in CI has to be able to see it. The old cache
+# path is still read so a local run keeps working.
+CACHE_PATHS = [os.path.join(ROOT, 'sync', 'vendor-read.json'),
+               os.path.join(ROOT, 'sync', 'cache', 'vendor-read.json')]
 CACHE_MAX_HOURS = 36
 
 
 def load_browser_read():
     """The evidence file the browser wrote, if it is there and still fresh."""
-    if not os.path.exists(CACHE):
+    CACHE = next((c for c in CACHE_PATHS if os.path.exists(c)), None)
+    if CACHE is None:
         return None
     try:
         data = json.load(open(CACHE))
