@@ -36,3 +36,8 @@ Per plan: the figures the page showed, which one was taken, and the VAT factor u
 - reliablesite Server Intel Core i9 14900K: $499.00 - read from the row
 - reliablesite Server Dual Xeon Plat. 8160: $2499.00 - read from the row
 - reliablesite Server AMD Threadripper 7995WX: $5999.00 - read from the row
+- reliablesite ND 1: price unchanged at $88.50, kept the wording and stock we hold
+- reliablesite ND 2: price unchanged at $178.50, kept the wording and stock we hold
+- reliablesite ND 4: price unchanged at $313.50, kept the wording and stock we hold
+- reliablesite ND 3: price unchanged at $208.50, kept the wording and stock we hold
+- reliablesite Server AMD Threadripper 7995WX: price unchanged at $8998.50, kept the wording and stock we hold

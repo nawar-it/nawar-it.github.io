@@ -423,5 +423,71 @@
    "source": "https://www.reliablesite.net/dedicated-servers/",
    "stock_signal": true
   }
- ]
+ ],
+ "hosting": {
+  "hosting-starter": {
+   "name": "Starter",
+   "price": 7.485,
+   "display": 7,
+   "renewal": 20.685,
+   "source": "/hosting/",
+   "vendor": "own",
+   "stock_signal": false
+  },
+  "hosting-business": {
+   "name": "Business",
+   "price": 11.985,
+   "display": 12,
+   "renewal": 27.435,
+   "source": "/hosting/",
+   "vendor": "own",
+   "stock_signal": false
+  },
+  "hosting-ecommerce": {
+   "name": "eCommerce Essentials",
+   "price": 23.985,
+   "display": 24,
+   "renewal": 41.235,
+   "source": "/hosting/",
+   "vendor": "own",
+   "stock_signal": false
+  }
+ },
+ "services": {
+  "managed-infrastructure-starter": {
+   "name": "Starter",
+   "price": 200,
+   "source": "/managed-infrastructure/",
+   "vendor": "own",
+   "stock_signal": false
+  },
+  "managed-infrastructure-business": {
+   "name": "Business",
+   "price": 350,
+   "source": "/managed-infrastructure/",
+   "vendor": "own",
+   "stock_signal": false
+  },
+  "managed-infrastructure-professional": {
+   "name": "Professional",
+   "price": 600,
+   "source": "/managed-infrastructure/",
+   "vendor": "own",
+   "stock_signal": false
+  },
+  "managed-it-support-essential": {
+   "name": "Essential",
+   "price": 200,
+   "source": "/managed-it-support/",
+   "vendor": "own",
+   "stock_signal": false
+  },
+  "managed-it-support-business": {
+   "name": "Business",
+   "price": 500,
+   "source": "/managed-it-support/",
+   "vendor": "own",
+   "stock_signal": false
+  }
+ }
 }

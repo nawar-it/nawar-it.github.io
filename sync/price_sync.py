@@ -210,6 +210,103 @@ DEDICATED_MAP = {
     'Server AMD Ryzen 3700X': 'ND 4',
 }
 
+# ---- our own price lists -----------------------------------------------------
+# Two lists are ours, not a vendor's: shared hosting and the monthly managed plans.
+# They live here once and are written into data/prices.json and into every page that
+# quotes them, so no page holds a hand-typed price.
+OWN = {
+    'hosting': {
+        'hosting-starter': {'name': 'Starter', 'price': 7.485, 'display': 7, 'renewal': 20.685,
+                            'source': '/hosting/', 'vendor': 'own', 'stock_signal': False},
+        'hosting-business': {'name': 'Business', 'price': 11.985, 'display': 12, 'renewal': 27.435,
+                             'source': '/hosting/', 'vendor': 'own', 'stock_signal': False},
+        'hosting-ecommerce': {'name': 'eCommerce Essentials', 'price': 23.985, 'display': 24,
+                              'renewal': 41.235, 'source': '/hosting/', 'vendor': 'own',
+                              'stock_signal': False},
+    },
+    'services': {
+        'managed-infrastructure-starter': {'name': 'Starter', 'price': 200, 'source': '/managed-infrastructure/',
+                                           'vendor': 'own', 'stock_signal': False},
+        'managed-infrastructure-business': {'name': 'Business', 'price': 350, 'source': '/managed-infrastructure/',
+                                            'vendor': 'own', 'stock_signal': False},
+        'managed-infrastructure-professional': {'name': 'Professional', 'price': 600,
+                                                'source': '/managed-infrastructure/', 'vendor': 'own',
+                                                'stock_signal': False},
+        'managed-it-support-essential': {'name': 'Essential', 'price': 200, 'source': '/managed-it-support/',
+                                         'vendor': 'own', 'stock_signal': False},
+        'managed-it-support-business': {'name': 'Business', 'price': 500, 'source': '/managed-it-support/',
+                                        'vendor': 'own', 'stock_signal': False},
+    },
+}
+
+# Which heading on which page carries which code, so the writer can find the number
+# inside the right card instead of guessing by value.
+OWN_CARDS = {
+    'hosting/index.html': {'Starter': 'hosting-starter', 'Business': 'hosting-business',
+                           'eCommerce Essentials': 'hosting-ecommerce'},
+    'ar/hosting/index.html': {'Starter': 'hosting-starter', 'Business': 'hosting-business',
+                              'eCommerce Essentials': 'hosting-ecommerce'},
+    'managed/index.html': {'Infrastructure Management': 'managed-infrastructure-starter',
+                           'Managed IT Support': 'managed-it-support-essential'},
+    'ar/managed/index.html': {'إدارة البنية التحتية': 'managed-infrastructure-starter',
+                              'الدعم التقني المُدار': 'managed-it-support-essential'},
+    'managed-infrastructure/index.html': {'Starter': 'managed-infrastructure-starter',
+                                          'Business': 'managed-infrastructure-business',
+                                          'Professional': 'managed-infrastructure-professional'},
+    'managed-it-support/index.html': {'Essential': 'managed-it-support-essential',
+                                      'Business': 'managed-it-support-business'},
+}
+
+
+def write_own_prices(prices):
+    """Write our own price lists into their cards. Matching is by the card's own heading,
+    never by value, so a shared number cannot land in the wrong card."""
+    written = 0
+    for rel, by_name in OWN_CARDS.items():
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        html = open(path).read()
+        before = html
+        for name, code in by_name.items():
+            row = (prices['hosting'].get(code) or prices['services'].get(code))
+            if not row:
+                continue
+            def fmt(v):
+                return ('%.2f' % v).rstrip('0').rstrip('.')
+            price = row['price']
+            shown = int(Decimal(str(price)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+            i = html.find('>%s</h3>' % name)
+            if i < 0:
+                continue
+            j = html.find('</article>', i)
+            card = html[i:j]
+            # the first figure in the card is the price; a renewal figure sits after its own
+            # marker, so the two can never swap places
+            marker = 'Renews at' if not rel.startswith('ar/') else 'يتجدد'
+            k = card.find(marker)
+            head, tail = (card, '') if k < 0 else (card[:k], card[k:])
+            cur = re.search(r'data-usd="([\d.]+)"(>\$)\d+', head)
+            head2 = head
+            if cur and abs(float(cur.group(1)) - price) > 1e-6:
+                head2 = re.sub(r'data-usd="[\d.]+"(>\$)\d+',
+                               r'data-usd="%s"\g<1>%d' % (fmt(price), shown), head, count=1)
+            tail2 = tail
+            if row.get('renewal'):
+                renew = row['renewal']
+                rshown = int(Decimal(str(renew)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+                cur2 = re.search(r'data-usd="([\d.]+)"(>\$)\d+', tail)
+                if cur2 and abs(float(cur2.group(1)) - renew) > 1e-6:
+                    tail2 = re.sub(r'data-usd="[\d.]+"(>\$)\d+',
+                                   r'data-usd="%s"\g<1>%d' % (fmt(renew), rshown), tail, count=1)
+            card2 = head2 + tail2
+            html = html[:i] + card2 + html[j:]
+        if html != before:
+            open(path, 'w').write(html)
+            written += 1
+    return written
+
+
 # ---- vendors ----------------------------------------------------------------
 def contabo(kind):
     """kind: 'vps' or 'storage'. Returns {code: {vendor_price_eur, specs, ...}}."""
@@ -257,7 +354,9 @@ def reliablesite():
 def main():
     report = []
     prices = {'generated_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
-              'margin': OUR_MARGIN, 'eur_usd': EUR_USD, 'plans': {}, 'dedicated': []}
+              'margin': OUR_MARGIN, 'eur_usd': EUR_USD, 'plans': {}, 'dedicated': [],
+              'hosting': {k: dict(v) for k, v in OWN['hosting'].items()},
+              'services': {k: dict(v) for k, v in OWN['services'].items()}}
     path = os.path.join(ROOT, 'data', 'prices.json')
     previous = json.load(open(path)) if os.path.exists(path) else {}
     read_ok = False
@@ -570,6 +669,9 @@ def main():
         print('pages with the checked-on date refreshed:', stamped)
 
     print('pages updated:', written)
+    own_written = write_own_prices(prices)
+    if own_written:
+        print('pages with our own prices written:', own_written)
 
     os.makedirs(os.path.join(ROOT, 'sync'), exist_ok=True)
     if read_log:
