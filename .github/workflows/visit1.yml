@@ -1,0 +1,38 @@
+name: visit1
+on:
+  push:
+    paths:
+      - '.github/workflows/visit1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the per-visit tracker line
+        run: |
+          set -e
+          unzip -o -q visit1.zip -d .
+          python3 - <<'PY'
+          import glob
+          pages=[p for p in glob.glob('**/*.html',recursive=True)]
+          have=[p for p in pages if 'nawar-visits.nwarictpro.workers.dev/v.js' in open(p,encoding='utf-8').read()]
+          dup=[p for p in have if open(p,encoding='utf-8').read().count('nawar-visits.nwarictpro.workers.dev/v.js')>1]
+          assert len(have)==119, 'expected 119 pages with the tracker, got %d' % len(have)
+          assert not dup, 'duplicate tracker on %r' % dup[:3]
+          for p in ['preview/hero/index.html','ar/preview/hero/index.html']:
+              assert 'nawar-visits' not in open(p,encoding='utf-8').read(), 'preview page should stay clean'
+          print('tracker on', len(have), 'pages, no duplicates, previews clean')
+          PY
+      - name: Commit
+        run: |
+          set -e
+          rm -f visit1.zip
+          git rm -q --ignore-unmatch .github/workflows/visit1.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Analytics: per-visit tracker on every page"
+          git push
