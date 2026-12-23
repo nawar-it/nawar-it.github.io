@@ -1,0 +1,29 @@
+name: rail2
+on:
+  push:
+    paths:
+      - '.github/workflows/rail2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Let the next card peek
+        run: |
+          set -e
+          unzip -o -q rail2.zip -d .
+          grep -c 'width:min(62%,58ch)' assets/site.css
+          echo "nav21 pages: $(grep -rl 'site.css?v=nav21' --include='*.html' . | wc -l)"
+      - name: Commit
+        run: |
+          set -e
+          rm -f rail2.zip
+          git rm -q --ignore-unmatch .github/workflows/rail2.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Rail cards sized so the next one peeks"
+          git push
