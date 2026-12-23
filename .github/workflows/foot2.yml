@@ -1,0 +1,29 @@
+name: foot2
+on:
+  push:
+    paths:
+      - '.github/workflows/foot2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keep the wall marks inside their cells
+        run: |
+          set -e
+          unzip -o -q foot2.zip -d .
+          grep -c 'max-width:100%;object-fit:contain' assets/site.css
+          echo "nav15 pages: $(grep -rl 'site.css?v=nav15' --include='*.html' . | wc -l)"
+      - name: Commit
+        run: |
+          set -e
+          rm -f foot2.zip
+          git rm -q --ignore-unmatch .github/workflows/foot2.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Keep the footer wall marks inside their cells"
+          git push
