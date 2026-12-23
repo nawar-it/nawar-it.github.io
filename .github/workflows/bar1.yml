@@ -1,0 +1,29 @@
+name: bar1
+on:
+  push:
+    paths:
+      - '.github/workflows/bar1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keep the bottom bar inside the viewport
+        run: |
+          set -e
+          unzip -o -q bar1.zip -d .
+          grep -c 'row-gap:8px;column-gap:18px' assets/site.css
+          echo "nav17 pages: $(grep -rl 'site.css?v=nav17' --include='*.html' . | wc -l)"
+      - name: Commit
+        run: |
+          set -e
+          rm -f bar1.zip
+          git rm -q --ignore-unmatch .github/workflows/bar1.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Bottom bar fits a 1280 laptop without clipping"
+          git push
