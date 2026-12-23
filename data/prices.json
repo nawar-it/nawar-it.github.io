@@ -488,6 +488,13 @@
    "source": "/managed-it-support/",
    "vendor": "own",
    "stock_signal": false
+  },
+  "infrastructure-management": {
+   "name": "Infrastructure Management",
+   "price": 200,
+   "source": "/managed-infrastructure/",
+   "vendor": "own",
+   "stock_signal": false
   }
  }
 }

@@ -236,6 +236,11 @@ OWN = {
                                          'vendor': 'own', 'stock_signal': False},
         'managed-it-support-business': {'name': 'Business', 'price': 500, 'source': '/managed-it-support/',
                                         'vendor': 'own', 'stock_signal': False},
+        # the catalogue line a customer buys directly; the two *-custom codes are quoted
+        # per job and deliberately carry no price, so they stay out of this file
+        'infrastructure-management': {'name': 'Infrastructure Management', 'price': 200,
+                                      'source': '/managed-infrastructure/', 'vendor': 'own',
+                                      'stock_signal': False},
     },
 }
 
