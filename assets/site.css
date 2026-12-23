@@ -6881,8 +6881,8 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
 .nx-f-brands-sent{font-size:12.5px;color:rgba(255,255,255,.58);margin:8px 0 0;max-width:78ch;line-height:1.5}
 .nx-f-wall{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:20px 26px;margin:16px 0 0;padding:0;list-style:none;align-items:center}
 .nx-f-wall li{min-width:0}
-.nx-f-wall li{display:flex;align-items:center}
-.nx-f-wall img{height:22px;width:auto;max-width:100%;object-fit:contain;filter:grayscale(1) invert(1);opacity:.8}
+.nx-f-wall li{display:flex;align-items:center;min-width:0;overflow:hidden}
+.nx-f-wall img{height:22px;width:100%;object-fit:contain;object-position:left center;filter:grayscale(1) invert(1);opacity:.8}
 .nx-f-cert-name{font-size:13px;color:#fff}
 @media (max-width:900px){.nx-f-inner{grid-template-columns:1fr 1fr}.nx-f-wall{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:560px){.nx-f-inner{grid-template-columns:1fr}.nx-f-wall{gap:16px 18px}}
