@@ -1,0 +1,29 @@
+name: type2
+on:
+  push:
+    paths:
+      - '.github/workflows/type2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: One hero size per language
+        run: |
+          set -e
+          unzip -o -q type2.zip -d .
+          grep -c 'hero headline lands on one number' assets/home2.css
+          echo "home2 v24 pages: $(grep -rl 'home2.css?v=24' --include='*.html' . | wc -l)"
+      - name: Commit
+        run: |
+          set -e
+          rm -f type2.zip
+          git rm -q --ignore-unmatch .github/workflows/type2.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Hero headline: 56 on English, 40 on Arabic, no viewport formula"
+          git push
