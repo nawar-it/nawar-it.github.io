@@ -1,0 +1,37 @@
+name: arfix1
+on:
+  push:
+    paths:
+      - '.github/workflows/arfix1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point the language switch at each page own Arabic counterpart
+        run: |
+          set -e
+          unzip -o -q arfix1.zip -d .
+          python3 - <<'PY'
+          pairs=[('managed-infrastructure/index.html','/ar/managed-infrastructure/'),
+                 ('managed-it-support/index.html','/ar/managed-it-support/'),
+                 ('technology-partnerships/index.html','/ar/technology-partnerships/')]
+          for f,twin in pairs:
+              s=open(f,encoding='utf-8').read()
+              assert '/ar/about/' not in s, f + ' still points at the about page'
+              assert s.count(twin)>=1, f + ' has no link to ' + twin
+          print('all three pages point at their own Arabic twin')
+          PY
+      - name: Commit
+        run: |
+          set -e
+          rm -f arfix1.zip
+          git rm -q --ignore-unmatch .github/workflows/arfix1.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Language switch on the managed infrastructure, managed IT support and technology partnerships pages points at its own counterpart"
+          git push
