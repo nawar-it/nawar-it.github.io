@@ -6912,3 +6912,16 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
 }
 /* one focus treatment everywhere the page-specific rules do not already set one */
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--site-primary);outline-offset:2px}
+/* proof strip under the hero: numbers with labels, not adjectives */
+.nx2-proof{background:#fff;border-bottom:1px solid var(--ink-10, rgba(14,22,51,.1))}
+.nx2-proof-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0 20px}
+.nx2-proof-item{display:flex;flex-direction:column;gap:6px;padding:24px 24px 24px 0;border-inline-end:1px solid var(--ink-10, rgba(14,22,51,.1))}
+.nx2-proof-item:last-child{border-inline-end:0}
+.nx2-proof-n{font-size:40px;line-height:1.05;font-weight:600;letter-spacing:-0.02em;color:var(--site-primary)}
+.nx2-proof-l{font-size:15px;line-height:1.45;color:rgba(14,22,51,.7);max-width:32ch}
+@media (max-width:760px){
+  .nx2-proof-inner{grid-template-columns:1fr;padding:0 16px}
+  .nx2-proof-item{padding:16px 0;border-inline-end:0;border-bottom:1px solid rgba(14,22,51,.1)}
+  .nx2-proof-item:last-child{border-bottom:0}
+  .nx2-proof-n{font-size:28px}
+}
