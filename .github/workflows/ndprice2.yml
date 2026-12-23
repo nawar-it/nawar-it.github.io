@@ -1,0 +1,27 @@
+name: ndprice2
+on:
+  push:
+    paths:
+      - '.github/workflows/ndprice2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh the checked-on date from the read
+        run: |
+          set -e
+          if [ -n "$(git log --format=%H 913c2c9801e57f9dc849abff22b20ac2ba3537f1..HEAD^ -- . )" ]; then echo "another commit landed"; exit 1; fi
+          unzip -o -q ndprice2.zip -d .
+          rm -f ndprice2.zip .github/workflows/ndprice2.yml
+          test "$(grep -o 'checked 21 December 2026' dedicated/index.html | wc -l)" -eq 0
+          test "$(grep -o 'checked 23 December 2026' dedicated/index.html | wc -l)" -ge 1
+          test "$(grep -o 'تم التحقق منها في ٢٣ ديسمبر ٢٠٢٦' ar/dedicated/index.html | wc -l)" -ge 1
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Price pages carry the date their figures were read"
+          git push
