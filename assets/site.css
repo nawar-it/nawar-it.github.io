@@ -102,7 +102,7 @@
 }
 .site-fineprint {
     color: var(--site-muted);
-    font-size: 12.5px;
+    font-size:15px;
     line-height: 1.6;
     margin: 24px 0 0;
 }
@@ -507,7 +507,7 @@
 }
 .site-service-desc {
     color: var(--site-neutral);
-    font-size: 13.5px;
+    font-size:15px;
     line-height: 1.55;
     margin: 0;
 }
@@ -523,7 +523,7 @@
     display: flex;
     gap: 8px;
     color: var(--site-neutral);
-    font-size: 12.5px;
+    font-size:15px;
     line-height: 1.45;
 }
 .site-service-features svg {
@@ -619,7 +619,7 @@
     display: flex;
     gap: 9px;
     color: rgba(255, 255, 255, 0.88);
-    font-size: 13.5px;
+    font-size:15px;
 }
 .site-plan-list svg {
     color: #8bc98f;
@@ -648,7 +648,7 @@
 }
 .site-plan-note {
     color: rgba(255, 255, 255, 0.7);
-    font-size: 13px;
+    font-size:15px;
     margin: 8px 0 18px;
 }
 
@@ -690,7 +690,7 @@
 }
 .site-step-text {
     color: var(--site-neutral);
-    font-size: 13.5px;
+    font-size:15px;
     line-height: 1.6;
     margin: 0;
 }
@@ -896,7 +896,7 @@
 }
 .site-side-note {
     color: var(--site-neutral);
-    font-size: 13px;
+    font-size:15px;
     margin: 0 0 16px;
 }
 .site-side-link {
@@ -1132,7 +1132,7 @@
 }
 .site-form-note {
     color: var(--site-muted);
-    font-size: 12.5px;
+    font-size:15px;
     line-height: 1.5;
 }
 .site-summary {
@@ -1146,7 +1146,7 @@
 }
 .site-summary dt {
     color: var(--site-muted);
-    font-size: 11.5px;
+    font-size:15px;
     font-weight: 600;
     letter-spacing: 0.07em;
     text-transform: uppercase;
@@ -1381,7 +1381,7 @@
     padding-left: 12px;
     border-left: 2px solid var(--site-secondary);
     color: var(--site-neutral);
-    font-size: 13.5px;
+    font-size:15px;
     font-weight: 500;
     line-height: 1.6;
 }
@@ -1431,7 +1431,7 @@
 }
 .site-article-summary {
     color: var(--site-neutral);
-    font-size: 13.5px;
+    font-size:15px;
     line-height: 1.6;
     margin: 0;
 }
@@ -1478,7 +1478,7 @@
 }
 .site-article-foot p {
     color: var(--site-muted);
-    font-size: 13.5px;
+    font-size:15px;
     margin: 0 0 16px;
 }
 
@@ -1542,7 +1542,7 @@
     border-radius: 12px;
     padding: 11px 16px;
     color: var(--site-text);
-    font-size: 13.5px;
+    font-size:15px;
     line-height: 1.5;
 }
 .site-credentials-band {
@@ -1794,7 +1794,7 @@
     background: #f2f4f7;
     border-radius: 999px;
     padding: 3px 10px;
-    font-size: 12.5px;
+    font-size:15px;
     color: var(--site-neutral);
 }
 
@@ -1837,7 +1837,7 @@
 
 .site-domain-provider {
     margin: 0 0 6px;
-    font-size: 12px;
+    font-size:15px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--site-muted);
@@ -2245,7 +2245,7 @@
 
 .site-cred-table-compact .site-cred-name {
     color: var(--site-text);
-    font-size: 13.5px;
+    font-size:15px;
 }
 
 @media (max-width: 719px) {
@@ -2267,7 +2267,7 @@
     }
 
     .site-cred-name {
-        font-size: 13px;
+        font-size:15px;
     }
 
     .site-cred-table-compact .site-cred-row {
@@ -2288,7 +2288,7 @@
     }
 
     .site-cred-table-compact .site-cred-name {
-        font-size: 12.5px;
+        font-size:15px;
     }
 }
 
@@ -4034,7 +4034,7 @@ summary:focus-visible {
 }
 .site-plan-scope {
     margin: 0;
-    font-size: 12px;
+    font-size:15px;
     font-weight: 700;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -4967,7 +4967,7 @@ summary:focus-visible {
 .site-sup-note {
     display: block;
     margin-top: 4px;
-    font-size: 11.5px;
+    font-size:15px;
     font-weight: 400;
     letter-spacing: 0;
     line-height: 1.45;
@@ -5018,7 +5018,7 @@ summary:focus-visible {
 }
 .site-sup-detail-text {
     margin: 0;
-    font-size: 13px;
+    font-size:15px;
     line-height: 1.6;
     color: var(--site-neutral);
     overflow-wrap: anywhere;
@@ -5326,7 +5326,7 @@ summary:focus-visible {
 .site-store-includes {
     margin: 0;
     padding-inline-start: 16px;
-    font-size: 12.5px;
+    font-size:15px;
     line-height: 1.5;
     color: var(--site-neutral);
     display: grid;
@@ -5415,7 +5415,7 @@ summary:focus-visible {
 .site-score-count { font-size: 11.5px; color: var(--site-muted); }
 .site-store-note {
     margin-top: 22px;
-    font-size: 12px;
+    font-size:15px;
     line-height: 1.6;
     color: var(--site-muted);
 }
@@ -5787,14 +5787,14 @@ summary:focus-visible {
 }
 .site-hp-sells {
     margin: 0;
-    font-size: 13.5px;
+    font-size:15px;
     color: var(--site-muted);
 }
 .site-hp-facts {
     margin: 4px 0 0;
     display: grid;
     gap: 6px;
-    font-size: 13px;
+    font-size:15px;
 }
 .site-hp-facts dt {
     font-weight: 700;
@@ -5856,7 +5856,7 @@ summary:focus-visible {
 /* Recurrence, said in words on the card */
 .site-hp-recurs {
     margin: 0;
-    font-size: 13.5px;
+    font-size:15px;
     font-weight: 600;
     line-height: 1.4;
 }
@@ -6001,7 +6001,7 @@ summary:focus-visible {
 }
 .site-form-promise {
     margin: 0 0 18px;
-    font-size: 13.5px;
+    font-size:15px;
     font-weight: 600;
     color: var(--site-primary);
 }
@@ -6013,7 +6013,7 @@ summary:focus-visible {
     gap: 4px 8px;
     text-decoration: none;
 }
-.site-vps-tpnote { display: block; font-size: 11px; color: var(--site-muted); }
+.site-vps-tpnote { display: block; font-size:15px; color: var(--site-muted); }
 .site-vps-none { color: var(--site-muted); }
 @media (max-width: 1000px) {
     .site-vps-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -6193,7 +6193,7 @@ summary:focus-visible {
 .nx-card:hover { box-shadow: 0 12px 26px rgba(16, 24, 40, 0.1); transform: translateY(-2px); }
 .nx-card-icon { font-size: 22px; }
 .nx-card-title { font-weight: 700; font-size: 17px; }
-.nx-card-note { font-size: 12.5px; color: #667085; }
+.nx-card-note { font-size:15px; color: #667085; }
 .nx-why { margin-top: 34px; background: linear-gradient(100deg, #071b3d 0%, #0b2a5c 100%); color: #fff; }
 .nx-why-inner { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; padding-top: 26px; padding-bottom: 26px; align-items: center; }
 .nx-why-copy h2 { margin: 0; font-size: 21px; }
@@ -6201,7 +6201,7 @@ summary:focus-visible {
 .nx-why-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .nx-why-item { display: grid; gap: 5px; padding: 12px 14px; border-left: 1px solid rgba(255, 255, 255, 0.16); }
 .nx-why-title { font-weight: 700; font-size: 17px; }
-.nx-why-note { font-size: 12.5px; color: #b9cbe9; line-height: 1.4; }
+.nx-why-note { font-size:15px; color: #b9cbe9; line-height: 1.4; }
 .nx-why-years { display: grid; place-content: center; text-align: center; padding: 14px; border-radius: 12px; background: var(--brand-orange); color: #fff; }
 .nx-why-years strong { font-size: 20px; }
 .nx-why-years span { font-size: 12.5px; }
@@ -6679,7 +6679,7 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
 .site-plan-note a{color:#b8430f;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 
 /* legal fine print under the plan grids: readable, not shouting */
-.site-fineprint{margin:14px 0 0;font-size:13.5px;line-height:1.65;color:#5b5367}
+.site-fineprint{margin:14px 0 0;font-size:15px;line-height:1.65;color:#5b5367}
 
 /* the Vodafone Cash number beside the payment mark */
 .nx-f-pay-num{font-size:14.5px;font-weight:700;letter-spacing:.03em;color:#fff;line-height:1.2;font-variant-numeric:tabular-nums}
@@ -6696,7 +6696,7 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
 /* account entry sits in the utility bar */
 .site-utility-right .site-account-link{min-height:26px;padding:0 9px;font-size:12.5px;border-color:rgba(255,255,255,.22);color:#e9eefb;margin-right:6px}
 .site-utility-right .site-account-strong{background:#E2571B;border-color:#E2571B;color:#fff}
-.site-plan-card-note{display:block;color:#6b6478;font-size:13px;line-height:1.45;font-weight:400}
+.site-plan-card-note{display:block;color:#6b6478;font-size:15px;line-height:1.45;font-weight:400}
 .site-plan-foot{margin-top:18px}
 .site-plan-order-note{margin:0;font-size:17px;color:#5b5367;background:#f6f4fa;border:1px solid #e6e1ef;border-radius:10px;padding:12px 16px}
 
