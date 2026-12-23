@@ -6851,3 +6851,22 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
 .site-compare-table tbody th{font-weight:600}
 .site-compare-table .site-compare-price{font-weight:600;color:var(--site-primary)}
 @media (max-width:640px){.site-compare-table{font-size:13px}.site-compare-table th,.site-compare-table td{padding:9px 10px}}
+
+/* --- header trust bar: the brands we supply, and the one certification we hold --- */
+.site-trustbar{width:100vw;margin-inline:calc(50% - 50vw);background:#f7f8fa;border-bottom:1px solid #e7e3ef}
+.site-trustbar-inner{max-width:1160px;margin-inline:auto;display:flex;align-items:center;gap:18px;min-height:40px;padding:5px 20px;font-size:13px;color:#4a4258}
+.site-trustbar-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:rgba(45,20,75,.62);white-space:nowrap}
+.site-trustbar-marks{display:flex;align-items:center;gap:24px;list-style:none;margin:0;padding:0}
+.site-trustbar-marks li{display:flex;align-items:center}
+.site-trustbar-marks img{height:18px;width:auto;filter:grayscale(1);opacity:.72}
+.site-trustbar-link{margin-inline-start:auto;color:var(--site-primary);font-weight:600;text-decoration:none;white-space:nowrap}
+.site-trustbar-link:hover,.site-trustbar-link:focus-visible{text-decoration:underline}
+.site-trustbar-cert{white-space:nowrap;color:#4a4258;padding-inline-start:16px;border-inline-start:1px solid #ddd8e6}
+.site-trustbar-cert strong{font-weight:600;color:var(--site-primary)}
+@media (max-width:820px){
+  .site-trustbar-inner{gap:12px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .site-trustbar-inner::-webkit-scrollbar{display:none}
+  .site-trustbar-marks{gap:18px;scroll-snap-align:start}
+  .site-trustbar-link{margin-inline-start:0}
+  .site-trustbar-cert{display:none}
+}
