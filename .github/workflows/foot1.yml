@@ -1,0 +1,32 @@
+name: foot1
+on:
+  push:
+    paths:
+      - '.github/workflows/foot1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild the footer
+        run: |
+          set -e
+          unzip -o -q foot1.zip -d .
+          echo "footers with the wall: $(grep -rl 'nx-f-wall' --include='*.html' . | wc -l)"
+          echo "security anchor EN: $(grep -c 'id=\"security\"' privacy/index.html)"
+          echo "security anchor AR: $(grep -c 'id=\"security\"' ar/privacy/index.html)"
+          echo "nav14 pages: $(grep -rl 'site.css?v=nav14' --include='*.html' . | wc -l)"
+          echo "old three-column footer left: $(grep -rl 'aria-label=\"Quick links\"' --include='*.html' . | wc -l)"
+      - name: Commit
+        run: |
+          set -e
+          rm -f foot1.zip
+          git rm -q --ignore-unmatch .github/workflows/foot1.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Rebuild the footer: five columns, a wall of sixteen marks, and a security statement"
+          git push
