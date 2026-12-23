@@ -1,0 +1,44 @@
+name: brand1
+on:
+  push:
+    paths:
+      - '.github/workflows/brand1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Brand strip wraps at tablet width and fades on phones
+        run: |
+          set -e
+          unzip -o -q brand1.zip -d .
+          python3 - <<'CHK'
+          import glob
+          css=open('assets/site.css',encoding='utf-8').read()
+          assert css.count('{')==css.count('}'), 'braces unbalanced'
+          assert '@media (min-width:821px) and (max-width:1099px)' in css, 'tablet rule missing'
+          assert 'mask-image:linear-gradient(to right' in css, 'edge fade missing'
+          pages=glob.glob('**/*.html',recursive=True)
+          refs=[p for p in pages if 'site.css?v=' in open(p,encoding='utf-8').read()]
+          bad=[p for p in refs if 'site.css?v=nav29' not in open(p,encoding='utf-8').read()]
+          assert len(refs)==121 and not bad, 'cache buster not uniform: ' + repr(bad[:3])
+          print('css sane, ' + repr(len(refs)) + ' pages on nav29')
+          CHK
+      - name: Commit the brand strip fix
+        run: |
+          set -e
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add assets/site.css
+          git commit -m "Brand strip wraps to two lines between 821 and 1099 px and fades at the edge on phones, so no logo is cut or overlapped"
+      - name: Commit the cache bump
+        run: |
+          set -e
+          rm -f brand1.zip
+          git rm -q --ignore-unmatch .github/workflows/brand1.yml
+          git add -A
+          git commit -m "Cache bump: every page onto site.css v=nav29"
+          git push
