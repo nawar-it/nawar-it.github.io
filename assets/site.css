@@ -6886,3 +6886,8 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
 .nx-f-cert-name{font-size:13px;color:#fff}
 @media (max-width:900px){.nx-f-inner{grid-template-columns:1fr 1fr}.nx-f-wall{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:560px){.nx-f-inner{grid-template-columns:1fr}.nx-f-wall{gap:16px 18px}}
+/* bottom bar: seven items must fit a 1280 laptop without clipping */
+.nx-f-base{max-width:1200px;margin:0 auto;width:100%;flex-wrap:wrap;row-gap:8px;column-gap:18px;justify-content:flex-start}
+.nx-f-legal{display:flex;flex-wrap:wrap;column-gap:16px;row-gap:6px}
+.nx-f-usd{white-space:nowrap}
+@media (min-width:901px){.nx-f-made{margin-inline-start:auto}}
