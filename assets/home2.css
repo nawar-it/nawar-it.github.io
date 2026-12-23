@@ -179,3 +179,14 @@ html{overflow-x:clip}
         padding: 16px 8px;
     }
 }
+
+/* --- type pass, step 1: the home page headings land on the token scale --- */
+.nx2-h1{font-size:var(--fs-display,56px)}
+.nx-h2{font-size:var(--fs-h2,28px)}
+.site-copy-block h2,.nx-why-copy h2{font-size:var(--fs-h2,28px)}
+.nx2-lead{font-size:var(--fs-lead,20px)}
+@media (max-width:640px){
+  .nx2-h1{font-size:var(--fs-display,34px);line-height:1.12}
+  .nx-h2,.site-copy-block h2,.nx-why-copy h2{font-size:var(--fs-h2,22px)}
+  .nx2-lead{font-size:var(--fs-lead,18px)}
+}
