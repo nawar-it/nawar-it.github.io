@@ -1,0 +1,36 @@
+name: h2fix
+on:
+  push:
+    paths:
+      - '.github/workflows/h2fix.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy block headings onto the h2 token
+        run: |
+          set -e
+          unzip -o -q h2fix.zip -d .
+          python3 - <<'PY'
+          s=open('assets/site.css',encoding='utf-8').read()
+          assert s.count('{')==s.count('}'), 'braces unbalanced'
+          assert '.site-copy-block h2 {' in s and 'font-size: var(--fs-h2, 28px)' in s, 'copy block h2 not on token'
+          assert '--fs-h2: 28px;' in s, 'h2 token missing'
+          print('css sane')
+          PY
+          echo "nav26 pages: $(grep -rl 'site.css?v=nav26' --include='*.html' . | wc -l)"
+          test "$(grep -rl 'site.css?v=nav26' --include='*.html' . | wc -l)" -ge 121
+      - name: Commit
+        run: |
+          set -e
+          rm -f h2fix.zip
+          git rm -q --ignore-unmatch .github/workflows/h2fix.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Type pass step 5: catalogue copy-block headings on the h2 token"
+          git push
