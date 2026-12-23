@@ -6858,9 +6858,10 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
 
 /* --- header trust bar: the brands we supply, and the one certification we hold --- */
 .site-trustbar{width:100vw;margin-inline:calc(50% - 50vw);background:#f7f8fa;border-bottom:1px solid #e7e3ef}
-.site-trustbar-inner{max-width:1160px;margin-inline:auto;display:flex;align-items:center;gap:18px;height:40px;padding:0 20px;font-size:13px;line-height:1;color:#4a4258}
+.site-trustbar-inner{max-width:1160px;margin-inline:auto;display:flex;align-items:center;gap:18px;height:40px;padding:0 20px;font-size:13px;line-height:1;color:#4a4258;overflow-x:auto;scrollbar-width:none}
 .site-trustbar-label{flex:0 0 auto;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:rgba(45,20,75,.62);white-space:nowrap}
 .site-trustbar-marks{display:flex;align-items:center;gap:24px;list-style:none;margin:0;padding:0;min-width:0}
+.site-trustbar-inner::-webkit-scrollbar{display:none}
 .site-trustbar-marks li{display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .site-trustbar-marks img{height:22px;width:auto;filter:grayscale(1);opacity:.85}
 .site-trustbar-link{flex:0 0 auto;margin-inline-start:auto;color:var(--site-primary);font-weight:600;text-decoration:none;white-space:nowrap}
@@ -6891,7 +6892,7 @@ a.site-vps-name:hover { border-bottom-color: currentColor; }
 @media (max-width:900px){.nx-f-inner{grid-template-columns:1fr 1fr}.nx-f-wall{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:560px){.nx-f-inner{grid-template-columns:1fr}.nx-f-wall{gap:16px 18px}}
 /* bottom bar: seven items must fit a 1280 laptop without clipping */
-.nx-f-base{max-width:1200px;margin:0 auto;width:100%;flex-wrap:wrap;row-gap:8px;column-gap:18px;justify-content:flex-start}
+.nx-f-base{max-width:1200px;margin:0 auto;width:100%;flex-wrap:wrap;row-gap:8px;column-gap:18px;justify-content:flex-start;box-sizing:border-box}
 .nx-f-legal{display:flex;flex-wrap:wrap;column-gap:16px;row-gap:6px}
 .nx-f-usd{white-space:nowrap}
 @media (min-width:901px){.nx-f-made{margin-inline-start:auto}}
