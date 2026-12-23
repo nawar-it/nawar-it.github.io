@@ -1,0 +1,39 @@
+name: type8
+on:
+  push:
+    paths:
+      - '.github/workflows/type8.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Snap the heading scale to the tokens
+        run: |
+          set -e
+          unzip -o -q type7b.zip -d .
+          python3 - <<'PY'
+          s=open('assets/site.css',encoding='utf-8').read()
+          h=open('assets/home2.css',encoding='utf-8').read()
+          assert s.count('{')==s.count('}'), 'site.css braces unbalanced'
+          assert h.count('{')==h.count('}'), 'home2.css braces unbalanced'
+          assert '--fs-h2: 28px;' in s, 'h2 token missing'
+          assert 'clamp(28px, 3.2vw, 40px)' in s, 'banner title cap missing'
+          assert 'clamp(23px,2.6vw,34px)' not in h, 'old home h2 clamp still there'
+          print('css sane')
+          PY
+          echo "nav25 pages: $(grep -rl 'site.css?v=nav25' --include='*.html' . | wc -l)"
+          test "$(grep -rl 'site.css?v=nav25' --include='*.html' . | wc -l)" -ge 121
+      - name: Commit
+        run: |
+          set -e
+          rm -f type7b.zip "type7 (2).zip"
+          git rm -q --ignore-unmatch .github/workflows/type8.yml .github/workflows/type7.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Type pass step 4: heading scale snapped to the 40/28 tokens"
+          git push
