@@ -1,11 +1,10 @@
-# Price sync 2026-12-22T04:08:37+00:00
+# Price sync 2026-12-23T12:52:25+00:00
 
-- contabo vps: could not read (HTTP Error 403: Forbidden)
-- contabo storage: could not read (HTTP Error 403: Forbidden)
-- reliablesite: kept last known dedicated rows (2)
-- reliablesite: blocked by their bot protection (403) - the browser step did not get through; dedicated prices left as they are
-- no price change on any plan
+- browser read 2026-12-23T12:49:05+00:00: 11 contabo plans, 23 dedicated rows
 
 ## Changes
 
-- none
+- ND 1: $73.50 -> $88.50
+- ND 2: $148.50 -> $178.50
+- ND 3: new at $208.50
+- ND 4: new at $313.50

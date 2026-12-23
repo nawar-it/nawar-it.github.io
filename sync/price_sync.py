@@ -155,6 +155,14 @@ def from_browser_read(data):
     return plans, dedicated, log
 
 
+def unavailable_plan(code, why='mapped vendor plan is not in today\'s catalogue'):
+    """A plan we cannot price from the vendor's own page. It keeps its identity, loses its
+    price: an unavailable plan is honest, a stale price is not."""
+    return {'vendor': 'reliablesite', 'available': False, 'cost_usd': None, 'price': None,
+            'source': 'https://www.reliablesite.net/dedicated-servers/',
+            'stock_signal': True, 'note': why}
+
+
 def dedicated_code(name):
     """Map a vendor row name to our plan code, tolerant of the 'Server ' prefix the
     page used to print and no longer does."""
@@ -304,18 +312,30 @@ def main():
                                 % (code or r['name'], row['price']))
             prices['dedicated'].append(row)
             if code:
-                prices['plans'][code] = {
-                    'vendor': 'reliablesite', 'cost_usd': r['usd'], 'price': our_price(r['usd']),
-                    'source': r['url'] or 'browser read', 'stock_signal': True,
-                }
+                p = our_price(r['usd'])
+                if p < r['usd']:
+                    prices['plans'][code] = unavailable_plan(code, 'margin would price below cost')
+                    read_log.append('%s: marked unavailable - $%.2f would sell below its $%.2f cost'
+                                    % (code, p, r['usd']))
+                else:
+                    prices['plans'][code] = {
+                        'vendor': 'reliablesite', 'available': True, 'cost_usd': r['usd'], 'price': p,
+                        'source': r['url'] or 'browser read', 'stock_signal': True,
+                    }
         if too_few(len(dedicated), len(previous.get('dedicated') or [])):
             read_log.append('reliablesite: held - read only %d of the %d dedicated rows held last time'
                             % (len(dedicated), len(previous.get('dedicated') or [])))
             prices['dedicated'] = previous.get('dedicated') or []
+        # A mapped plan that is not in today's catalogue is never carried at its old
+        # price: the page would quote a box the vendor no longer sells, and a price the
+        # vendor has moved can sit below cost. Mark it unavailable instead.
+        for code in DEDICATED_MAP.values():
+            if code not in prices['plans']:
+                prices['plans'][code] = unavailable_plan(code)
+                read_log.append('%s: marked unavailable - its vendor row is not in the browser read' % code)
         for code, row in (previous.get('plans') or {}).items():
             if row.get('vendor') == 'reliablesite' and code not in prices['plans']:
-                prices['plans'][code] = row
-                read_log.append('%s: held - not in the browser read' % code)
+                read_log.append('%s: dropped - reliablesite plan no longer mapped' % code)
         read_ok = read_ok or bool(dedicated)
         report.append('browser read %s: %d contabo plans, %d dedicated rows'
                       % (browser['read_at'], len(plans), len(dedicated)))
@@ -373,10 +393,9 @@ def main():
                 len(rows), sum(1 for r in rows if dedicated_code(r['name']))))
             read_ok = True
         except Exception as e:
-            # never wipe the dedicated baseline because their page was blocked today
-            for code, row in (previous.get('plans') or {}).items():
-                if row.get('vendor') == 'reliablesite':
-                    prices['plans'][code] = row
+            # their page was blocked today: the plans stay, but no price is invented
+            for code in DEDICATED_MAP.values():
+                prices['plans'][code] = unavailable_plan(code, 'vendor page could not be read today')
             if previous.get('dedicated'):
                 prices['dedicated'] = previous['dedicated']
                 report.append('reliablesite: kept last known dedicated rows (%d)' % len(previous['dedicated']))
@@ -404,6 +423,10 @@ def main():
     first = not old
     for code, row in sorted(prices['plans'].items()):
         was = old.get(code, {}).get('price')
+        if row.get('price') is None:
+            if was is not None:
+                changes.append('%s: marked unavailable (was $%.2f)' % (code, was))
+            continue
         if was is None:
             if not first:
                 changes.append('%s: new at $%.2f' % (code, row['price']))
@@ -440,6 +463,7 @@ def main():
 
     # ---- write the prices into the pages ----
     written = 0
+    was_price = {}          # what each card showed before this run, for the derived figures
     for rel in ('vps/index.html', 'ar/vps/index.html', 'dedicated/index.html', 'ar/dedicated/index.html'):
         p = os.path.join(ROOT, rel)
         if not os.path.exists(p):
@@ -447,18 +471,73 @@ def main():
         html = open(p).read()
         before = html
         for code, row in prices['plans'].items():
-            new = '$%d' % int(Decimal(str(row['price'])).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
-            # only inside this plan's own card
             i = html.find('>%s</h2>' % code)
             if i < 0:
                 continue
             j = html.find('</article>', i)
             card = html[i:j]
-            card2 = re.sub(r'(<p class="site-plan-card-price" dir="ltr">)\$[\d.]+', r'\g<1>' + new, card, count=1)
+            mprev = re.search(r'data-usd="([\d.]+)"', card)
+            if mprev and code not in was_price:
+                was_price[code] = float(mprev.group(1))
+            if row.get('available') is False or row.get('price') is None:
+                label = 'غير متاح حالياً' if rel.startswith('ar/') else 'Currently unavailable'
+                card2 = re.sub(r'<p class="site-plan-card-price"[^>]*>.*?</p>',
+                               '<p class="site-plan-card-price" dir="ltr" data-available="false">%s</p>' % label,
+                               card, count=1, flags=re.S)
+            else:
+                price = row['price']
+                shown = int(Decimal(str(price)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+                # keep the suffix the page already carries ("/month" or "شهر"), and the
+                # attribute order the card was written with
+                suffix = '/month'
+                m0 = re.search(r'<p class="site-plan-card-price"[^>]*>(.*?)</p>', card, re.S)
+                if m0:
+                    m1 = re.search(r'<span[^>]*>(.*?)</span>', m0.group(1), re.S)
+                    if m1:
+                        suffix = m1.group(1)
+                card2 = re.sub(r'<p class="site-plan-card-price"[^>]*>.*?</p>',
+                               '<p class="site-plan-card-price" dir="ltr" data-usd="%.2f">$%d<span>%s</span></p>'
+                               % (price, shown, suffix), card, count=1, flags=re.S)
+                card2 = re.sub(r'usd=[\d.]+', 'usd=%.2f' % price, card2)
             html = html[:i] + card2 + html[j:]
         if html != before:
             open(p, 'w').write(html)
             written += 1
+    # ---- derived mentions: the "from" figures and ranges other pages quote ----
+    # A dedicated plan's price is quoted on the home page and the hosting page as well as
+    # on its own card. They are the same number and must move together, or the site starts
+    # with one price and argues with itself two clicks later.
+    derived = 0
+    for rel in ('dedicated/index.html', 'ar/dedicated/index.html',
+                'hosting/index.html', 'ar/hosting/index.html',
+                'index.html', 'ar/index.html'):
+        p = os.path.join(ROOT, rel)
+        if not os.path.exists(p):
+            continue
+        html = open(p).read()
+        before = html
+        for code, row in prices['plans'].items():
+            if not code.startswith('ND ') or row.get('price') is None:
+                continue
+            was = (old.get(code) or {}).get('price')
+            if was is None:
+                was = was_price.get(code)
+            if was is None or abs(was - row['price']) < 0.01:
+                continue
+            # a figure that is also some other plan's new price cannot be replaced by value
+            # alone: it would rewrite the wrong card. Those cards were already written above.
+            current_prices = {round(r['price'], 2) for r in prices['plans'].values() if r.get('price')}
+            if round(was, 2) in current_prices:
+                continue
+            was_shown = int(Decimal(str(was)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+            new_shown = int(Decimal(str(row['price'])).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+            html = html.replace('data-usd="%.2f"' % was, 'data-usd="%.2f"' % row['price'])
+            html = html.replace('>$%d<' % was_shown, '>$%d<' % new_shown)
+        if html != before:
+            open(p, 'w').write(html)
+            derived += 1
+    if derived:
+        print('pages with derived mentions updated:', derived)
     print('pages updated:', written)
 
     os.makedirs(os.path.join(ROOT, 'sync'), exist_ok=True)
