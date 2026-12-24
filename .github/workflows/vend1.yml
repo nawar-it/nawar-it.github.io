@@ -1,0 +1,41 @@
+name: vend1
+on:
+  push:
+    paths:
+      - '.github/workflows/vend1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: One file per supplier
+        run: |
+          set -e
+          unzip -o -q vend1.zip -d .
+          python3 sync/vendors.py list
+          python3 - <<'CHK'
+          import json, glob
+          files=sorted(glob.glob('sync/vendors/*.json'))
+          assert len(files)>=2, 'vendor configs missing'
+          for f in files:
+              d=json.load(open(f))
+              for k in ('name','currency','margin','shape','pages','extract_js'):
+                  assert k in d, f + ' missing ' + k
+              assert d['pages'] and d['pages'][0]['url'].startswith('https://')
+          doc=open('sync/PRICING.md',encoding='utf-8').read()
+          assert 'Adding a supplier' in doc
+          print('vendor configs valid: ' + ', '.join(files))
+          CHK
+      - name: Commit
+        run: |
+          set -e
+          rm -f vend1.zip
+          git rm -q --ignore-unmatch .github/workflows/vend1.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Supplier sync: one config file per vendor, with the page, the price rule and the margin"
+          git push
