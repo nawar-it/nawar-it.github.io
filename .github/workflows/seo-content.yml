@@ -1,0 +1,27 @@
+name: SEO content
+on:
+  push:
+    paths:
+      - 'tools/seo/content/**'
+      - 'tools/seo/articles.json'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build article pages and index cards
+        run: |
+          git config user.name "seo-content"
+          git config user.email "nwarictpro@gmail.com"
+          mkdir -p seo
+          python3 tools/seo/build_articles.py > seo/build.log 2>&1; echo "build exit $?" >> seo/build.log
+          python3 tools/seo/apply.py > seo/apply.log 2>&1; echo "apply exit $?" >> seo/apply.log
+          tail -20 seo/build.log
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Insights: rebuild article pages, index cards and sitemap"
+          git push
