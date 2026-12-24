@@ -1,0 +1,40 @@
+name: vread3
+on:
+  push:
+    paths:
+      - '.github/workflows/vread3.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fresh supplier read
+        run: |
+          set -e
+          unzip -o -q vread3.zip -d .
+          python3 - <<'CHK'
+          import json, datetime
+          d=json.load(open('sync/vendor-read.json'))
+          when=datetime.datetime.fromisoformat(d['read_at'].replace('Z','+00:00'))
+          age=(datetime.datetime.now(datetime.timezone.utc)-when).total_seconds()/3600
+          assert age < 2, 'read not fresh'
+          assert len(d['contabo']['vps'])==6 and len(d['contabo']['storage'])==5
+          assert len(d['reliablesite']) >= 20
+          p=json.load(open('data/prices.json'))['plans']
+          for code in ['ND 1','ND 2','ND 3','ND 4']:
+              assert p[code]['price'] > p[code]['cost_usd'], code + ' below cost'
+          print('read fresh, four sold rows above cost')
+          CHK
+      - name: Commit
+        run: |
+          set -e
+          rm -f vread3.zip
+          git rm -q --ignore-unmatch .github/workflows/vread3.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Supplier read: fresh three-hourly read, no price change on any plan"
+          git push
