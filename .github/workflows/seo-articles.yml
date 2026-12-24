@@ -1,0 +1,27 @@
+name: SEO articles
+on:
+  push:
+    paths:
+      - 'tools/seo/articles/**'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build the pages on a branch
+        run: |
+          set -e
+          git config user.name "seo-pass"
+          git config user.email "nwarictpro@gmail.com"
+          git checkout -B seo/articles
+          python3 tools/seo/build_articles.py
+          python3 tools/seo/apply.py
+          git status --porcelain | head -30
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Insights: six bilingual articles, index cards, sitemap"
+          git push -f origin seo/articles
