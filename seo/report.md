@@ -1,11 +1,12 @@
 # Technical SEO audit
 
-Pages found: 121 - sitemap entries: 118 - sitemap has hreflang alternates: True
+Pages found: 122 - sitemap entries: 118 - sitemap has hreflang alternates: True
 
 ## In sitemap but no file (0)
 
-## Page missing from sitemap (2)
+## Page missing from sitemap (3)
 - https://nawar-it.github.io/ar/price-changes/
+- https://nawar-it.github.io/insights/shared-hosting-or-vps/
 - https://nawar-it.github.io/price-changes/
 
 ## Missing canonical (1)
@@ -58,7 +59,7 @@ Pages found: 121 - sitemap entries: 118 - sitemap has hreflang alternates: True
 - dedicated: {'WebPage': 1}
 - domains: {'WebPage': 1}
 - hosting: {'WebPage': 1, 'FAQPage': 1}
-- insights: {'Article': 6, 'CollectionPage': 1}
+- insights: {'Article': 7, 'CollectionPage': 1, 'BreadcrumbList': 1}
 - managed: {'Service': 2, 'FAQPage': 1}
 - managed-infrastructure: {'Service': 1}
 - managed-it-support: {'Service': 1}
@@ -150,6 +151,7 @@ Pages found: 121 - sitemap entries: 118 - sitemap has hreflang alternates: True
 | insights/index.html | en | 29 | 117 | y | 3 | CollectionPage | 1 |
 | insights/migration-breaks/index.html | en | 63 | 95 | y | 3 | Article | 1 |
 | insights/renewals/index.html | en | 51 | 133 | y | 3 | Article | 1 |
+| insights/shared-hosting-or-vps/index.html | en | 64 | 114 | y | 3 | Article,BreadcrumbList | 1 |
 | insights/snapshot/index.html | en | 47 | 116 | y | 3 | Article | 1 |
 | managed-infrastructure/index.html | en | 61 | 133 | y | 3 | Service | 1 |
 | managed-it-support/index.html | en | 57 | 117 | y | 3 | Service | 1 |
