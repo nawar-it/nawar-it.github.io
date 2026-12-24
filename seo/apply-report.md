@@ -1,56 +1,10 @@
 # SEO apply report
 
-Pages in sitemap: 118
+Pages in sitemap: 126
 
-## Changes (49)
-- meta: ar/about/index.html (title)
-- meta: ar/insights/five-weaknesses/index.html (title+description)
-- meta: ar/managed-infrastructure/index.html (description)
-- meta: ar/managed-it-support/index.html (description)
-- meta: ar/service/active-directory-domain-controller/index.html (description)
-- meta: ar/service/active-directory-group-policy/index.html (description)
-- meta: ar/service/additional-domain-controller/index.html (description)
-- meta: ar/service/cloudflare-dns-setup/index.html (description)
-- meta: ar/service/connect-domain-to-website/index.html (description)
-- meta: ar/service/domain-registration-dns/index.html (description)
-- meta: ar/service/email-dns-authentication/index.html (description)
-- meta: ar/service/freepbx-asterisk-setup/index.html (description)
-- meta: ar/service/linux-hosting-panel/index.html (description)
-- meta: ar/service/linux-vps-hardening/index.html (description)
-- meta: ar/service/mailcow-email-server/index.html (description)
-- meta: ar/service/new-linux-vps-setup/index.html (description)
-- meta: ar/service/nodejs-vps-deployment/index.html (description)
-- meta: ar/service/php-mysql-web-server/index.html (description)
-- meta: ar/service/php-nodejs-environment/index.html (description)
-- meta: ar/service/proxmox-backup-restore/index.html (description)
-- meta: ar/service/proxmox-network-storage/index.html (description)
-- meta: ar/service/proxmox-ve-install/index.html (description)
-- meta: ar/service/proxmox-vm-lxc/index.html (description)
-- meta: ar/service/server-health-check/index.html (description)
-- meta: ar/service/server-monitoring-installation/index.html (description)
-- meta: ar/service/website-server-deployment/index.html (description)
-- meta: ar/service/website-vps-migration/index.html (description)
-- meta: ar/service/whm-cpanel-setup/index.html (description)
-- meta: ar/service/windows-dns-dhcp/index.html (description)
-- meta: ar/service/windows-server-hardening/index.html (description)
-- meta: ar/service/windows-server-setup/index.html (description)
-- meta: ar/service/zoom-phone-setup/index.html (description)
-- meta: insights/five-weaknesses/index.html (title+description)
-- meta: managed-infrastructure/index.html (title+description)
-- meta: managed-it-support/index.html (description)
-- meta: service/active-directory-domain-controller/index.html (title)
-- meta: service/active-directory-group-policy/index.html (title)
-- meta: service/email-dns-authentication/index.html (title)
-- meta: service/new-linux-vps-setup/index.html (title)
-- meta: service/proxmox-network-storage/index.html (title)
-- meta: service/proxmox-ve-install/index.html (title)
-- meta: service/server-health-check/index.html (title)
-- meta: service/zoom-phone-setup/index.html (title)
-- meta: technology-partnerships/index.html (title+description)
+## Changes (3)
 - LocalBusiness added to index.html
-- organisation id unified on ar/index.html
 - LocalBusiness added to ar/index.html
-- sitemap: rewritten with 118 urls, hreflang alternates, fresh lastmod
-- robots.txt: rewritten
+- sitemap: rewritten with 126 urls, hreflang alternates, fresh lastmod
 
 ## Verification problems (0)
