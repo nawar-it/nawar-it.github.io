@@ -1,0 +1,65 @@
+name: px1
+on:
+  push:
+    paths:
+      - '.github/workflows/px1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buy buttons to the portal, prices exact
+        run: |
+          set -e
+          unzip -o -q px1.zip -d .
+          python3 - <<'CHK'
+          import json, os, re
+          from decimal import Decimal
+          def text(v):
+              d = Decimal(str(v))
+              if d == d.to_integral_value():
+                  return '{:,}'.format(int(d))
+              places = max(2, -d.normalize().as_tuple().exponent)
+              return '{:,.{p}f}'.format(d, p=places)
+          old = 0
+          new = 0
+          bad = []
+          for base, dirs, fs in os.walk('.'):
+              dirs[:] = [d for d in dirs if d != '.git']
+              for f in fs:
+                  if not f.endswith('.html'):
+                      continue
+                  p = os.path.join(base, f)
+                  h = open(p, encoding='utf-8').read()
+                  old += h.count('nawar-account.nwarictpro.workers.dev/request')
+                  new += h.count('nawar-admin.nwarictpro.workers.dev/my')
+                  for m in re.finditer(r'data-usd="([0-9.]+)"[^>]*>\$([0-9,]+(?:\.[0-9]+)?)', h):
+                      if m.group(2) != text(m.group(1)):
+                          bad.append((p, m.group(1), m.group(2)))
+          assert old == 0, 'old worker still linked %d times' % old
+          assert new >= 700, new
+          assert not bad, bad[:5]
+          js = open('assets/currency.js', encoding='utf-8').read()
+          assert 'toFixed(2)' in js and 'Math.round(n)' not in js.split('function pad')[1][:120]
+          ded = open('dedicated/index.html', encoding='utf-8').read()
+          assert '$74' not in ded and '$43.50' in ded and '$8,998.50' in ded
+          vps = open('vps/index.html', encoding='utf-8').read()
+          assert 'data-usd="11.55">$11.55' in vps
+          hos = open('hosting/index.html', encoding='utf-8').read()
+          assert 'data-usd="7.485">$7.485' in hos
+          assert 'v.js' in ded and 'beacon.min.js' in ded
+          print('portal links %d, exact figures everywhere, currency.js keeps decimals' % new)
+          CHK
+      - name: Commit
+        run: |
+          set -e
+          rm -f px1.zip
+          git rm -q --ignore-unmatch .github/workflows/px1.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Buy buttons point at the customer portal, and every price is the file's exact figure"
+          git push
