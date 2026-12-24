@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /go/
+Disallow: /preview/
+Disallow: /seo/
 
 Sitemap: https://nawar-it.github.io/sitemap.xml
