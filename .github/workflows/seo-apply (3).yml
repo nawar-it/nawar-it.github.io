@@ -1,0 +1,36 @@
+name: SEO apply
+on:
+  push:
+    paths:
+      - 'tools/seo/apply/**'
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: seo/pass-${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply the pass on a branch
+        run: |
+          set -e
+          git config user.name "seo-pass"
+          git config user.email "nwarictpro@gmail.com"
+          git checkout -B "$BRANCH"
+          if [ -f tools/seo/build_articles.py ]; then python3 tools/seo/build_articles.py; fi
+          python3 tools/seo/apply.py
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "SEO pass: content, sitemap, structured data, meta"
+          git push -f origin "$BRANCH"
+      - name: Open the pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr create --base main --head "$BRANCH" \
+            --title "SEO pass: articles, sitemap, structured data, meta" \
+            --body-file seo/apply-report.md
