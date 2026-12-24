@@ -48,5 +48,11 @@ for (const t of TARGETS) {
 }
 
 await browser.close();
+
+if (blocked > 0) {
+  console.log(`FAILED: ${blocked} vendor page(s) could not be read`);
+  process.exit(1);
+}
+console.log('all vendor pages read');
 // Never fail the job on a block: the rest of the sync still has to run.
 process.exit(0);

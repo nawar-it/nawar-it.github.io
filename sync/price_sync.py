@@ -379,6 +379,24 @@ def main():
     read_ok = False
 
     browser = load_browser_read()
+    if browser is None:
+        # The browser read is this job's input. Missing or older than CACHE_MAX_HOURS is a
+        # failure, not a quiet no-op: without it there is nothing to apply, and a green run
+        # that applied nothing is how the daily job went quiet before.
+        evidence = next((c for c in CACHE_PATHS if os.path.exists(c)), None)
+        why = 'missing' if evidence is None else 'older than %d hours' % CACHE_MAX_HOURS
+        now = datetime.now(timezone.utc).isoformat(timespec='seconds')
+        report.append('vendor read is %s: %s' % (why, evidence or CACHE_PATHS[0]))
+        report.append('refusing to run: the browser read must be committed fresh before the apply run')
+        with open(os.path.join(ROOT, 'sync', 'last-run.txt'), 'w') as f:
+            f.write(now + '\n')
+        with open(os.path.join(ROOT, 'sync', 'last-report.md'), 'w') as f:
+            f.write('# Price sync %s\n\n' % now)
+            f.write('\n'.join('- ' + r for r in report) + '\n\n## Changes\n\n- none\n')
+        print('\n'.join(report))
+        print('changes: none')
+        print('FAILED: no fresh browser read to apply')
+        return 3
     read_log = []
     if browser:
         plans, dedicated, read_log = from_browser_read(browser)

@@ -1,84 +1,84 @@
 {
- "read_at": "2026-12-23T12:49:05+00:00",
+ "read_at": "2026-12-24T04:58:57+00:00",
  "contabo": {
   "vps": [
    {
     "name": "Cloud VPS 4",
-    "previous": "\u20ac7.62",
-    "current": "\u20ac6.85",
-    "net": "\u20ac5.76",
+    "previous": "€7.62",
+    "current": "€6.85",
+    "net": "€5.76",
     "legal": "for the first 24 months"
    },
    {
     "name": "Cloud VPS 6",
-    "previous": "\u20ac9.88",
-    "current": "\u20ac8.40",
-    "net": "\u20ac7.06",
+    "previous": "€9.88",
+    "current": "€8.40",
+    "net": "€7.06",
     "legal": "for the first 24 months"
    },
    {
     "name": "Cloud VPS 8",
-    "previous": "\u20ac18.45",
-    "current": "\u20ac15.11",
-    "net": "\u20ac12.70",
+    "previous": "€18.45",
+    "current": "€15.11",
+    "net": "€12.70",
     "legal": "for the first 24 months"
    },
    {
     "name": "Cloud VPS 12",
-    "previous": "\u20ac32.13",
-    "current": "\u20ac25.70",
-    "net": "\u20ac21.60",
+    "previous": "€32.13",
+    "current": "€25.70",
+    "net": "€21.60",
     "legal": "for the first 24 months"
    },
    {
     "name": "Cloud VPS 16",
-    "previous": "\u20ac47.60",
-    "current": "\u20ac38.08",
-    "net": "\u20ac32.00",
+    "previous": "€47.60",
+    "current": "€38.08",
+    "net": "€32.00",
     "legal": "for the first 24 months"
    },
    {
     "name": "Cloud VPS 18",
-    "previous": "\u20ac61.88",
-    "current": "\u20ac46.41",
-    "net": "\u20ac39.00",
+    "previous": "€61.88",
+    "current": "€46.41",
+    "net": "€39.00",
     "legal": "for the first 24 months"
    }
   ],
   "storage": [
    {
     "name": "Storage VPS 10",
-    "previous": "\u20ac7.62",
-    "current": "\u20ac6.85",
-    "net": "\u20ac5.76",
+    "previous": "€7.62",
+    "current": "€6.85",
+    "net": "€5.76",
     "legal": "for the first 24 months"
    },
    {
     "name": "Storage VPS 20",
-    "previous": "\u20ac9.88",
-    "current": "\u20ac8.40",
-    "net": "\u20ac7.06",
+    "previous": "€9.88",
+    "current": "€8.40",
+    "net": "€7.06",
     "legal": "for the first 24 months"
    },
    {
     "name": "Storage VPS 30",
-    "previous": "\u20ac18.45",
-    "current": "\u20ac15.68",
-    "net": "\u20ac13.18",
+    "previous": "€18.45",
+    "current": "€15.68",
+    "net": "€13.18",
     "legal": "for the first 24 months"
    },
    {
     "name": "Storage VPS 40",
-    "previous": "\u20ac32.13",
-    "current": "\u20ac25.70",
-    "net": "\u20ac21.60",
+    "previous": "€32.13",
+    "current": "€25.70",
+    "net": "€21.60",
     "legal": "for the first 24 months"
    },
    {
     "name": "Storage VPS 50",
-    "previous": "\u20ac47.60",
-    "current": "\u20ac38.08",
-    "net": "\u20ac32.00",
+    "previous": "€47.60",
+    "current": "€38.08",
+    "net": "€32.00",
     "legal": "for the first 24 months"
    }
   ]
@@ -167,19 +167,19 @@
   {
    "name": "Server AMD Ryzen 5800X",
    "cores": 8,
-   "ram": "64GB DDR4",
-   "disk": "512GB NVMe",
-   "usd": 159.0,
+   "ram": "128GB DDR4",
+   "disk": "1TB NVMe",
+   "usd": 219.0,
    "stock": [],
    "pre_order": false,
    "url": "https://www.reliablesite.net/dedicated-servers/"
   },
   {
-   "name": "Server AMD Ryzen 5800X",
+   "name": "Server AMD Ryzen 8700G",
    "cores": 8,
-   "ram": "128GB DDR4",
-   "disk": "1TB NVMe",
-   "usd": 219.0,
+   "ram": "128GB DDR5",
+   "disk": "2x1TB NVMe",
+   "usd": 279.0,
    "stock": [],
    "pre_order": false,
    "url": "https://www.reliablesite.net/dedicated-servers/"
@@ -210,6 +210,16 @@
    "ram": "128GB DDR4",
    "disk": "2TB NVMe",
    "usd": 259.0,
+   "stock": [],
+   "pre_order": false,
+   "url": "https://www.reliablesite.net/dedicated-servers/"
+  },
+  {
+   "name": "Server AMD Ryzen 7900",
+   "cores": 12,
+   "ram": "192GB DDR5",
+   "disk": "2x4TB NVMe",
+   "usd": 399.0,
    "stock": [],
    "pre_order": false,
    "url": "https://www.reliablesite.net/dedicated-servers/"
@@ -255,11 +265,11 @@
    "url": "https://www.reliablesite.net/dedicated-servers/"
   },
   {
-   "name": "Server AMD Ryzen 5950X",
+   "name": "Server AMD Ryzen 7950X",
    "cores": 16,
-   "ram": "128GB DDR4",
-   "disk": "2TB NVMe",
-   "usd": 289.0,
+   "ram": "128GB DDR5",
+   "disk": "2x2TB NVMe",
+   "usd": 399.0,
    "stock": [],
    "pre_order": false,
    "url": "https://www.reliablesite.net/dedicated-servers/"
