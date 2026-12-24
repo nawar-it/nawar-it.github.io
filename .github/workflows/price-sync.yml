@@ -6,7 +6,7 @@ name: Price sync
 
 on:
   schedule:
-    - cron: '17 3 * * *'      # daily, 03:17 UTC (05:17 Cairo)
+    - cron: '45 4 * * *'      # daily, 04:45 UTC (06:45 Cairo), after the 05:40 Cairo browser read
   workflow_dispatch:           # and on demand from the Actions tab
 
 permissions:
@@ -46,7 +46,12 @@ jobs:
           git config user.name "price-sync"
           git config user.email "nwarictpro@gmail.com"
           git add -A
-          git commit -m "Price sync: vendor prices with the 50 percent margin applied"
+          if git diff --cached --quiet -- data/prices.json; then
+            msg="Price sync: no price change, run report only"
+          else
+            msg="Price sync: vendor prices with the 50 percent margin applied"
+          fi
+          git commit -m "$msg"
           git push
 
       - name: Keep the run report
