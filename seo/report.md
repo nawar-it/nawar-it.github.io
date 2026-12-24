@@ -1,18 +1,10 @@
 # Technical SEO audit
 
-Pages found: 127 - sitemap entries: 118 - sitemap has hreflang alternates: True
+Pages found: 127 - sitemap entries: 126 - sitemap has hreflang alternates: True
 
 ## In sitemap but no file (0)
 
-## Page missing from sitemap (8)
-- https://nawar-it.github.io/ar/insights/email-lands-in-spam/
-- https://nawar-it.github.io/ar/insights/proxmox-two-servers/
-- https://nawar-it.github.io/ar/insights/shared-hosting-or-vps/
-- https://nawar-it.github.io/ar/price-changes/
-- https://nawar-it.github.io/insights/email-lands-in-spam/
-- https://nawar-it.github.io/insights/proxmox-two-servers/
-- https://nawar-it.github.io/insights/shared-hosting-or-vps/
-- https://nawar-it.github.io/price-changes/
+## Page missing from sitemap (0)
 
 ## Missing canonical (1)
 - https://nawar-it.github.io/404.html
