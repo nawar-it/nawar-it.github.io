@@ -576,6 +576,22 @@ def main():
     path = os.path.join(ROOT, 'data', 'prices.json')
     if os.path.exists(path):
         old = json.load(open(path)).get('plans', {})
+    # ---- a move of more than this is treated as a parse error, not a repricing ----
+    # A page that changes layout, a currency switch or a misread figure must never sell a
+    # server at a quarter of its cost. The old price is kept and the plan is named in the
+    # report so a person can look at it.
+    MAX_MOVE = 0.30
+    held_for_review = []
+    for code, row in sorted(prices['plans'].items()):
+        was = old.get(code, {}).get('price')
+        now = row.get('price')
+        if was and now and abs(now - was) / was > MAX_MOVE:
+            row['price'] = was
+            held_for_review.append('%s: held at $%.2f - the read said $%.2f, a %.0f%% move'
+                                   % (code, was, now, abs(now - was) / was * 100))
+    for line in held_for_review:
+        report.append(line)
+
     changes = []
     first = not old
     for code, row in sorted(prices['plans'].items()):
@@ -612,6 +628,31 @@ def main():
     if os.path.exists(path):
         old_body = json.load(open(path))
         same = json.dumps(old_body, sort_keys=True) == json.dumps(body, sort_keys=True)
+    # ---- the change log: every move, with its date and its before and after ----
+    log_path = os.path.join(ROOT, 'data', 'price-changes.json')
+    try:
+        log = json.load(open(log_path))
+        if not isinstance(log, list):
+            log = []
+    except Exception:
+        log = []
+    stamp_now = prices.get('generated_at') or datetime.now(timezone.utc).isoformat(timespec='seconds')
+    for code, row in sorted(prices['plans'].items()):
+        was = old.get(code, {}).get('price')
+        now = row.get('price')
+        if was == now:
+            continue
+        if now is None:
+            action = 'unavailable'
+        elif was is None:
+            action = 'added'
+        else:
+            action = 'price'
+        log.append({'at': stamp_now, 'plan': code, 'action': action,
+                    'before': was, 'after': now, 'vendor': row.get('vendor')})
+    if log:
+        json.dump(log[-500:], open(log_path, 'w'), indent=1, ensure_ascii=False)
+
     if same:
         print('nothing to write: prices identical to the file on disk')
     else:
