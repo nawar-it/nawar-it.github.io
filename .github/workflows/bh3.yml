@@ -1,0 +1,46 @@
+name: bh3
+on:
+  push:
+    paths:
+      - '.github/workflows/bh3.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Source C as a config entry
+        run: |
+          set -e
+          unzip -o -q bh3.zip -d .
+          python3 - <<'CHK'
+          import json, sys
+          sys.path.insert(0, 'sync')
+          import price_sync as ps
+          cfgs = ps.all_vendor_configs()
+          assert set(cfgs) == {'source-a', 'source-b', 'source-c'}, cfgs.keys()
+          bh = cfgs['source-c']
+          assert bh['shape'] == 'own_plans' and bh['enabled'] is False
+          assert bh['code_map']['Starter'] == 'hosting-starter'
+          assert len(ps.DEDICATED_MAP) == 4 and ps.AUTO_ADD is False
+          read = json.load(open('sync/vendor-read.json', encoding='utf-8'))
+          assert set(read) >= {'read_at', 'source-a', 'source-b', 'source-c'}
+          lines = ps.check_own_vendor(bh, read['source-c'])
+          assert len(lines) == 3, lines
+          for l in lines:
+              assert 'differs' not in l, l
+          print('\n'.join(lines))
+          CHK
+          python3 sync/price_sync.py --dry-run | tail -3
+      - name: Commit
+        run: |
+          set -e
+          rm -f bh3.zip
+          git rm -q --ignore-unmatch .github/workflows/bh3.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Source C joins as a config entry, mapped to the hosting plans we already sell"
+          git push
