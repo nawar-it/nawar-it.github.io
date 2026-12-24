@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://nawar-it.github.io/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/"/>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/about/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/about/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/about/"/>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/"/>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/contact/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/contact/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/contact/"/>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/dedicated/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/dedicated/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/dedicated/"/>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/domains/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/domains/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/domains/"/>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/hosting/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/hosting/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/hosting/"/>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/insights/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/"/>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/managed-infrastructure/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/managed-infrastructure/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/managed-infrastructure/"/>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/managed-it-support/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/managed-it-support/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/managed-it-support/"/>
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/managed/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/managed/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/managed/"/>
@@ -90,15 +90,23 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/our-stack/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/our-stack/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/our-stack/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/our-stack/"/>
   </url>
   <url>
+    <loc>https://nawar-it.github.io/price-changes/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/price-changes/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/price-changes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/price-changes/"/>
+  </url>
+  <url>
     <loc>https://nawar-it.github.io/privacy/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/privacy/"/>
@@ -106,7 +114,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/services/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/services/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/services/"/>
@@ -114,7 +122,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/shared/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/shared/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/shared/"/>
@@ -122,7 +130,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/software-licenses/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/software-licenses/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/software-licenses/"/>
@@ -130,7 +138,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/technology-partnerships/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/technology-partnerships/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/technology-partnerships/"/>
@@ -138,7 +146,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/terms/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/terms/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/terms/"/>
@@ -146,7 +154,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/vps/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/vps/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/vps/"/>
@@ -154,7 +162,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/about/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/about/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/about/"/>
@@ -162,7 +170,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/contact/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/contact/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/contact/"/>
@@ -170,7 +178,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/dedicated/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/dedicated/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/dedicated/"/>
@@ -178,7 +186,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/domains/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/domains/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/domains/"/>
@@ -186,7 +194,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/hosting/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/hosting/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/hosting/"/>
@@ -194,7 +202,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/insights/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/"/>
@@ -202,7 +210,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/managed-infrastructure/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/managed-infrastructure/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/managed-infrastructure/"/>
@@ -210,7 +218,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/managed-it-support/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/managed-it-support/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/managed-it-support/"/>
@@ -218,7 +226,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/managed/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/managed/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/managed/"/>
@@ -226,15 +234,23 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/our-stack/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/our-stack/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/our-stack/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/our-stack/"/>
   </url>
   <url>
+    <loc>https://nawar-it.github.io/ar/price-changes/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/price-changes/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/price-changes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/price-changes/"/>
+  </url>
+  <url>
     <loc>https://nawar-it.github.io/ar/privacy/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/privacy/"/>
@@ -242,7 +258,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/services/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/services/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/services/"/>
@@ -250,7 +266,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/shared/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/shared/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/shared/"/>
@@ -258,7 +274,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/software-licenses/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/software-licenses/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/software-licenses/"/>
@@ -266,7 +282,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/technology-partnerships/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/technology-partnerships/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/technology-partnerships/"/>
@@ -274,7 +290,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/terms/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/terms/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/terms/"/>
@@ -282,7 +298,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/vps/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/vps/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/vps/"/>
@@ -290,7 +306,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/insights/backup-test/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/backup-test/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/backup-test/"/>
@@ -298,15 +314,23 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/insights/documentation/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/documentation/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/documentation/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/documentation/"/>
   </url>
   <url>
+    <loc>https://nawar-it.github.io/insights/email-lands-in-spam/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/email-lands-in-spam/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/email-lands-in-spam/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/email-lands-in-spam/"/>
+  </url>
+  <url>
     <loc>https://nawar-it.github.io/insights/five-weaknesses/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/five-weaknesses/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/five-weaknesses/"/>
@@ -314,23 +338,39 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/insights/migration-breaks/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/migration-breaks/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/migration-breaks/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/migration-breaks/"/>
   </url>
   <url>
+    <loc>https://nawar-it.github.io/insights/proxmox-two-servers/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/proxmox-two-servers/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/proxmox-two-servers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/proxmox-two-servers/"/>
+  </url>
+  <url>
     <loc>https://nawar-it.github.io/insights/renewals/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/renewals/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/renewals/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/renewals/"/>
   </url>
   <url>
+    <loc>https://nawar-it.github.io/insights/shared-hosting-or-vps/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/shared-hosting-or-vps/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/shared-hosting-or-vps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/shared-hosting-or-vps/"/>
+  </url>
+  <url>
     <loc>https://nawar-it.github.io/insights/snapshot/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/snapshot/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/snapshot/"/>
@@ -338,7 +378,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/active-directory-domain-controller/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/active-directory-domain-controller/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/active-directory-domain-controller/"/>
@@ -346,7 +386,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/active-directory-group-policy/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/active-directory-group-policy/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/active-directory-group-policy/"/>
@@ -354,7 +394,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/additional-domain-controller/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/additional-domain-controller/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/additional-domain-controller/"/>
@@ -362,7 +402,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/cloudflare-dns-setup/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/cloudflare-dns-setup/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/cloudflare-dns-setup/"/>
@@ -370,7 +410,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/connect-domain-to-website/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/connect-domain-to-website/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/connect-domain-to-website/"/>
@@ -378,7 +418,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/domain-registration-dns/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/domain-registration-dns/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/domain-registration-dns/"/>
@@ -386,7 +426,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/email-dns-authentication/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/email-dns-authentication/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/email-dns-authentication/"/>
@@ -394,7 +434,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/freepbx-asterisk-setup/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/freepbx-asterisk-setup/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/freepbx-asterisk-setup/"/>
@@ -402,7 +442,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/linux-hosting-panel/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/linux-hosting-panel/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/linux-hosting-panel/"/>
@@ -410,7 +450,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/linux-vps-hardening/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/linux-vps-hardening/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/linux-vps-hardening/"/>
@@ -418,7 +458,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/mailcow-email-server/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/mailcow-email-server/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/mailcow-email-server/"/>
@@ -426,7 +466,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/new-linux-vps-setup/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/new-linux-vps-setup/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/new-linux-vps-setup/"/>
@@ -434,7 +474,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/nodejs-vps-deployment/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/nodejs-vps-deployment/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/nodejs-vps-deployment/"/>
@@ -442,7 +482,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/php-mysql-web-server/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/php-mysql-web-server/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/php-mysql-web-server/"/>
@@ -450,7 +490,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/php-nodejs-environment/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/php-nodejs-environment/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/php-nodejs-environment/"/>
@@ -458,7 +498,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/proxmox-backup-restore/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/proxmox-backup-restore/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/proxmox-backup-restore/"/>
@@ -466,7 +506,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/proxmox-network-storage/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/proxmox-network-storage/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/proxmox-network-storage/"/>
@@ -474,7 +514,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/proxmox-ve-install/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/proxmox-ve-install/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/proxmox-ve-install/"/>
@@ -482,7 +522,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/proxmox-vm-lxc/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/proxmox-vm-lxc/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/proxmox-vm-lxc/"/>
@@ -490,7 +530,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/server-health-check/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/server-health-check/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/server-health-check/"/>
@@ -498,7 +538,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/server-monitoring-installation/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/server-monitoring-installation/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/server-monitoring-installation/"/>
@@ -506,7 +546,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/website-server-deployment/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/website-server-deployment/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/website-server-deployment/"/>
@@ -514,7 +554,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/website-vps-migration/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/website-vps-migration/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/website-vps-migration/"/>
@@ -522,7 +562,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/whm-cpanel-setup/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/whm-cpanel-setup/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/whm-cpanel-setup/"/>
@@ -530,7 +570,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/windows-dns-dhcp/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/windows-dns-dhcp/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/windows-dns-dhcp/"/>
@@ -538,7 +578,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/windows-server-hardening/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/windows-server-hardening/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/windows-server-hardening/"/>
@@ -546,7 +586,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/windows-server-setup/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/windows-server-setup/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/windows-server-setup/"/>
@@ -554,7 +594,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/service/zoom-phone-setup/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/zoom-phone-setup/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/zoom-phone-setup/"/>
@@ -562,7 +602,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/software-licenses/adobe/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/software-licenses/adobe/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/software-licenses/adobe/"/>
@@ -570,7 +610,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/software-licenses/business/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/software-licenses/business/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/software-licenses/business/"/>
@@ -578,7 +618,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/software-licenses/engineering/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/software-licenses/engineering/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/software-licenses/engineering/"/>
@@ -586,7 +626,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/software-licenses/monitoring/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/software-licenses/monitoring/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/software-licenses/monitoring/"/>
@@ -594,7 +634,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/software-licenses/office/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/software-licenses/office/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/software-licenses/office/"/>
@@ -602,7 +642,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/software-licenses/security/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/software-licenses/security/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/software-licenses/security/"/>
@@ -610,7 +650,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/software-licenses/windows/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/software-licenses/windows/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/software-licenses/windows/"/>
@@ -618,7 +658,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/insights/backup-test/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/backup-test/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/backup-test/"/>
@@ -626,15 +666,23 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/insights/documentation/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/documentation/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/documentation/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/documentation/"/>
   </url>
   <url>
+    <loc>https://nawar-it.github.io/ar/insights/email-lands-in-spam/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/email-lands-in-spam/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/email-lands-in-spam/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/email-lands-in-spam/"/>
+  </url>
+  <url>
     <loc>https://nawar-it.github.io/ar/insights/five-weaknesses/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/five-weaknesses/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/five-weaknesses/"/>
@@ -642,23 +690,39 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/insights/migration-breaks/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/migration-breaks/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/migration-breaks/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/migration-breaks/"/>
   </url>
   <url>
+    <loc>https://nawar-it.github.io/ar/insights/proxmox-two-servers/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/proxmox-two-servers/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/proxmox-two-servers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/proxmox-two-servers/"/>
+  </url>
+  <url>
     <loc>https://nawar-it.github.io/ar/insights/renewals/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/renewals/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/renewals/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/renewals/"/>
   </url>
   <url>
+    <loc>https://nawar-it.github.io/ar/insights/shared-hosting-or-vps/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/shared-hosting-or-vps/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/shared-hosting-or-vps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/shared-hosting-or-vps/"/>
+  </url>
+  <url>
     <loc>https://nawar-it.github.io/ar/insights/snapshot/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/snapshot/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/snapshot/"/>
@@ -666,7 +730,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/active-directory-domain-controller/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/active-directory-domain-controller/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/active-directory-domain-controller/"/>
@@ -674,7 +738,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/active-directory-group-policy/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/active-directory-group-policy/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/active-directory-group-policy/"/>
@@ -682,7 +746,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/additional-domain-controller/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/additional-domain-controller/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/additional-domain-controller/"/>
@@ -690,7 +754,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/cloudflare-dns-setup/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/cloudflare-dns-setup/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/cloudflare-dns-setup/"/>
@@ -698,7 +762,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/connect-domain-to-website/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/connect-domain-to-website/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/connect-domain-to-website/"/>
@@ -706,7 +770,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/domain-registration-dns/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/domain-registration-dns/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/domain-registration-dns/"/>
@@ -714,7 +778,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/email-dns-authentication/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/email-dns-authentication/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/email-dns-authentication/"/>
@@ -722,7 +786,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/freepbx-asterisk-setup/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/freepbx-asterisk-setup/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/freepbx-asterisk-setup/"/>
@@ -730,7 +794,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/linux-hosting-panel/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/linux-hosting-panel/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/linux-hosting-panel/"/>
@@ -738,7 +802,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/linux-vps-hardening/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/linux-vps-hardening/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/linux-vps-hardening/"/>
@@ -746,7 +810,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/mailcow-email-server/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/mailcow-email-server/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/mailcow-email-server/"/>
@@ -754,7 +818,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/new-linux-vps-setup/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/new-linux-vps-setup/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/new-linux-vps-setup/"/>
@@ -762,7 +826,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/nodejs-vps-deployment/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/nodejs-vps-deployment/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/nodejs-vps-deployment/"/>
@@ -770,7 +834,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/php-mysql-web-server/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/php-mysql-web-server/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/php-mysql-web-server/"/>
@@ -778,7 +842,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/php-nodejs-environment/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/php-nodejs-environment/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/php-nodejs-environment/"/>
@@ -786,7 +850,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/proxmox-backup-restore/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/proxmox-backup-restore/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/proxmox-backup-restore/"/>
@@ -794,7 +858,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/proxmox-network-storage/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/proxmox-network-storage/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/proxmox-network-storage/"/>
@@ -802,7 +866,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/proxmox-ve-install/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/proxmox-ve-install/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/proxmox-ve-install/"/>
@@ -810,7 +874,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/proxmox-vm-lxc/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/proxmox-vm-lxc/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/proxmox-vm-lxc/"/>
@@ -818,7 +882,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/server-health-check/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/server-health-check/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/server-health-check/"/>
@@ -826,7 +890,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/server-monitoring-installation/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/server-monitoring-installation/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/server-monitoring-installation/"/>
@@ -834,7 +898,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/website-server-deployment/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/website-server-deployment/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/website-server-deployment/"/>
@@ -842,7 +906,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/website-vps-migration/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/website-vps-migration/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/website-vps-migration/"/>
@@ -850,7 +914,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/whm-cpanel-setup/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/whm-cpanel-setup/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/whm-cpanel-setup/"/>
@@ -858,7 +922,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/windows-dns-dhcp/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/windows-dns-dhcp/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/windows-dns-dhcp/"/>
@@ -866,7 +930,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/windows-server-hardening/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/windows-server-hardening/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/windows-server-hardening/"/>
@@ -874,7 +938,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/windows-server-setup/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/windows-server-setup/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/windows-server-setup/"/>
@@ -882,7 +946,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/service/zoom-phone-setup/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/service/zoom-phone-setup/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/service/zoom-phone-setup/"/>
@@ -890,7 +954,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/software-licenses/adobe/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/software-licenses/adobe/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/software-licenses/adobe/"/>
@@ -898,7 +962,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/software-licenses/business/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/software-licenses/business/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/software-licenses/business/"/>
@@ -906,7 +970,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/software-licenses/engineering/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/software-licenses/engineering/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/software-licenses/engineering/"/>
@@ -914,7 +978,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/software-licenses/monitoring/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/software-licenses/monitoring/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/software-licenses/monitoring/"/>
@@ -922,7 +986,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/software-licenses/office/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/software-licenses/office/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/software-licenses/office/"/>
@@ -930,7 +994,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/software-licenses/security/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/software-licenses/security/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/software-licenses/security/"/>
@@ -938,7 +1002,7 @@
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/software-licenses/windows/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/software-licenses/windows/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/software-licenses/windows/"/>
