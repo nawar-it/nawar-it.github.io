@@ -67,11 +67,19 @@ def bullets(row, lang='en'):
     ram = row.get('ram') or ''
     disk = row.get('disk') or ''
     if lang == 'ar':
+        ram_ar = re.sub(r'(\d+)\s*(GB|TB)', lambda m: '%s %s' % (ar_num(m.group(1)), UNIT_AR[m.group(2)]), ram)
+        disk_ar = re.sub(r'(\d+)\s*(GB|TB)', lambda m: '%s %s' % (ar_num(m.group(1)), UNIT_AR[m.group(2)]), _units(disk))
+        # A Latin model name inside an Arabic line is what breaks the first bullet: the
+        # name and the clock fight for the same end of the line and the comma glues itself
+        # to the wrong side. Give the name its own line and the clock its own line.
+        if model and re.match(r'[A-Za-z]', model):
+            out = [model]
+            if cores and ghz:
+                out.append('%s × %s جيجاهرتز%s' % (ar_num(cores), ar_num(ghz), '+' if plus else ''))
+            return out + [ram_ar, disk_ar, 'عتاد كامل بلا مشاركة']
         head = model
         if cores and ghz:
             head = '%s، %s × %s جيجاهرتز%s' % (model, ar_num(cores), ar_num(ghz), '+' if plus else '')
-        ram_ar = re.sub(r'(\d+)\s*(GB|TB)', lambda m: '%s %s' % (ar_num(m.group(1)), UNIT_AR[m.group(2)]), ram)
-        disk_ar = re.sub(r'(\d+)\s*(GB|TB)', lambda m: '%s %s' % (ar_num(m.group(1)), UNIT_AR[m.group(2)]), _units(disk))
         return [head, ram_ar, disk_ar, 'عتاد كامل بلا مشاركة']
     head = model
     if cores and ghz:
