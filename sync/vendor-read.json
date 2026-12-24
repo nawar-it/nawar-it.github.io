@@ -1,5 +1,5 @@
 {
- "read_at": "2026-12-24T04:58:57+00:00",
+ "read_at": "2026-12-24T18:47:05+00:00",
  "contabo": {
   "vps": [
    {
@@ -157,6 +157,16 @@
   {
    "name": "Server AMD Ryzen 3700X",
    "cores": 8,
+   "ram": "64GB DDR4",
+   "disk": "2x512GB NVMe",
+   "usd": 159.0,
+   "stock": [],
+   "pre_order": false,
+   "url": "https://www.reliablesite.net/dedicated-servers/"
+  },
+  {
+   "name": "Server AMD Ryzen 3700X",
+   "cores": 8,
    "ram": "128GB DDR4",
    "disk": "2x1TB NVMe",
    "usd": 209.0,
@@ -170,6 +180,16 @@
    "ram": "128GB DDR4",
    "disk": "1TB NVMe",
    "usd": 219.0,
+   "stock": [],
+   "pre_order": false,
+   "url": "https://www.reliablesite.net/dedicated-servers/"
+  },
+  {
+   "name": "Server AMD Ryzen 7700",
+   "cores": 8,
+   "ram": "128GB DDR5",
+   "disk": "2x1TB NVMe",
+   "usd": 279.0,
    "stock": [],
    "pre_order": false,
    "url": "https://www.reliablesite.net/dedicated-servers/"
@@ -265,11 +285,11 @@
    "url": "https://www.reliablesite.net/dedicated-servers/"
   },
   {
-   "name": "Server AMD Ryzen 7950X",
+   "name": "Server AMD Ryzen 9950X",
    "cores": 16,
-   "ram": "128GB DDR5",
-   "disk": "2x2TB NVMe",
-   "usd": 399.0,
+   "ram": "192GB DDR5",
+   "disk": "2x4TB NVMe",
+   "usd": 649.0,
    "stock": [],
    "pre_order": false,
    "url": "https://www.reliablesite.net/dedicated-servers/"

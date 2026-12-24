@@ -1,4 +1,4 @@
-# Vendor read 2026-12-23T12:49:05+00:00
+# Vendor read 2026-12-24T18:47:05+00:00
 
 Per plan: the figures the page showed, which one was taken, and the VAT factor used.
 
@@ -20,17 +20,20 @@ Per plan: the figures the page showed, which one was taken, and the VAT factor u
 - reliablesite Server Intel Special 64GB: $119.00 - read from the row
 - reliablesite Server AMD Ryzen 5600X: $149.00 - read from the row
 - reliablesite Server Intel Special 6 Core: $199.00 - read from the row
+- reliablesite Server AMD Ryzen 3700X: $159.00 - read from the row
 - reliablesite Server AMD Ryzen 3700X: $209.00 - read from the row
-- reliablesite Server AMD Ryzen 5800X: $159.00 - read from the row
 - reliablesite Server AMD Ryzen 5800X: $219.00 - read from the row
+- reliablesite Server AMD Ryzen 7700: $279.00 - read from the row
+- reliablesite Server AMD Ryzen 8700G: $279.00 - read from the row
 - reliablesite Server HDD Storage 80TB: $349.00 - read from the row
 - reliablesite Server Intel Core i7 9700K: $139.00 - read from the row
 - reliablesite Server AMD Ryzen 5900X: $259.00 - read from the row
+- reliablesite Server AMD Ryzen 7900: $399.00 - read from the row
 - reliablesite Server nVidia A10 GPU: $899.00 - read from the row
 - reliablesite Server AMD Epyc 4545P: $249.00 - read from the row
 - reliablesite Server AMD Epyc 4545P: $399.00 - read from the row
 - reliablesite Server AMD Epyc 4545P: $649.00 - read from the row
-- reliablesite Server AMD Ryzen 5950X: $289.00 - read from the row
+- reliablesite Server AMD Ryzen 9950X: $649.00 - read from the row
 - reliablesite Server AMD Ryzen 9950X: $699.00 - read from the row
 - reliablesite Server Intel Special 256GB: $249.00 - read from the row
 - reliablesite Server Intel Core i9 14900K: $499.00 - read from the row
