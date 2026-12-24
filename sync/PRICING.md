@@ -26,7 +26,28 @@ vendor resale, so there is nothing to derive them from. They live in the engine'
 `sync/price_sync.py`, and they are the one place a number is chosen rather than derived. That is
 deliberate and it is not a defect.
 
+## The four dedicated rows we sell, and the vendor row behind each
+
+This is the only mapping between a vendor's row name and one of our plan codes. Anything that
+prints a figure for ND 1 to ND 4 should read the pair from here or from `data/prices.json`, never
+match vendor rows by name: the Ryzen rows in particular (3700X, 5600X, 5800X, 5950X) are four
+different servers at four different prices, and pairing one row's price with another row's cost
+invents a loss that does not exist.
+
+| Plan | Vendor row on reliablesite.net | Cost (USD) | Our price (USD) |
+|---|---|---|---|
+| ND 1 | Server Intel Special | 59.00 | 88.50 |
+| ND 2 | Server Intel Special 64GB | 119.00 | 178.50 |
+| ND 3 | Server Intel Core i7 9700K | 139.00 | 208.50 |
+| ND 4 | Server AMD Ryzen 3700X | 209.00 | 313.50 |
+
+These four are the rows we sell. The costs and prices above are the last values the engine wrote;
+`data/prices.json` is the live source and every other dedicated row on the vendor's page is
+informational only, with no plan code behind it.
+
 ## Schedule
 
-`.github/workflows/price-sync.yml` runs daily at 03:17 UTC (05:17 Cairo): browser fetch, then the
-engine, then a commit when a number moved. Each run writes `sync/last-report.md`.
+`.github/workflows/price-sync.yml` runs daily at 04:45 UTC (06:45 Cairo), after the morning browser
+read has been committed: browser fetch, then the engine, then a commit. A read that could not get
+through fails the run, and the engine refuses to run on a read that is missing or older than 36
+hours. Each run writes `sync/last-report.md`.
