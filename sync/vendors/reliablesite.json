@@ -1,0 +1,21 @@
+{
+  "name": "reliablesite",
+  "display": "ReliableSite",
+  "currency": "USD",
+  "margin": 1.5,
+  "pages": [
+    {
+      "kind": "dedicated",
+      "url": "https://www.reliablesite.net/dedicated-servers/",
+      "plan_prefix": "ND ",
+      "code_from_name": "mapped",
+      "mapping_file": "sync/price_sync.py",
+      "mapping_symbol": "DEDICATED_MAP"
+    }
+  ],
+  "extract_js": "const rows=[...document.querySelectorAll('tr')].map(tr=>[...tr.querySelectorAll('td')].map(td=>(td.innerText||'').replace(/\\s+/g,' ').trim())).filter(r=>r.length>=5&&/\\$/.test(r.join(' ')));return JSON.stringify(rows.map(r=>({name:r[0],cpu:r[1],ram:r[2],disk:r[3],price:r[5]||r[4]})));",
+  "specs_js": "return 'specs are in the row itself: cpu, ram, disk';",
+  "read_notes": "Rows arrive in stages. Read, wait, read again until the count is the same twice in a row before trusting it.",
+  "notes": "Only the four rows in DEDICATED_MAP are sold as plans. The rest of the table is informational, and the read keeps every row so the list on /dedicated/ mirrors the vendor.",
+  "shape": "table_rows"
+}

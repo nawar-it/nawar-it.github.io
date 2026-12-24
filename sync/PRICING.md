@@ -51,3 +51,30 @@ informational only, with no plan code behind it.
 read has been committed: browser fetch, then the engine, then a commit. A read that could not get
 through fails the run, and the engine refuses to run on a read that is missing or older than 36
 hours. Each run writes `sync/last-report.md`.
+
+## Adding a supplier: one file, no engine change
+
+A supplier lives in `sync/vendors/<name>.json`. Nothing in `sync/price_sync.py` knows the name of
+a vendor; it knows the shape of a read.
+
+| field | what it holds |
+|---|---|
+| `name`, `display` | the key used on the command line, and the name a person sees |
+| `currency`, `margin` | what the vendor quotes in, and the multiplier we sell at (1.5 = 50 percent) |
+| `shape` | `plan_cards` for a page of priced cards, `table_rows` for a table of servers |
+| `pages[]` | one entry per page: `url`, `kind`, and the `plan_prefix` our codes use |
+| `extract_js` | the JS that pulls name, price and specs out of that page in a real browser |
+| `specs_js` | the JS for the spec fields, when they are not already in the price read |
+
+To add a vendor:
+
+1. Write the file. Copy the closest existing one and change the URLs, the prefix and the JS.
+2. Read the page in a browser and run `extract_js` there; save the JSON it returns.
+3. `python3 sync/vendors.py merge <name> <kind> result.json` folds it into `sync/vendor-read.json`.
+4. `python3 sync/price_sync.py --dry-run` shows what would change.
+
+`python3 sync/vendors.py list` shows every configured supplier, its pages and its margin;
+`python3 sync/vendors.py js <name> <kind>` prints the JS to run for that page.
+
+The reading stays in a real browser on purpose: Contabo and ReliableSite both refuse GitHub's
+runners, and a read that is blocked has to fail loudly rather than quietly publish nothing.
