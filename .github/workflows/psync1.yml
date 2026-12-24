@@ -1,0 +1,45 @@
+name: psync1
+on:
+  push:
+    paths:
+      - '.github/workflows/psync1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Land the fresh read and the failure guards
+        run: |
+          set -e
+          unzip -o -q psync1.zip -d .
+          python3 - <<'CHK'
+          import json, datetime
+          d=json.load(open('sync/vendor-read.json'))
+          when=datetime.datetime.fromisoformat(d['read_at'].replace('Z','+00:00'))
+          age=(datetime.datetime.now(datetime.timezone.utc)-when).total_seconds()/3600
+          assert age < 2, 'read is not fresh: %.1f hours' % age
+          assert len(d['reliablesite']) >= 20, 'reliablesite rows missing'
+          assert 'process.exit(1)' in open('sync/fetch_vendors.mjs').read(), 'blocked read must fail'
+          src=open('sync/price_sync.py').read()
+          assert 'no fresh browser read to apply' in src, 'stale evidence guard missing'
+          assert "cron: '45 4 * * *'" in open('.github/workflows/price-sync.yml').read(), 'cron not moved'
+          print('read is %.1f hours old, guards in place' % age)
+          CHK
+      - name: Commit the read
+        run: |
+          set -e
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add sync/vendor-read.json
+          git commit -m "Vendor read: this morning's browser read, committed as the apply run's input"
+      - name: Commit the guards
+        run: |
+          set -e
+          rm -f psync1.zip
+          git rm -q --ignore-unmatch .github/workflows/psync1.yml
+          git add -A
+          git commit -m "Price sync: a blocked read fails the run, missing or stale evidence refuses to run, and the apply runs after the morning read"
+          git push
