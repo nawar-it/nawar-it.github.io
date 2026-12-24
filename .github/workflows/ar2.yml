@@ -1,0 +1,50 @@
+name: ar2
+on:
+  push:
+    paths:
+      - '.github/workflows/ar2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Arabic card bullets without the Latin-name wrap
+        run: |
+          set -e
+          unzip -o -q ar2.zip -d .
+          python3 - <<'CHK'
+          import re, sys
+          sys.path.insert(0, 'sync')
+          import cards
+          h = open('ar/dedicated/index.html', encoding='utf-8').read()
+          assert len(re.findall(r'<article class="site-plan-card"', h)) == 4
+          assert h.count('Intel Core i7-9700K</span>') == 1, 'model bullet not split'
+          assert h.count('AMD Ryzen 7 3700X</span>') == 1, 'model bullet not split'
+          assert '\u0668 \u00d7 \u0663.\u0666 \u062c\u064a\u062c\u0627\u0647\u0631\u062a\u0632</span>' in h
+          row = {'name': 'Server AMD Ryzen 7700', 'ram': '128GB DDR5', 'disk': '2x1TB NVMe',
+                 'cores': 8, 'cpu': '8 x 3.80 GHz'}
+          b = cards.bullets(row, 'ar')
+          assert b[0] == 'AMD Ryzen 7700' and b[1].startswith('\u0668 \u00d7'), b
+          assert len(b) == 5, b
+          en = cards.bullets(row, 'en')
+          assert en[0] == 'AMD Ryzen 7700, 8 \u00d7 3.8 GHz', en
+          for p in ('preview/dedicated-auto/index.html', 'preview/dedicated-auto/ar/index.html'):
+              x = open(p, encoding='utf-8').read()
+              names = re.findall(r'<h2 class="site-plan-card-name">([^<]+)</h2>', x)
+              assert len(names) == len(set(names)) == 23, (p, len(names))
+              assert x.count('site-order-btn') == 0 and x.count('aria-disabled="true"') == 23, p
+          print('arabic bullets split, previews rebuilt')
+          CHK
+      - name: Commit
+        run: |
+          set -e
+          rm -f ar2.zip
+          git rm -q --ignore-unmatch .github/workflows/ar2.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Arabic plan cards: the model name gets its own line so the spec line stops wrapping"
+          git push
