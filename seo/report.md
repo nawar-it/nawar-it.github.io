@@ -1,11 +1,16 @@
 # Technical SEO audit
 
-Pages found: 122 - sitemap entries: 118 - sitemap has hreflang alternates: True
+Pages found: 127 - sitemap entries: 118 - sitemap has hreflang alternates: True
 
 ## In sitemap but no file (0)
 
-## Page missing from sitemap (3)
+## Page missing from sitemap (8)
+- https://nawar-it.github.io/ar/insights/email-lands-in-spam/
+- https://nawar-it.github.io/ar/insights/proxmox-two-servers/
+- https://nawar-it.github.io/ar/insights/shared-hosting-or-vps/
 - https://nawar-it.github.io/ar/price-changes/
+- https://nawar-it.github.io/insights/email-lands-in-spam/
+- https://nawar-it.github.io/insights/proxmox-two-servers/
 - https://nawar-it.github.io/insights/shared-hosting-or-vps/
 - https://nawar-it.github.io/price-changes/
 
@@ -23,7 +28,10 @@ Pages found: 122 - sitemap entries: 118 - sitemap has hreflang alternates: True
 
 ## Duplicate descriptions (0)
 
-## Title over 65 chars (1)
+## Title over 65 chars (4)
+- 66 https://nawar-it.github.io/ar/insights/proxmox-two-servers/ | Proxmox على سيرفرين: ماذا تكسب منه شركة صغيرة | Nawar IT Solutions
+- 87 https://nawar-it.github.io/insights/email-lands-in-spam/ | Why company email lands in spam, and the three records that fix it | Nawar IT Solutions
+- 73 https://nawar-it.github.io/insights/proxmox-two-servers/ | Proxmox on two servers: what it buys a small company | Nawar IT Solutions
 - 69 https://nawar-it.github.io/service/email-dns-authentication/ | Email DNS Authentication &amp; Delivery from $60 | Nawar IT Solutions
 
 ## Title under 25 chars (0)
@@ -54,12 +62,12 @@ Pages found: 122 - sitemap entries: 118 - sitemap has hreflang alternates: True
 ## JSON-LD types by section
 - (root): {'Organization': 1, 'WebSite': 1, 'FAQPage': 1, 'ProfessionalService': 1, 'LocalBusiness': 1}
 - about: {'AboutPage': 1, 'FAQPage': 1}
-- ar: {'AboutPage': 1, 'ContactPage': 1, 'WebPage': 8, 'Organization': 1, 'WebSite': 1, 'FAQPage': 35, 'ProfessionalService': 1, 'LocalBusiness': 1, 'Article': 6, 'CollectionPage': 11, 'Service': 33, 'BreadcrumbList': 28, 'ItemList': 8}
+- ar: {'AboutPage': 1, 'ContactPage': 1, 'WebPage': 8, 'Organization': 1, 'WebSite': 1, 'FAQPage': 35, 'ProfessionalService': 1, 'LocalBusiness': 1, 'Article': 9, 'BreadcrumbList': 31, 'CollectionPage': 11, 'Service': 33, 'ItemList': 8}
 - contact: {'ContactPage': 1, 'FAQPage': 1}
 - dedicated: {'WebPage': 1}
 - domains: {'WebPage': 1}
 - hosting: {'WebPage': 1, 'FAQPage': 1}
-- insights: {'Article': 7, 'CollectionPage': 1, 'BreadcrumbList': 1}
+- insights: {'Article': 9, 'BreadcrumbList': 3, 'CollectionPage': 1}
 - managed: {'Service': 2, 'FAQPage': 1}
 - managed-infrastructure: {'Service': 1}
 - managed-it-support: {'Service': 1}
@@ -88,10 +96,13 @@ Pages found: 122 - sitemap entries: 118 - sitemap has hreflang alternates: True
 | ar/index.html | ar | 46 | 156 | y | 3 | Organization,WebSite,FAQPage,ProfessionalService,LocalBusiness | 1 |
 | ar/insights/backup-test/index.html | ar | 46 | 106 | y | 3 | Article | 1 |
 | ar/insights/documentation/index.html | ar | 53 | 97 | y | 3 | Article | 1 |
+| ar/insights/email-lands-in-spam/index.html | ar | 58 | 106 | y | 3 | Article,BreadcrumbList | 1 |
 | ar/insights/five-weaknesses/index.html | ar | 59 | 136 | y | 3 | Article | 1 |
 | ar/insights/index.html | ar | 27 | 98 | y | 3 | CollectionPage | 1 |
 | ar/insights/migration-breaks/index.html | ar | 51 | 71 | y | 3 | Article | 1 |
+| ar/insights/proxmox-two-servers/index.html | ar | 66 | 102 | y | 3 | Article,BreadcrumbList | 1 |
 | ar/insights/renewals/index.html | ar | 55 | 105 | y | 3 | Article | 1 |
+| ar/insights/shared-hosting-or-vps/index.html | ar | 60 | 99 | y | 3 | Article,BreadcrumbList | 1 |
 | ar/insights/snapshot/index.html | ar | 48 | 102 | y | 3 | Article | 1 |
 | ar/managed-infrastructure/index.html | ar | 56 | 123 | y | 3 | Service,FAQPage | 1 |
 | ar/managed-it-support/index.html | ar | 56 | 106 | y | 3 | Service,FAQPage | 1 |
@@ -147,9 +158,11 @@ Pages found: 122 - sitemap entries: 118 - sitemap has hreflang alternates: True
 | index.html | en | 60 | 158 | y | 3 | Organization,WebSite,FAQPage,ProfessionalService,LocalBusiness | 1 |
 | insights/backup-test/index.html | en | 58 | 105 | y | 3 | Article | 1 |
 | insights/documentation/index.html | en | 55 | 111 | y | 3 | Article | 1 |
+| insights/email-lands-in-spam/index.html | en | 87 | 146 | y | 3 | Article,BreadcrumbList | 1 |
 | insights/five-weaknesses/index.html | en | 62 | 152 | y | 3 | Article | 1 |
 | insights/index.html | en | 29 | 117 | y | 3 | CollectionPage | 1 |
 | insights/migration-breaks/index.html | en | 63 | 95 | y | 3 | Article | 1 |
+| insights/proxmox-two-servers/index.html | en | 73 | 132 | y | 3 | Article,BreadcrumbList | 1 |
 | insights/renewals/index.html | en | 51 | 133 | y | 3 | Article | 1 |
 | insights/shared-hosting-or-vps/index.html | en | 64 | 114 | y | 3 | Article,BreadcrumbList | 1 |
 | insights/snapshot/index.html | en | 47 | 116 | y | 3 | Article | 1 |
