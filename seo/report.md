@@ -1,10 +1,12 @@
 # Technical SEO audit
 
-Pages found: 119 - sitemap entries: 118 - sitemap has hreflang alternates: True
+Pages found: 121 - sitemap entries: 118 - sitemap has hreflang alternates: True
 
 ## In sitemap but no file (0)
 
-## Page missing from sitemap (0)
+## Page missing from sitemap (2)
+- https://nawar-it.github.io/ar/price-changes/
+- https://nawar-it.github.io/price-changes/
 
 ## Missing canonical (1)
 - https://nawar-it.github.io/404.html
@@ -51,7 +53,7 @@ Pages found: 119 - sitemap entries: 118 - sitemap has hreflang alternates: True
 ## JSON-LD types by section
 - (root): {'Organization': 1, 'WebSite': 1, 'FAQPage': 1, 'ProfessionalService': 1, 'LocalBusiness': 1}
 - about: {'AboutPage': 1, 'FAQPage': 1}
-- ar: {'AboutPage': 1, 'ContactPage': 1, 'WebPage': 7, 'Organization': 1, 'WebSite': 1, 'FAQPage': 35, 'ProfessionalService': 1, 'LocalBusiness': 1, 'Article': 6, 'CollectionPage': 11, 'Service': 33, 'BreadcrumbList': 28, 'ItemList': 8}
+- ar: {'AboutPage': 1, 'ContactPage': 1, 'WebPage': 8, 'Organization': 1, 'WebSite': 1, 'FAQPage': 35, 'ProfessionalService': 1, 'LocalBusiness': 1, 'Article': 6, 'CollectionPage': 11, 'Service': 33, 'BreadcrumbList': 28, 'ItemList': 8}
 - contact: {'ContactPage': 1, 'FAQPage': 1}
 - dedicated: {'WebPage': 1}
 - domains: {'WebPage': 1}
@@ -61,6 +63,7 @@ Pages found: 119 - sitemap entries: 118 - sitemap has hreflang alternates: True
 - managed-infrastructure: {'Service': 1}
 - managed-it-support: {'Service': 1}
 - our-stack: {'CollectionPage': 1}
+- price-changes: {'WebPage': 1}
 - privacy: {'WebPage': 1}
 - service: {'Service': 28, 'BreadcrumbList': 28, 'FAQPage': 28}
 - services: {'CollectionPage': 1, 'FAQPage': 1}
@@ -93,6 +96,7 @@ Pages found: 119 - sitemap entries: 118 - sitemap has hreflang alternates: True
 | ar/managed-it-support/index.html | ar | 56 | 106 | y | 3 | Service,FAQPage | 1 |
 | ar/managed/index.html | ar | 34 | 136 | y | 3 | Service,Service,FAQPage | 1 |
 | ar/our-stack/index.html | ar | 43 | 156 | y | 3 | CollectionPage | 1 |
+| ar/price-changes/index.html | ar | 36 | 73 | y | 3 | WebPage | 1 |
 | ar/privacy/index.html | ar | 35 | 83 | y | 3 | WebPage | 1 |
 | ar/service/active-directory-domain-controller/index.html | ar | 56 | 131 | y | 3 | Service,BreadcrumbList,FAQPage | 1 |
 | ar/service/active-directory-group-policy/index.html | ar | 64 | 121 | y | 3 | Service,BreadcrumbList,FAQPage | 1 |
@@ -151,6 +155,7 @@ Pages found: 119 - sitemap entries: 118 - sitemap has hreflang alternates: True
 | managed-it-support/index.html | en | 57 | 117 | y | 3 | Service | 1 |
 | managed/index.html | en | 62 | 155 | y | 3 | Service,Service,FAQPage | 1 |
 | our-stack/index.html | en | 41 | 165 | y | 3 | CollectionPage | 1 |
+| price-changes/index.html | en | 34 | 86 | y | 3 | WebPage | 1 |
 | privacy/index.html | en | 35 | 140 | y | 3 | WebPage | 1 |
 | service/active-directory-domain-controller/index.html | en | 64 | 93 | y | 3 | Service,BreadcrumbList,FAQPage | 1 |
 | service/active-directory-group-policy/index.html | en | 65 | 106 | y | 3 | Service,BreadcrumbList,FAQPage | 1 |
