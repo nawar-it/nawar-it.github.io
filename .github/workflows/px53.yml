@@ -1,0 +1,43 @@
+name: px53
+on:
+  push:
+    paths:
+      - '.github/workflows/px53.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove the price-changes page and apply the sitemap
+        run: |
+          set -e
+          true
+          unzip -o -q px53.zip -d .
+      - name: The Arabic hero says what the English one says
+        run: |
+          set -e
+          python3 - <<'CHK'
+          h = open('ar/index.html', encoding='utf-8').read()
+          for gone in ('مزوّدين قرأنا أسعارهم', 'كل رقم مقروء من صفحة المورّد'):
+              assert gone not in h, gone
+          assert 'نهيّئها وندعمها بأنفسنا' in h
+          assert 'كل سعر مكتوب على الصفحة قبل ما تطلب' in h
+          print('arabic hero: no supplier, no read-from-the-vendor claim')
+          CHK
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          rm -f px53.zip
+          git rm -q --ignore-unmatch .github/workflows/px53.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Arabic hero drops the supplier claim the English one never made"
+          git push
