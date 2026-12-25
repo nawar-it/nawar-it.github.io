@@ -1,0 +1,49 @@
+name: px42
+on:
+  push:
+    paths:
+      - '.github/workflows/px42.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the payload
+        run: |
+          set -e
+          unzip -o -q px42.zip -d .
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: The certificate list no longer claims Proxmox
+        run: |
+          set -e
+          python3 - <<'CHK'
+          import re
+          for page, gone, kept in (
+                  ('about/index.html', 'Proxmox, ITIL',
+                   'Red Hat, Microsoft, Cisco, SonicWall, ITIL and AWS'),
+                  ('ar/about/index.html', 'Proxmox وITIL',
+                   'Red Hat وMicrosoft وCisco وSonicWall وITIL وAWS')):
+              h = open(page, encoding='utf-8').read()
+              assert 'The certificates behind the work' in h or 'والشهادات خلف العمل' in h, page
+              assert gone not in h, page
+              assert kept in h, page
+              for other in ('Red Hat', 'Cisco'):
+                  assert other in h, (page, other)
+          print('certificate list keeps Red Hat and Cisco, drops Proxmox')
+          CHK
+      - name: Commit
+        run: |
+          set -e
+          rm -f px42.zip
+          git rm -q --ignore-unmatch .github/workflows/px42.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "The certificate list drops Proxmox VE Pro; Red Hat and Cisco stay"
+          git push
