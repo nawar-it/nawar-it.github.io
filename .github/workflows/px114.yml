@@ -1,0 +1,63 @@
+name: px114
+
+# Same payload as px112 (assets/logo-512.png, 512x512, 8-bit RGB, no alpha, white ground).
+# px112 failed on its own guard, not on the file: the guard counted working-tree lines and
+# expected one, but deleting the payload zip is a second line ("D px112.zip"), so the count
+# was two and the run stopped before it committed anything. The guard now ignores the zip.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px114.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack
+        run: |
+          set -e
+          test -f px112.zip || { echo "px112.zip is not in the repo"; exit 1; }
+          unzip -o -q px112.zip -d .
+          rm -f px112.zip
+
+      - name: The file is a 512 square PNG with a ground behind the mark
+        run: |
+          set -e
+          python3 - <<'PY'
+          import struct
+          d = open('assets/logo-512.png', 'rb').read()
+          assert d[:8] == b'\x89PNG\r\n\x1a\n', 'not a PNG'
+          w, h = struct.unpack('>II', d[16:24])
+          depth, ctype = d[24], d[25]
+          assert (w, h) == (512, 512), (w, h)
+          assert ctype in (0, 2), 'has an alpha channel; a transparent mark disappears on a dark page'
+          assert len(d) > 5000, len(d)
+          print('512x512, colour type %d, %d bytes' % (ctype, len(d)))
+          PY
+
+      - name: Nothing else in the tree moved
+        run: |
+          set -e
+          git status --porcelain | grep -v 'px112.zip' | grep -v '^$' || true
+          changed=$(git status --porcelain | grep -v 'px112.zip' | grep -v '^$' | wc -l)
+          echo "changed paths besides the payload zip: $changed"
+          test "$changed" = "1"
+          git status --porcelain | grep -q 'assets/logo-512.png'
+          python3 sync/check_public_surface.py
+
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px114.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "A public 512px square logo at a stable path for directory listings"
+          git push
