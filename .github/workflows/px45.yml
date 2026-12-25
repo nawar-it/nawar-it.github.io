@@ -1,0 +1,65 @@
+name: px45
+on:
+  push:
+    paths:
+      - '.github/workflows/px45.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the payload
+        run: |
+          set -e
+          unzip -o -q px44.zip -d .
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Every order link goes to the public request form
+        run: |
+          set -e
+          python3 - <<'CHK'
+          import glob, re
+          portal = re.compile(r'href="(?:https://nawar-admin\.nwarictpro\.workers\.dev)?/my[/?"]')
+          request = re.compile(r'href="https://nawar-admin\.nwarictpro\.workers\.dev/request(\?[^"]*)?"')
+          pages = [p for p in glob.glob('**/*.html', recursive=True)
+                   if not p.startswith(('preview/', 'ar/preview/'))]
+          left, total = [], 0
+          for p in pages:
+              h = open(p, encoding='utf-8').read()
+              if portal.search(h):
+                  left.append(p)
+              total += len(request.findall(h))
+          assert not left, left[:5]
+          assert total == 772, total
+          cards = 0
+          for p in ('vps/index.html', 'ar/vps/index.html', 'dedicated/index.html', 'ar/dedicated/index.html'):
+              h = open(p, encoding='utf-8').read()
+              for a in re.findall(r'<article class="site-plan-card">.*?</article>', h, re.S):
+                  cards += 1
+                  buy = re.search(r'<a[^>]*site-buy-btn[^>]*>', a)
+                  order = re.search(r'<a[^>]*site-order-btn[^>]*>', a)
+                  assert buy and order, p
+                  bh = re.search(r'href="([^"]+)"', buy.group(0)).group(1)
+                  oh = re.search(r'href="([^"]+)"', order.group(0)).group(1)
+                  base = 'https://nawar-admin.nwarictpro.workers.dev/request?'
+                  assert bh.startswith(base) and 'code=' in bh, (p, bh)
+                  assert oh.startswith(base), (p, oh)
+          src = open('sync/cards.py', encoding='utf-8').read()
+          assert "ORDER_URL = 'https://nawar-admin.nwarictpro.workers.dev/request'" in src
+          print('%d request links, 0 portal links left, %d plan cards all on the form' % (total, cards))
+          CHK
+      - name: Commit
+        run: |
+          set -e
+          rm -f px44.zip
+          git rm -q --ignore-unmatch .github/workflows/px44.yml .github/workflows/px45.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Buying opens the request form: no account and no sign-in before the order"
+          git push
