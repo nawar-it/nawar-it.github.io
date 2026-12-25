@@ -1,0 +1,38 @@
+name: px20
+on:
+  push:
+    paths:
+      - '.github/workflows/px20.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No claim we cannot stand behind
+        run: |
+          set -e
+          unzip -o -q px20.zip -d .
+          python3 sync/sync_prices.py --check
+          fail=0
+          for bad in 'Since 2010' 'Certified engineers' '24/7' 'free trial' '30-day trial'; do
+            if grep -rl "$bad" --include='*.html' . | head -1 | grep -q .; then
+              echo "still claims: $bad"
+              grep -rl "$bad" --include='*.html' . | head -5
+              fail=1
+            fi
+          done
+          if [ "$fail" = "1" ]; then exit 1; fi
+          echo 'claims pass clean'
+      - name: Commit
+        run: |
+          set -e
+          rm -f px20.zip
+          git rm -q --ignore-unmatch .github/workflows/px20.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Drop claims the business cannot stand behind: founding year, plural engineers, 24/7, free trial, twelve suppliers"
+          git push
