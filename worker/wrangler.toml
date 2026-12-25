@@ -1,0 +1,12 @@
+name = "nawar-price-sync"
+main = "index.js"
+compatibility_date = "2026-12-25"
+
+# The public price file the site is built from. The worker keeps its working
+# notes in this namespace and serves /prices.json from it.
+[[kv_namespaces]]
+binding = "PRICE_STATE"
+id = "dafb1e06fa7f46c28058fda90ce2a61d"
+
+[triggers]
+crons = ["45 4 * * *"]
