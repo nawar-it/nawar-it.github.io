@@ -1,0 +1,39 @@
+name: px33
+on:
+  push:
+    paths:
+      - '.github/workflows/px33.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The read keeps the file whole
+        run: |
+          set -e
+          unzip -o -q px33.zip -d .
+          python3 - <<'CHK'
+          import json
+          p = json.load(open('data/prices.json'))
+          assert len(p.get('fixed_services') or {}) == 28, 'the fixed-scope services fell out of the file'
+          assert 'domains' in p, 'the domain prices fell out of the file'
+          assert p['hosting']['hosting-ecommerce'].get('renewal_price'), 'the renewal price fell out'
+          print('the price file still holds every group')
+          CHK
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          rm -f px33.zip
+          git rm -q --ignore-unmatch .github/workflows/px33.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Supplier read 25 December: Atom D525 back at 44 dollars; the sync keeps every price group in the file"
+          git push
