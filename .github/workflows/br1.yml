@@ -1,0 +1,46 @@
+name: br1
+
+# One-off: the stale SEO branches still carried the old history, and with it the
+# working papers this repository no longer holds. main is clean; these branches go.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/br1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  drop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Delete the stale branches
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/nawar-it/nawar-it.github.io.git"
+          for b in seo/pass-1 seo/pass-2 seo/pass-3 seo/pass-4 seo/pass-5 seo/staging; do
+            if git ls-remote --exit-code --heads origin "$b" >/dev/null 2>&1; then
+              git push origin --delete "$b" && echo "deleted $b"
+            else
+              echo "already gone: $b"
+            fi
+          done
+
+      - name: Only main is left
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/nawar-it/nawar-it.github.io.git"
+          git fetch --prune origin
+          echo "branches now:"
+          git ls-remote --heads origin | sed 's#.*refs/heads/##'
+          test "$(git ls-remote --heads origin | wc -l)" = "1" || { echo "more than one branch left"; exit 1; }
