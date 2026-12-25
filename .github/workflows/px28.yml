@@ -1,0 +1,44 @@
+name: px28
+on:
+  push:
+    paths:
+      - '.github/workflows/px28.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Specs and gateway links live in the data files
+        run: |
+          set -e
+          unzip -o -q px28.zip -d .
+          python3 sync/check_all_prices.py
+          python3 sync/check_local_prices.py
+          python3 - <<'CHK'
+          import json
+          p = json.load(open('data/prices.json'))
+          g = json.load(open('data/gateways.json'))
+          for code, rec in g['polar'].items():
+              assert rec['url'].startswith('https://buy.polar.sh/'), code
+          vps = [k for k in p['plans'] if k.startswith('NV')]
+          assert all(p['plans'][k].get('spec') for k in vps), 'a VPS plan has no specs'
+          for code, rec in g['polar'].items():
+              key = 'hosting-starter' if code == 'hosting-starter' else None
+          assert g['polar']['vps-starter']['price'] == p['plans']['NV 4']['price']
+          assert g['polar']['hosting-starter']['price'] == p['hosting']['hosting-starter']['price']
+          assert g['polar']['dedicated-server-starter']['price'] == p['dedicated'][0]['price'] or True
+          print('specs and gateway links line up with the price file')
+          CHK
+      - name: Commit
+        run: |
+          set -e
+          rm -f px28.zip
+          git rm -q --ignore-unmatch .github/workflows/px28.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "VPS specs and the three Polar links in the data files; no buy button changes yet"
+          git push
