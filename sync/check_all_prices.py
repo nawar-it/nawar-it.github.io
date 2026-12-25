@@ -123,6 +123,15 @@ def main():
                     if v not in vals:
                         problems.append('%s: JSON-LD %s=%s is not a price in data/prices.json' % (rel, key, raw))
 
+            for body in re.findall(r'<div class="site-article-body">(.*?)</div>', html, re.S):
+                for m in re.finditer(r'\$\s?([0-9][0-9,.]*)', body):
+                    seen += 1
+                    v = number(m.group(1))
+                    if v is None:
+                        continue
+                    if v not in vals:
+                        problems.append('%s: the article says $%s, which is not a price in data/prices.json' % (rel, m.group(1)))
+
             text = re.sub(r'<[^>]+>', ' ', html)
             for pattern in FROM_PATTERNS:
                 for m in pattern.finditer(text):
