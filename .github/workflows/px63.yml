@@ -1,0 +1,58 @@
+name: px63
+
+# The two article indexes listed every card twice and pointed several of them at the wrong
+# article. This rebuilds each grid from the article pages themselves: one card per article,
+# its own title, its own description, its own date.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px63.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack the index pages
+        run: |
+          set -e
+          unzip -o -q px63.zip -d .
+      - name: Every card points at an article that exists
+        run: |
+          set -e
+          python3 - <<'CHK'
+          import re, os
+          for index, base in [('ar/insights/index.html', 'ar/insights'), ('insights/index.html', 'insights')]:
+              s = open(index, encoding='utf-8').read()
+              cards = re.findall(r'<article class="site-article-card">.*?</article>', s, re.S)
+              hrefs = [re.search(r'href="([^"]+)"', c).group(1) for c in cards]
+              assert len(hrefs) == len(set(hrefs)), index + ': duplicate cards'
+              for h in hrefs:
+                  slug = h.strip('/').split('/')[-1]
+                  assert os.path.exists(os.path.join(base, slug, 'index.html')), index + ': card for missing page ' + h
+              assert s.count('site-article-grid') == 1, index + ': grid broken'
+              assert '<footer class="site-footer">' in s, index + ': footer gone'
+              print(index, len(cards), 'cards, each pointing at a real article')
+          CHK
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          rm -f px63.zip
+          git rm -q --ignore-unmatch .github/workflows/px63.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Rebuild both article indexes: one card per article, each linking to its own page"
+          git push
