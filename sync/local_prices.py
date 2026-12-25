@@ -99,17 +99,70 @@ def build_notes(arabic):
 CONTAINER = '<span class="site-price-local">'
 
 
-CARD_PRICE = re.compile(r'(<(?:p|span|div) class="[^"]*(?:site-plan-card-price|site-side-price|site-floor-value)[^"]*"[^>]*data-usd="([0-9.]+)"[^>]*>)(.*?)(</(?:p|span|div)>)', re.S)
+CARD_PRICE = re.compile(r'<(p|span|div) class="[^"]*(?:site-plan-card-price|site-side-price|site-floor-value)[^"]*"([^>]*)>', re.S)
+
+
+
+
+USD_ATTR = re.compile(r'data-usd="([0-9.]+)"')
+RATENOTE = re.compile(r'<p class="site-rate-note">.*?</p>', re.S)
 
 
 def add_missing(html, arabic):
-    """Give a local figure to any price element that has none yet."""
-    def sub(m):
-        head, usd, body, tail = m.groups()
-        if 'site-price-local' in body:
-            return m.group(0)
-        return head + body + build_span(usd, arabic) + tail
-    return CARD_PRICE.sub(sub, html)
+    """Give a local figure to any price element that has none yet.
+
+    The element is walked to its own closing tag, never to the next one of a similar kind:
+    a price paragraph holds a nested span, and stopping at that span's close is how a
+    half-written container once landed in the page."""
+    out, i = [], 0
+    while True:
+        m = CARD_PRICE.search(html, i)
+        if not m:
+            out.append(html[i:])
+            break
+        tag, attrs = m.group(1), m.group(2)
+        close_tag = '</%s>' % tag
+        close = html.find(close_tag, m.end())
+        if 'data-usd="' not in attrs or close == -1:
+            out.append(html[i:m.end()])
+            i = m.end()
+            continue
+        usd = re.search(r'data-usd="([0-9.]+)"', attrs).group(1)
+        body = html[m.end():close]
+        out.append(html[i:m.end()])
+        out.append(body if 'site-price-local' in body else body + build_span(usd, arabic))
+        out.append(close_tag)
+        i = close + len(close_tag)
+    return ''.join(out)
+
+
+def span_end(html, start):
+    """Where the container that opens at `start` closes, or None when it never does."""
+    depth, j = 1, start + len(CONTAINER)
+    while depth and j < len(html):
+        nxt_open = html.find('<span', j)
+        nxt_close = html.find('</span>', j)
+        if nxt_close == -1:
+            return None
+        if nxt_open != -1 and nxt_open < nxt_close:
+            depth += 1
+            j = nxt_open + 5
+        else:
+            depth -= 1
+            j = nxt_close + 7
+    return j if depth == 0 else None
+
+
+def price_for(html, start):
+    """The dollar price a container belongs to: the nearest one in the same card."""
+    floor = html.rfind('<article', 0, start)
+    if floor == -1:
+        floor = html.rfind('</article>', 0, start)
+    floor = max(floor, 0)
+    found = None
+    for m in USD_ATTR.finditer(html, floor, start):
+        found = m
+    return found
 
 
 def rerender(html, arabic):
@@ -120,29 +173,15 @@ def rerender(html, arabic):
         if start == -1:
             out.append(html[i:])
             break
-        depth, j = 1, start + len(CONTAINER)
-        while depth and j < len(html):
-            nxt_open = html.find('<span', j)
-            nxt_close = html.find('</span>', j)
-            if nxt_close == -1:
-                j = len(html)
-                break
-            if nxt_open != -1 and nxt_open < nxt_close:
-                depth += 1
-                j = nxt_open + 5
-            else:
-                depth -= 1
-                j = nxt_close + 7
-        m = None
-        for m in USD_ATTR.finditer(html, 0, start):
-            pass
-        if not m:
-            out.append(html[i:j])
-            i = j
+        end = span_end(html, start)
+        m = price_for(html, start)
+        if end is None or m is None:
+            out.append(html[i:start + len(CONTAINER)])
+            i = start + len(CONTAINER)
             continue
         out.append(html[i:start])
         out.append(build_span(m.group(1), arabic).lstrip())
-        i = j
+        i = end
     return ''.join(out)
 
 

@@ -20,7 +20,7 @@ def known():
             for rec in block.values():
                 if not isinstance(rec, dict):
                     continue
-                for key in ('price', 'renewal_price'):
+                for key in ('price', 'renewal_price', 'renewal'):
                     if isinstance(rec.get(key), (int, float)):
                         vals.add(round(float(rec[key]), 2))
     for rec in (DATA.get('dedicated') or []):

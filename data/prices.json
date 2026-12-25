@@ -1,637 +1,256 @@
 {
- "margin": 1.5,
- "eur_usd": 1.2,
  "plans": {
   "NV 4": {
-   "price": 12.0,
-   "stock_signal": false,
-   "read_at": "2026-12-25T06:50:47+00:00",
-   "cores": 4,
-   "ram": "8 GB",
-   "disk": "100 GB SSD"
+   "price": 24.0
   },
   "NV 6": {
-   "price": 15.0,
-   "stock_signal": false,
-   "read_at": "2026-12-25T06:50:47+00:00",
-   "cores": 6,
-   "ram": "12 GB",
-   "disk": "200 GB SSD"
+   "price": 30.0
   },
   "NV 8": {
-   "price": 28.0,
-   "stock_signal": false,
-   "read_at": "2026-12-25T06:50:47+00:00",
-   "cores": 8,
-   "ram": "24 GB",
-   "disk": "300 GB SSD"
+   "price": 56.0
   },
   "NV 12": {
-   "price": 49.0,
-   "stock_signal": false,
-   "read_at": "2026-12-25T06:50:47+00:00",
-   "cores": 12,
-   "ram": "48 GB",
-   "disk": "400 GB SSD"
+   "price": 98.0
   },
   "NV 16": {
-   "price": 72.0,
-   "stock_signal": false,
-   "read_at": "2026-12-25T06:50:47+00:00",
-   "cores": 16,
-   "ram": "64 GB",
-   "disk": "500 GB SSD"
+   "price": 144.0
   },
   "NV 18": {
-   "price": 94.0,
-   "stock_signal": false,
-   "read_at": "2026-12-25T06:50:47+00:00",
-   "cores": 18,
-   "ram": "96 GB",
-   "disk": "600 GB SSD"
+   "price": 188.0
   },
   "NS 1": {
-   "price": 12.0,
-   "stock_signal": false,
-   "read_at": "2026-12-25T06:50:47+00:00",
-   "cores": 2,
-   "ram": "4 GB",
-   "disk": "300 GB SSD"
+   "price": 24.0
   },
   "NS 2": {
-   "price": 15.0,
-   "stock_signal": false,
-   "read_at": "2026-12-25T06:50:47+00:00",
-   "cores": 3,
-   "ram": "8 GB",
-   "disk": "400 GB SSD"
+   "price": 30.0
   },
   "NS 3": {
-   "price": 28.0,
-   "stock_signal": false,
-   "read_at": "2026-12-25T06:50:47+00:00",
-   "cores": 6,
-   "ram": "18 GB",
-   "disk": "1000 GB SSD"
+   "price": 56.0
   },
   "NS 4": {
-   "price": 49.0,
-   "stock_signal": false,
-   "read_at": "2026-12-25T06:50:47+00:00",
-   "cores": 8,
-   "ram": "30 GB",
-   "disk": "1200 GB SSD"
+   "price": 98.0
   },
   "NS 5": {
-   "price": 72.0,
-   "stock_signal": false,
-   "read_at": "2026-12-25T06:50:47+00:00",
-   "cores": 14,
-   "ram": "50 GB",
-   "disk": "1400 GB SSD"
+   "price": 144.0
   },
   "ND 1": {
    "available": true,
-   "price": 89.0,
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00",
-   "name": "Server Intel Special",
-   "cores": 4,
-   "ram": "32GB DDR3",
-   "disk": "1TB SSD"
+   "price": 177.0
   },
   "ND 2": {
    "available": true,
-   "price": 179.0,
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00",
-   "name": "Server Intel Special 64GB",
-   "cores": 4,
-   "ram": "64GB DDR4",
-   "disk": "2x2TB SSD"
-  },
-  "ND 24": {
-   "available": true,
-   "price": 239.0,
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00",
-   "name": "Server AMD Ryzen 3700X",
-   "cores": 8,
-   "ram": "64GB DDR4",
-   "disk": "2x512GB NVMe"
+   "price": 357.0
   },
   "ND 4": {
    "available": true,
-   "price": 314.0,
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00",
-   "name": "Server AMD Ryzen 3700X",
-   "cores": 8,
-   "ram": "128GB DDR4",
-   "disk": "2x1TB NVMe"
+   "price": 627.0
   },
   "ND 3": {
    "available": true,
-   "price": 209.0,
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00",
-   "name": "Server Intel Core i7 9700K",
-   "cores": 8,
-   "ram": "64GB DDR4",
-   "disk": "512GB NVMe SSD"
-  },
-  "ND 6": {
-   "available": true,
-   "price": 299.0,
-   "name": "Server HDD Storage 32TB",
-   "cores": 4,
-   "ram": "16GB DDR3",
-   "disk": "4x8TB HD",
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
-  },
-  "ND 7": {
-   "available": true,
-   "price": 299.0,
-   "name": "Server HDD Storage 40TB",
-   "cores": 4,
-   "ram": "32GB DDR3",
-   "disk": "2x20TB HD",
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
-  },
-  "ND 8": {
-   "available": true,
-   "price": 224.0,
-   "name": "Server AMD Ryzen 5600X",
-   "cores": 6,
-   "ram": "64GB DDR4",
-   "disk": "512GB NVMe",
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
-  },
-  "ND 9": {
-   "available": true,
-   "price": 299.0,
-   "name": "Server Intel Special 6 Core",
-   "cores": 6,
-   "ram": "256GB DDR3+",
-   "disk": "4x2TB SSD",
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
-  },
-  "ND 10": {
-   "available": true,
-   "price": 329.0,
-   "name": "Server AMD Ryzen 5800X",
-   "cores": 8,
-   "ram": "128GB DDR4",
-   "disk": "1TB NVMe",
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
-  },
-  "ND 11": {
-   "available": true,
-   "price": 419.0,
-   "name": "Server AMD Ryzen 7700",
-   "cores": 8,
-   "ram": "128GB DDR5",
-   "disk": "2x1TB NVMe",
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
-  },
-  "ND 12": {
-   "available": true,
-   "price": 524.0,
-   "name": "Server HDD Storage 80TB",
-   "cores": 8,
-   "ram": "32GB DDR4",
-   "disk": "4x20TB HD",
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
-  },
-  "ND 13": {
-   "available": true,
-   "price": 599.0,
-   "name": "Server AMD Ryzen 7900",
-   "cores": 12,
-   "ram": "192GB DDR5",
-   "disk": "2x4TB NVMe",
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
-  },
-  "ND 14": {
-   "available": true,
-   "price": 1349.0,
-   "name": "Server nVidia A10 GPU",
-   "cores": 12,
-   "ram": "128GB DDR5",
-   "disk": "2x2TB NVMe",
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
-  },
-  "ND 15": {
-   "available": true,
-   "price": 374.0,
-   "name": "Server AMD Epyc 4545P",
-   "cores": 16,
-   "ram": "64GB DDR5",
-   "disk": "1TB NVMe",
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
-  },
-  "ND 16": {
-   "available": true,
-   "price": 599.0,
-   "name": "Server AMD Epyc 4545P",
-   "cores": 16,
-   "ram": "128GB DDR5",
-   "disk": "2TB NVMe",
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
-  },
-  "ND 17": {
-   "available": true,
-   "price": 974.0,
-   "name": "Server AMD Epyc 4545P",
-   "cores": 16,
-   "ram": "256GB DDR5",
-   "disk": "4TB NVMe",
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
-  },
-  "ND 18": {
-   "available": true,
-   "price": 974.0,
-   "name": "Server AMD Ryzen 9950X",
-   "cores": 16,
-   "ram": "192GB DDR5",
-   "disk": "2x4TB NVMe",
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
-  },
-  "ND 19": {
-   "available": true,
-   "price": 1049.0,
-   "name": "Server AMD Ryzen 9950X",
-   "cores": 16,
-   "ram": "256GB DDR5",
-   "disk": "2x4TB NVMe",
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
-  },
-  "ND 20": {
-   "available": true,
-   "price": 374.0,
-   "name": "Server Intel Special 256GB",
-   "cores": 20,
-   "ram": "256GB DDR3+",
-   "disk": "2TB SSD+2TB NVMe",
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
-  },
-  "ND 21": {
-   "available": true,
-   "price": 749.0,
-   "name": "Server Intel Core i9 14900K",
-   "cores": 24,
-   "ram": "192GB DDR5",
-   "disk": "2x4TB NVMe",
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
-  },
-  "ND 22": {
-   "available": true,
-   "price": 3749.0,
-   "name": "Server Dual Xeon Plat. 8160",
-   "cores": 48,
-   "ram": "1024GB DDR4",
-   "disk": "2TB NVMe+4x2TB SSD",
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
-  },
-  "ND 23": {
-   "available": true,
-   "price": 8999.0,
-   "name": "Server AMD Threadripper 7995WX",
-   "cores": 96,
-   "ram": "2048GB DDR5",
-   "disk": "6x4TB NVMe",
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
+   "price": 417.0
   },
   "ND 5": {
    "available": true,
-   "price": 44.0,
+   "price": 87.0,
    "name": "Server Intel Atom D525",
-   "cores": "2",
+   "cores": 2,
    "ram": "8GB DDR3",
-   "disk": "64GB SSD+1TB HD",
-   "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
-  }
- },
- "dedicated": [
-  {
+   "disk": "64GB SSD+1TB HD"
+  },
+  "ND 6": {
+   "available": true,
+   "price": 597.0,
    "name": "Server HDD Storage 32TB",
    "cores": 4,
    "ram": "16GB DDR3",
-   "disk": "4x8TB HD",
-   "price": 299.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
+   "disk": "4x8TB HD"
   },
-  {
+  "ND 7": {
+   "available": true,
+   "price": 597.0,
    "name": "Server HDD Storage 40TB",
    "cores": 4,
    "ram": "32GB DDR3",
-   "disk": "2x20TB HD",
-   "price": 299.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
+   "disk": "2x20TB HD"
   },
-  {
-   "name": "Server Intel Special",
-   "cores": 4,
-   "ram": "32GB DDR3",
-   "disk": "1TB SSD",
-   "price": 89.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
-  },
-  {
-   "name": "Server Intel Special 64GB",
-   "cores": 4,
-   "ram": "64GB DDR4",
-   "disk": "2x2TB SSD",
-   "price": 179.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
-  },
-  {
+  "ND 8": {
+   "available": true,
+   "price": 447.0,
    "name": "Server AMD Ryzen 5600X",
    "cores": 6,
    "ram": "64GB DDR4",
-   "disk": "512GB NVMe",
-   "price": 224.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
+   "disk": "512GB NVMe"
   },
-  {
+  "ND 9": {
+   "available": true,
+   "price": 597.0,
    "name": "Server Intel Special 6 Core",
    "cores": 6,
    "ram": "256GB DDR3+",
-   "disk": "4x2TB SSD",
-   "price": 299.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
+   "disk": "4x2TB SSD"
   },
-  {
-   "name": "Server AMD Ryzen 3700X",
-   "cores": 8,
-   "ram": "64GB DDR4",
-   "disk": "2x512GB NVMe",
-   "price": 239.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
-  },
-  {
-   "name": "Server AMD Ryzen 3700X",
-   "cores": 8,
-   "ram": "128GB DDR4",
-   "disk": "2x1TB NVMe",
-   "price": 314.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
-  },
-  {
+  "ND 10": {
+   "available": true,
+   "price": 657.0,
    "name": "Server AMD Ryzen 5800X",
    "cores": 8,
    "ram": "128GB DDR4",
-   "disk": "1TB NVMe",
-   "price": 329.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
+   "disk": "1TB NVMe"
   },
-  {
-   "name": "Server AMD Ryzen 7700",
-   "cores": 8,
-   "ram": "128GB DDR5",
-   "disk": "2x1TB NVMe",
-   "price": 419.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
-  },
-  {
+  "ND 12": {
+   "available": true,
+   "price": 1047.0,
    "name": "Server HDD Storage 80TB",
    "cores": 8,
    "ram": "32GB DDR4",
-   "disk": "4x20TB HD",
-   "price": 524.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
+   "disk": "4x20TB HD"
   },
-  {
-   "name": "Server Intel Core i7 9700K",
-   "cores": 8,
-   "ram": "64GB DDR4",
-   "disk": "512GB NVMe SSD",
-   "price": 209.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
+  "ND 25": {
+   "available": true,
+   "price": 777.0,
+   "name": "Server AMD Ryzen 5900X",
+   "cores": 12,
+   "ram": "128GB DDR4",
+   "disk": "2TB NVMe"
   },
-  {
+  "ND 13": {
+   "available": true,
+   "price": 1197.0,
    "name": "Server AMD Ryzen 7900",
    "cores": 12,
    "ram": "192GB DDR5",
-   "disk": "2x4TB NVMe",
-   "price": 599.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
+   "disk": "2x4TB NVMe"
   },
-  {
+  "ND 14": {
+   "available": true,
+   "price": 2697.0,
    "name": "Server nVidia A10 GPU",
    "cores": 12,
    "ram": "128GB DDR5",
-   "disk": "2x2TB NVMe",
-   "price": 1349.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
+   "disk": "2x2TB NVMe"
   },
-  {
+  "ND 15": {
+   "available": true,
+   "price": 747.0,
    "name": "Server AMD Epyc 4545P",
    "cores": 16,
    "ram": "64GB DDR5",
-   "disk": "1TB NVMe",
-   "price": 374.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
+   "disk": "1TB NVMe"
   },
-  {
+  "ND 16": {
+   "available": true,
+   "price": 1197.0,
    "name": "Server AMD Epyc 4545P",
    "cores": 16,
    "ram": "128GB DDR5",
-   "disk": "2TB NVMe",
-   "price": 599.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
+   "disk": "2TB NVMe"
   },
-  {
+  "ND 17": {
+   "available": true,
+   "price": 1947.0,
    "name": "Server AMD Epyc 4545P",
    "cores": 16,
    "ram": "256GB DDR5",
-   "disk": "4TB NVMe",
-   "price": 974.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
+   "disk": "4TB NVMe"
   },
-  {
+  "ND 18": {
+   "available": true,
+   "price": 1947.0,
    "name": "Server AMD Ryzen 9950X",
    "cores": 16,
    "ram": "192GB DDR5",
-   "disk": "2x4TB NVMe",
-   "price": 974.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
+   "disk": "2x4TB NVMe"
   },
-  {
+  "ND 19": {
+   "available": true,
+   "price": 2097.0,
    "name": "Server AMD Ryzen 9950X",
    "cores": 16,
    "ram": "256GB DDR5",
-   "disk": "2x4TB NVMe",
-   "price": 1049.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
+   "disk": "2x4TB NVMe"
   },
-  {
+  "ND 20": {
+   "available": true,
+   "price": 747.0,
    "name": "Server Intel Special 256GB",
    "cores": 20,
    "ram": "256GB DDR3+",
-   "disk": "2TB SSD+2TB NVMe",
-   "price": 374.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
+   "disk": "2TB SSD+2TB NVMe"
   },
-  {
+  "ND 21": {
+   "available": true,
+   "price": 1497.0,
    "name": "Server Intel Core i9 14900K",
    "cores": 24,
    "ram": "192GB DDR5",
-   "disk": "2x4TB NVMe",
-   "price": 749.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
+   "disk": "2x4TB NVMe"
   },
-  {
+  "ND 22": {
+   "available": true,
+   "price": 7497.0,
    "name": "Server Dual Xeon Plat. 8160",
    "cores": 48,
    "ram": "1024GB DDR4",
-   "disk": "2TB NVMe+4x2TB SSD",
-   "price": 3749.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
+   "disk": "2TB NVMe+4x2TB SSD"
   },
-  {
+  "ND 23": {
+   "available": true,
+   "price": 17997.0,
    "name": "Server AMD Threadripper 7995WX",
    "cores": 96,
    "ram": "2048GB DDR5",
-   "disk": "6x4TB NVMe",
-   "price": 8999.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
+   "disk": "6x4TB NVMe"
   },
-  {
-   "name": "Server Intel Atom D525",
-   "cores": "2",
-   "ram": "8GB DDR3",
-   "disk": "64GB SSD+1TB HD",
-   "price": 44.0,
-   "stock": [],
-   "pre_order": false,
-   "stock_signal": true
+  "ND 24": {
+   "available": false,
+   "price": null
+  },
+  "ND 11": {
+   "available": false,
+   "price": null
   }
- ],
+ },
  "hosting": {
   "hosting-starter": {
    "name": "Starter",
-   "price": 8.0,
-   "renewal": 21.0,
-   "stock_signal": false,
-   "read_at": "2026-12-24T22:11:00+00:00",
-   "renewal_price": 21,
-   "renewal_cost": 13.79
+   "price": 15.0,
+   "renewal": 42.0
   },
   "hosting-business": {
    "name": "Business",
-   "price": 12.0,
-   "renewal": 28.0,
-   "stock_signal": false,
-   "read_at": "2026-12-24T22:11:00+00:00",
-   "renewal_price": 28,
-   "renewal_cost": 18.29
+   "price": 24.0,
+   "renewal": 55.0
   },
   "hosting-ecommerce": {
    "name": "eCommerce Essentials",
-   "price": 24.0,
-   "renewal": 42.0,
-   "stock_signal": false,
-   "read_at": "2026-12-24T22:11:00+00:00",
-   "renewal_price": 42,
-   "renewal_cost": 27.49
+   "price": 48.0,
+   "renewal": 83.0
   }
  },
  "services": {
   "managed-infrastructure-starter": {
    "name": "Starter",
-   "price": 200,
-   "stock_signal": false
+   "price": 200
   },
   "managed-infrastructure-business": {
    "name": "Business",
-   "price": 350,
-   "stock_signal": false
+   "price": 350
   },
   "managed-infrastructure-professional": {
    "name": "Professional",
-   "price": 600,
-   "stock_signal": false
+   "price": 600
   },
   "managed-it-support-essential": {
    "name": "Essential",
-   "price": 200,
-   "stock_signal": false
+   "price": 200
   },
   "managed-it-support-business": {
    "name": "Business",
-   "price": 500,
-   "stock_signal": false
+   "price": 500
   },
   "infrastructure-management": {
    "name": "Infrastructure Management",
-   "price": 200,
-   "stock_signal": false
+   "price": 200
   }
  },
  "fixed_services": {
@@ -750,20 +369,16 @@
  },
  "domains": {
   "com": {
-   "price": 9.48,
-   "note": "registrar first-year price read at the same sync as the plans"
+   "price": 9.48
   },
   "net": {
-   "price": 11.38,
-   "note": "registrar first-year price read at the same sync as the plans"
+   "price": 11.38
   },
   "org": {
-   "price": 10.68,
-   "note": "registrar first-year price read at the same sync as the plans"
+   "price": 10.68
   },
   "com-renewal": {
-   "price": 19.98,
-   "note": "registrar renewal price read at the same sync as the plans"
+   "price": 19.98
   }
  }
 }
