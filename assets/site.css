@@ -6970,3 +6970,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .site-price-local { display: inline; }
 html[dir="rtl"] .site-price-local { display: block; }
 .site-price-local-f { white-space: nowrap; }
+
+/* the company introduction on the about page: a short block of prose, no portrait */
+.site-about-intro { max-width: 820px; }
+.site-about-intro .site-h3 { margin: 0 0 14px; }
+.site-about-intro p { font-size: 16.5px; line-height: 1.75; color: #2b2b3a; margin: 0 0 16px; }
+.site-about-intro .site-portrait-name { font-size: 20px; font-weight: 800; color: #2d144b; margin: 26px 0 2px; }
+.site-about-intro .site-portrait-title { font-size: 14px; font-weight: 600; color: #5b4b6e; margin: 0; }
