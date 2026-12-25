@@ -1,0 +1,51 @@
+name: px92
+
+# The header button that lives inside the mobile menu carried the arrow as the HTML
+# entity &#8594; instead of the character, so the Arabic pages still pointed right there.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px92.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point the entity arrow left on the Arabic pages
+        run: |
+          set -e
+          find ar -name '*.html' -print0 | xargs -0 sed -i 's/aria-hidden="true">&#8594;<\/span>/aria-hidden="true">\&#8592;<\/span>/g'
+      - name: Check
+        run: |
+          set -e
+          left=$(grep -rl 'aria-hidden="true">&#8592;</span>' ar --include='*.html' | wc -l)
+          right=$(grep -rl 'aria-hidden="true">&#8594;</span>' ar --include='*.html' | wc -l)
+          echo "arabic pages pointing left: $left, pointing right: $right"
+          test "$right" -eq 0
+          test "$left" -ge 60
+          en=$(grep -rl 'aria-hidden="true">&#8594;</span>' --include='*.html' . | grep -v '^./ar/' | wc -l)
+          echo "english pages still pointing right: $en"
+          test "$en" -ge 40
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px92.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "The arrow inside the mobile header button points left on the Arabic pages too"
+          git push
