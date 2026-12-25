@@ -5,7 +5,7 @@ BASE='https://nawar-it.github.io'
 d=json.load(open(ROOT+'/data/prices.json'))
 
 def fam_plans(codes):
-    ps=[v['price'] for k,v in d['plans'].items() if any(k.startswith(c) for c in codes) and v.get('price')]
+    ps=[v['price'] for k,v in d['plans'].items() if any(k.startswith(c) for c in codes) and v.get('price') and not v.get('hidden')]
     return len(ps), min(ps), max(ps)
 
 host=[v['price'] for v in d['hosting'].values()]
