@@ -1,0 +1,30 @@
+name: px24
+on:
+  push:
+    paths:
+      - '.github/workflows/px24.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Space before the local figure
+        run: |
+          set -e
+          unzip -o -q px24.zip -d .
+          python3 sync/sync_prices.py --check
+          python3 sync/check_local_prices.py
+          echo 'spacing fixed, figures unchanged'
+      - name: Commit
+        run: |
+          set -e
+          rm -f px24.zip
+          git rm -q --ignore-unmatch .github/workflows/px24.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "A space between the dollar figure and the local one"
+          git push
