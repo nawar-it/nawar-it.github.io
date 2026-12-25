@@ -1,0 +1,44 @@
+name: px46
+on:
+  push:
+    paths:
+      - '.github/workflows/px46.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the read
+        run: |
+          set -e
+          unzip -o -q px46.zip -d .
+      - name: The read parses; the dry run says what the engine would do
+        run: |
+          set -e
+          python3 - <<'CHK'
+          import json
+          d = json.load(open('sync/vendor-read.json', encoding='utf-8'))
+          assert d['read_at'], 'no read_at'
+          assert len(d['source-a']['vps']) == 6, len(d['source-a']['vps'])
+          assert len(d['source-a']['storage']) == 5, len(d['source-a']['storage'])
+          assert len(d['source-b']) == 23, len(d['source-b'])
+          names = {(r['name'], r['ram']) for r in d['source-b']}
+          assert ('Server AMD Ryzen 5900X', '128GB DDR4') in names, 'the new row is missing'
+          assert ('Server AMD Ryzen 3700X', '64GB DDR4') not in names
+          assert ('Server AMD Ryzen 7700', '128GB DDR5') not in names
+          print('read parses: 6 vps, 5 storage, 23 dedicated rows')
+          CHK
+          python3 sync/price_sync.py --dry-run | tee /tmp/dry.txt
+      - name: Commit
+        run: |
+          set -e
+          rm -f px46.zip
+          git rm -q --ignore-unmatch .github/workflows/px46.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Supplier read 25 December 14:52 UTC: ND 24 and ND 11 are gone from Source B, ND 25 is new"
+          git push
