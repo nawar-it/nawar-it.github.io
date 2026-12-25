@@ -1,0 +1,45 @@
+name: px52
+on:
+  push:
+    paths:
+      - '.github/workflows/px52.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove the price-changes page and apply the sitemap
+        run: |
+          set -e
+          git rm -r -q --ignore-unmatch price-changes ar/price-changes preview/price-changes
+          unzip -o -q px52.zip -d .
+      - name: Nothing points at it any more
+        run: |
+          set -e
+          python3 - <<'CHK'
+          import glob, os
+          assert not os.path.exists('price-changes'), 'page still there'
+          assert not os.path.exists('ar/price-changes'), 'arabic page still there'
+          assert 'price-changes' not in open('sitemap.xml', encoding='utf-8').read()
+          for p in glob.glob('**/*.html', recursive=True):
+              h = open(p, encoding='utf-8').read()
+              assert 'price-changes' not in h, p
+          print('price-changes gone: page, arabic page, preview, sitemap, every link')
+          CHK
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          rm -f px52.zip
+          git rm -q --ignore-unmatch .github/workflows/px52.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "The price-changes page is gone: it showed what we pay"
+          git push
