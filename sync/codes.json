@@ -4,6 +4,7 @@
  "amd epyc 4545p|64gb ddr5|1tb nvme": "ND 15",
  "amd ryzen 5600x|64gb ddr4|512gb nvme": "ND 8",
  "amd ryzen 5800x|128gb ddr4|1tb nvme": "ND 10",
+ "amd ryzen 5900x|128gb ddr4|2tb nvme": "ND 25",
  "amd ryzen 7700|128gb ddr5|2x1tb nvme": "ND 11",
  "amd ryzen 7900|192gb ddr5|2x4tb nvme": "ND 13",
  "amd ryzen 9950x|192gb ddr5|2x4tb nvme": "ND 18",
