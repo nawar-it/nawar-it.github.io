@@ -1,0 +1,38 @@
+name: px23
+on:
+  push:
+    paths:
+      - '.github/workflows/px23.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Local currency is a stored figure, not a lookup
+        run: |
+          set -e
+          unzip -o -q px23.zip -d .
+          python3 sync/sync_prices.py --check
+          python3 sync/check_local_prices.py
+          if grep -q 'open.er-api\|fetch(' assets/local.js; then
+            echo 'the local currency script calls out to the network'
+            exit 1
+          fi
+          if grep -q 'open.er-api' assets/currency.js; then
+            echo 'the price script calls out to the network'
+            exit 1
+          fi
+          echo 'every local figure is the stored rate applied to the dollar price'
+      - name: Commit
+        run: |
+          set -e
+          rm -f px23.zip
+          git rm -q --ignore-unmatch .github/workflows/px23.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Local currency beside the dollar price, from a stored rate table with a date per currency"
+          git push
