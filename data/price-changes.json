@@ -404,5 +404,12 @@
   "action": "unavailable",
   "before": 44.0,
   "after": null
+ },
+ {
+  "at": "2026-12-25T03:52:40+00:00",
+  "plan": "ND 5",
+  "action": "added",
+  "before": null,
+  "after": 44.0
  }
 ]

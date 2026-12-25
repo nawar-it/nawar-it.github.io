@@ -5,7 +5,7 @@
   "NV 4": {
    "price": 12.0,
    "stock_signal": false,
-   "read_at": "2026-12-25T01:00:28+00:00",
+   "read_at": "2026-12-25T03:52:36+00:00",
    "cores": 4,
    "ram": "8 GB",
    "disk": "100 GB SSD"
@@ -13,7 +13,7 @@
   "NV 6": {
    "price": 15.0,
    "stock_signal": false,
-   "read_at": "2026-12-25T01:00:28+00:00",
+   "read_at": "2026-12-25T03:52:36+00:00",
    "cores": 6,
    "ram": "12 GB",
    "disk": "200 GB SSD"
@@ -21,7 +21,7 @@
   "NV 8": {
    "price": 28.0,
    "stock_signal": false,
-   "read_at": "2026-12-25T01:00:28+00:00",
+   "read_at": "2026-12-25T03:52:36+00:00",
    "cores": 8,
    "ram": "24 GB",
    "disk": "300 GB SSD"
@@ -29,7 +29,7 @@
   "NV 12": {
    "price": 49.0,
    "stock_signal": false,
-   "read_at": "2026-12-25T01:00:28+00:00",
+   "read_at": "2026-12-25T03:52:36+00:00",
    "cores": 12,
    "ram": "48 GB",
    "disk": "400 GB SSD"
@@ -37,7 +37,7 @@
   "NV 16": {
    "price": 72.0,
    "stock_signal": false,
-   "read_at": "2026-12-25T01:00:28+00:00",
+   "read_at": "2026-12-25T03:52:36+00:00",
    "cores": 16,
    "ram": "64 GB",
    "disk": "500 GB SSD"
@@ -45,7 +45,7 @@
   "NV 18": {
    "price": 94.0,
    "stock_signal": false,
-   "read_at": "2026-12-25T01:00:28+00:00",
+   "read_at": "2026-12-25T03:52:36+00:00",
    "cores": 18,
    "ram": "96 GB",
    "disk": "600 GB SSD"
@@ -53,7 +53,7 @@
   "NS 1": {
    "price": 12.0,
    "stock_signal": false,
-   "read_at": "2026-12-25T01:00:28+00:00",
+   "read_at": "2026-12-25T03:52:36+00:00",
    "cores": 2,
    "ram": "4 GB",
    "disk": "300 GB SSD"
@@ -61,7 +61,7 @@
   "NS 2": {
    "price": 15.0,
    "stock_signal": false,
-   "read_at": "2026-12-25T01:00:28+00:00",
+   "read_at": "2026-12-25T03:52:36+00:00",
    "cores": 3,
    "ram": "8 GB",
    "disk": "400 GB SSD"
@@ -69,7 +69,7 @@
   "NS 3": {
    "price": 28.0,
    "stock_signal": false,
-   "read_at": "2026-12-25T01:00:28+00:00",
+   "read_at": "2026-12-25T03:52:36+00:00",
    "cores": 6,
    "ram": "18 GB",
    "disk": "1000 GB SSD"
@@ -77,7 +77,7 @@
   "NS 4": {
    "price": 49.0,
    "stock_signal": false,
-   "read_at": "2026-12-25T01:00:28+00:00",
+   "read_at": "2026-12-25T03:52:36+00:00",
    "cores": 8,
    "ram": "30 GB",
    "disk": "1200 GB SSD"
@@ -85,7 +85,7 @@
   "NS 5": {
    "price": 72.0,
    "stock_signal": false,
-   "read_at": "2026-12-25T01:00:28+00:00",
+   "read_at": "2026-12-25T03:52:36+00:00",
    "cores": 14,
    "ram": "50 GB",
    "disk": "1400 GB SSD"
@@ -94,25 +94,25 @@
    "available": true,
    "price": 89.0,
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 2": {
    "available": true,
    "price": 179.0,
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 4": {
    "available": true,
    "price": 314.0,
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 3": {
    "available": true,
    "price": 209.0,
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 6": {
    "available": true,
@@ -122,7 +122,7 @@
    "ram": "16GB DDR3",
    "disk": "4x8TB HD",
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 7": {
    "available": true,
@@ -132,7 +132,7 @@
    "ram": "32GB DDR3",
    "disk": "2x20TB HD",
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 8": {
    "available": true,
@@ -142,7 +142,7 @@
    "ram": "64GB DDR4",
    "disk": "512GB NVMe",
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 9": {
    "available": true,
@@ -152,7 +152,7 @@
    "ram": "256GB DDR3+",
    "disk": "4x2TB SSD",
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 10": {
    "available": true,
@@ -162,7 +162,7 @@
    "ram": "128GB DDR4",
    "disk": "1TB NVMe",
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 11": {
    "available": true,
@@ -172,7 +172,7 @@
    "ram": "128GB DDR5",
    "disk": "2x1TB NVMe",
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 12": {
    "available": true,
@@ -182,7 +182,7 @@
    "ram": "32GB DDR4",
    "disk": "4x20TB HD",
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 13": {
    "available": true,
@@ -192,7 +192,7 @@
    "ram": "192GB DDR5",
    "disk": "2x4TB NVMe",
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 14": {
    "available": true,
@@ -202,7 +202,7 @@
    "ram": "128GB DDR5",
    "disk": "2x2TB NVMe",
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 15": {
    "available": true,
@@ -212,7 +212,7 @@
    "ram": "64GB DDR5",
    "disk": "1TB NVMe",
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 16": {
    "available": true,
@@ -222,7 +222,7 @@
    "ram": "128GB DDR5",
    "disk": "2TB NVMe",
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 17": {
    "available": true,
@@ -232,7 +232,7 @@
    "ram": "256GB DDR5",
    "disk": "4TB NVMe",
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 18": {
    "available": true,
@@ -242,7 +242,7 @@
    "ram": "192GB DDR5",
    "disk": "2x4TB NVMe",
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 19": {
    "available": true,
@@ -252,7 +252,7 @@
    "ram": "256GB DDR5",
    "disk": "2x4TB NVMe",
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 20": {
    "available": true,
@@ -262,7 +262,7 @@
    "ram": "256GB DDR3+",
    "disk": "2TB SSD+2TB NVMe",
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 21": {
    "available": true,
@@ -272,7 +272,7 @@
    "ram": "192GB DDR5",
    "disk": "2x4TB NVMe",
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 22": {
    "available": true,
@@ -282,7 +282,7 @@
    "ram": "1024GB DDR4",
    "disk": "2TB NVMe+4x2TB SSD",
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 23": {
    "available": true,
@@ -292,13 +292,17 @@
    "ram": "2048GB DDR5",
    "disk": "6x4TB NVMe",
    "stock_signal": true,
-   "read_at": "2026-12-25T01:00:28+00:00"
+   "read_at": "2026-12-25T03:52:36+00:00"
   },
   "ND 5": {
-   "available": false,
-   "price": null,
+   "available": true,
+   "price": 44.0,
+   "name": "Server Intel Atom D525",
+   "cores": "2",
+   "ram": "8GB DDR3",
+   "disk": "64GB SSD+1TB HD",
    "stock_signal": true,
-   "note": "its supplier row is not in today's read"
+   "read_at": "2026-12-25T03:52:36+00:00"
   }
  },
  "dedicated": [
@@ -531,6 +535,16 @@
    "stock": [],
    "pre_order": false,
    "stock_signal": true
+  },
+  {
+   "name": "Server Intel Atom D525",
+   "cores": "2",
+   "ram": "8GB DDR3",
+   "disk": "64GB SSD+1TB HD",
+   "price": 44.0,
+   "stock": [],
+   "pre_order": false,
+   "stock_signal": true
   }
  ],
  "hosting": {
@@ -540,8 +554,8 @@
    "renewal": 21.0,
    "stock_signal": false,
    "read_at": "2026-12-24T22:11:00+00:00",
-   "renewal_cost": 13.79,
-   "renewal_price": 21
+   "renewal_price": 21,
+   "renewal_cost": 13.79
   },
   "hosting-business": {
    "name": "Business",
@@ -549,8 +563,8 @@
    "renewal": 28.0,
    "stock_signal": false,
    "read_at": "2026-12-24T22:11:00+00:00",
-   "renewal_cost": 18.29,
-   "renewal_price": 28
+   "renewal_price": 28,
+   "renewal_cost": 18.29
   },
   "hosting-ecommerce": {
    "name": "eCommerce Essentials",
@@ -558,8 +572,8 @@
    "renewal": 42.0,
    "stock_signal": false,
    "read_at": "2026-12-24T22:11:00+00:00",
-   "renewal_cost": 27.49,
-   "renewal_price": 42
+   "renewal_price": 42,
+   "renewal_cost": 27.49
   }
  },
  "services": {
