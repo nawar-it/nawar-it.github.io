@@ -1,0 +1,73 @@
+name: px89
+
+# /plans/ and /ar/plans/: every plan family on one page, each starting price read from
+# data/prices.json, and the hero button in both languages pointing there.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px89.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: |
+          set -e
+          unzip -o -q px89.zip -d .
+          rm -f px89.zip
+      - name: Both plan pages are whole and priced from the data file
+        run: |
+          set -e
+          python3 - <<'CHK'
+          import json, re
+          data = json.load(open('data/prices.json', encoding='utf-8'))
+          known = {v['price'] for v in data['plans'].values() if v.get('price')}
+          known |= {v['price'] for v in data['hosting'].values()}
+          known |= {v['price'] for v in data['services'].values()}
+          for page, lang in [('plans/index.html', 'en'), ('ar/plans/index.html', 'ar')]:
+              s = open(page, encoding='utf-8').read()
+              assert s.count('site-article-card') == 4, page + ': expected four families'
+              prices = [int(x) for x in re.findall(r'data-usd="(\d+)"', s)]
+              assert len(prices) == 4, page + ': four starting prices'
+              for p in prices:
+                  assert p in known, page + ': %d is not in data/prices.json' % p
+              assert 'hreflang="x-default" href="https://nawar-it.github.io/plans/"' in s, page + ': x-default'
+              assert 'id="site-main"' in s and 'cloudflareinsights' in s, page + ': shell'
+              for href in ['/hosting/', '/vps/', '/dedicated/', '/managed/']:
+                  target = ('/ar' + href) if lang == 'ar' else href
+                  assert 'href="%s"' % target in s, page + ': missing ' + target
+              print(page, 'ok', prices)
+          for page, href in [('index.html', '/plans/'), ('ar/index.html', '/ar/plans/')]:
+              s = open(page, encoding='utf-8').read()
+              assert 'class="nx2-btn nx2-btn-primary" href="%s"' % href in s, page + ': hero button'
+              print(page, 'hero ->', href)
+          sitemap = open('sitemap.xml', encoding='utf-8').read()
+          assert sitemap.count('<url>') == 140, 'sitemap should hold 140 urls'
+          assert 'https://nawar-it.github.io/plans/' in sitemap
+          assert 'https://nawar-it.github.io/ar/plans/' in sitemap
+          print('sitemap 140')
+          CHK
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px89.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "A plans page in both languages, priced from data/prices.json, and the hero button pointing at it"
+          git push
