@@ -1,0 +1,74 @@
+name: px72
+
+# Two things the owner asked for, in this order: a check that fails the build when anything in
+# this public repository names a supplier or a cost price, and then a history rewrite that
+# removes the preview pages (and the sentence in them) from every commit.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px72.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack the check and the reworded scripts
+        run: |
+          set -e
+          unzip -o -q px72.zip -d .
+          rm -f px72.zip
+      - name: Retire this workflow and commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px72.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "A check that this public repository carries no supplier or cost-price text"
+      - name: The check passes, and so do the price gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Keep the old history on a backup branch first
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          git push "https://x-access-token:${TOKEN}@github.com/nawar-it/nawar-it.github.io.git" HEAD:refs/heads/backup-pre-purge
+      - name: Rewrite every commit without the preview paths
+        run: |
+          set -e
+          pip install --quiet git-filter-repo
+          git filter-repo --force --invert-paths --path preview --path ar/preview
+          echo "commits after the rewrite: $(git rev-list --count HEAD)"
+      - name: The sentence is gone from all of history
+        run: |
+          set -e
+          if git log --all --oneline -S 'REMOVED' | grep -q .; then
+            echo "the sentence is still in history"
+            exit 1
+          fi
+          if git rev-list --all --objects | grep -E '(^| )preview/' | grep -q .; then
+            echo "a preview path is still in history"
+            exit 1
+          fi
+          echo "history is clean"
+      - name: Force the rewritten history to main
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/nawar-it/nawar-it.github.io.git"
+          git push --force origin main
