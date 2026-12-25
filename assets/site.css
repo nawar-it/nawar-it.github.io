@@ -7028,3 +7028,6 @@ html[dir="rtl"] .site-price-local { display: block; }
 @media (max-width: 640px) {
   .site-table-plans td:nth-child(3) { white-space: normal; }
 }
+
+/* px103: the local-currency figure under a table price is Arabic text inside a left-to-right price cell; without its own direction the riyal/EGP suffix collides with the digits */
+[dir='rtl'] .site-table-plans td:nth-child(3) .site-price-local { direction: rtl; unicode-bidi: isolate; }
