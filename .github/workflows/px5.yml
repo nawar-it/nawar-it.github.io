@@ -1,0 +1,36 @@
+name: px5
+on:
+  push:
+    paths:
+      - '.github/workflows/px5.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The date the prices were read is today in Cairo
+        run: |
+          set -e
+          unzip -o -q px5.zip -d .
+          python3 - <<'CHK'
+          import re
+          en = open('hosting/index.html', encoding='utf-8').read()
+          ar = open('ar/hosting/index.html', encoding='utf-8').read()
+          assert 'read from source-c.com on 25 December 2026' in en, re.findall(r'read from source-c.com on [^.]*', en)
+          assert 'source-c.com في ٢٥ ديسمبر ٢٠٢٦' in ar
+          assert 'checked 25 December 2026' in open('dedicated/index.html', encoding='utf-8').read()
+          print('dates are today in Cairo')
+          CHK
+      - name: Commit
+        run: |
+          set -e
+          rm -f px5.zip
+          git rm -q --ignore-unmatch .github/workflows/px5.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "The price dates on the hosting and dedicated pages say today, in Cairo time"
+          git push
