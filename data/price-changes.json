@@ -411,5 +411,12 @@
   "action": "added",
   "before": null,
   "after": 44.0
+ },
+ {
+  "at": "2026-12-25T07:47:16+00:00",
+  "plan": "ND 24",
+  "action": "added",
+  "before": null,
+  "after": 239.0
  }
 ]

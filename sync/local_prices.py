@@ -99,6 +99,19 @@ def build_notes(arabic):
 CONTAINER = '<span class="site-price-local">'
 
 
+CARD_PRICE = re.compile(r'(<(?:p|span|div) class="[^"]*(?:site-plan-card-price|site-side-price|site-floor-value)[^"]*"[^>]*data-usd="([0-9.]+)"[^>]*>)(.*?)(</(?:p|span|div)>)', re.S)
+
+
+def add_missing(html, arabic):
+    """Give a local figure to any price element that has none yet."""
+    def sub(m):
+        head, usd, body, tail = m.groups()
+        if 'site-price-local' in body:
+            return m.group(0)
+        return head + body + build_span(usd, arabic) + tail
+    return CARD_PRICE.sub(sub, html)
+
+
 def rerender(html, arabic):
     """Rewrite every existing local-price container from the dollar price beside it."""
     out, i = [], 0
@@ -156,6 +169,8 @@ def main():
                     return m.group(0)
                 return build_span(v.group(1), arabic)
             new = PRICE.sub(price_sub, new)
+            # a price that arrived without a local figure (a card added by the price engine)
+            new = add_missing(new, arabic)
             # a page already carrying the per-currency figures: rewrite them from the data
             new = rerender(new, arabic)
             new = RATENOTE.sub(build_notes(arabic), new)

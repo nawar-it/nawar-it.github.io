@@ -94,25 +94,51 @@
    "available": true,
    "price": 89.0,
    "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
+   "read_at": "2026-12-25T06:50:47+00:00",
+   "name": "Server Intel Special",
+   "cores": 4,
+   "ram": "32GB DDR3",
+   "disk": "1TB SSD"
   },
   "ND 2": {
    "available": true,
    "price": 179.0,
    "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
+   "read_at": "2026-12-25T06:50:47+00:00",
+   "name": "Server Intel Special 64GB",
+   "cores": 4,
+   "ram": "64GB DDR4",
+   "disk": "2x2TB SSD"
+  },
+  "ND 24": {
+   "available": true,
+   "price": 239.0,
+   "stock_signal": true,
+   "read_at": "2026-12-25T06:50:47+00:00",
+   "name": "Server AMD Ryzen 3700X",
+   "cores": 8,
+   "ram": "64GB DDR4",
+   "disk": "2x512GB NVMe"
   },
   "ND 4": {
    "available": true,
    "price": 314.0,
    "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
+   "read_at": "2026-12-25T06:50:47+00:00",
+   "name": "Server AMD Ryzen 3700X",
+   "cores": 8,
+   "ram": "128GB DDR4",
+   "disk": "2x1TB NVMe"
   },
   "ND 3": {
    "available": true,
    "price": 209.0,
    "stock_signal": true,
-   "read_at": "2026-12-25T06:50:47+00:00"
+   "read_at": "2026-12-25T06:50:47+00:00",
+   "name": "Server Intel Core i7 9700K",
+   "cores": 8,
+   "ram": "64GB DDR4",
+   "disk": "512GB NVMe SSD"
   },
   "ND 6": {
    "available": true,

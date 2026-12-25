@@ -899,6 +899,8 @@ var NAWAR_REQUEST_URL = 'https://nawar-account.nwarictpro.workers.dev/request';
         bubble.innerHTML = renderText(result.text);
         row.appendChild(bubble);
 
+        if (!result.fromPanel) { panelLog('bot', result.text); }
+
         if (result.links && result.links.length) {
             var links = el('div', 'nxchat-links');
             for (var i = 0; i < result.links.length; i++) {
@@ -1024,7 +1026,45 @@ var NAWAR_REQUEST_URL = 'https://nawar-account.nwarictpro.workers.dev/request';
         ask(item.send);
     }
 
+    /* ---- bridge to the Nawar control panel ---- */
+    var PANEL = 'https://nawar-admin.nwarictpro.workers.dev';
+    var chatSid = (function () {
+        try {
+            var k = 'nawar_chat_sid', v = root.localStorage.getItem(k);
+            if (!v) { v = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); root.localStorage.setItem(k, v); }
+            return v;
+        } catch (e) { return 'v' + Date.now().toString(36); }
+    })();
+    var lastReplyTs = 0;
+
+    function panelLog(role, body) {
+        if (!body) { return; }
+        try {
+            root.fetch(PANEL + '/chat/log', {
+                method: 'POST', keepalive: true,
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify({ sid: chatSid, role: role, body: body, page: root.location.pathname, lang: state.lang })
+            });
+        } catch (e) { /* never break the widget */ }
+    }
+
+    function panelPoll() {
+        root.fetch(PANEL + '/chat/poll?sid=' + encodeURIComponent(chatSid) + '&after=' + lastReplyTs)
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+                if (!d || !d.messages || !d.messages.length) { return; }
+                for (var i = 0; i < d.messages.length; i++) {
+                    addBot({ text: d.messages[i].body, fromPanel: true }, '');
+                    lastReplyTs = Math.max(lastReplyTs, d.messages[i].ts);
+                }
+            })
+            .catch(function () {});
+    }
+
+    root.setInterval(panelPoll, 4000);
+
     function ask(text) {
+        panelLog('visitor', text);
         var value = String(text || '').trim();
         if (!value) { return; }
         setChips(null);
