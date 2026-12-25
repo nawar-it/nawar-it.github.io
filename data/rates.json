@@ -1,10 +1,110 @@
 {
+ "USD": {
+  "name": "US dollar",
+  "per_usd": 1.0,
+  "basis": "the price itself",
+  "as_of": "2026-12-25",
+  "read_at": "2026-12-25T01:06:35+00:00",
+  "source": "not applicable - the price is in dollars",
+  "source_url": ""
+ },
  "EGP": {
   "per_usd": 53.9283,
   "basis": "CBE average market rate, sell side (what a bank charges for a dollar)",
   "as_of": "2026-12-24",
   "read_at": "2026-12-25T02:21:00+02:00",
   "source": "Central Bank of Egypt",
-  "source_url": "https://www.cbe.org.eg/en/economic-research/statistics/exchange-rates"
+  "source_url": "https://www.cbe.org.eg/en/economic-research/statistics/exchange-rates",
+  "name": "Egyptian pound"
+ },
+ "EUR": {
+  "name": "Euro",
+  "per_usd": 0.934272,
+  "basis": "mid-market rate, cross-checked against the ECB daily reference rate",
+  "as_of": "2026-12-25",
+  "read_at": "2026-12-25T01:06:35+00:00",
+  "source": "open.er-api.com (central-bank mid-market aggregate)",
+  "source_url": "https://open.er-api.com/v6/latest/USD"
+ },
+ "GBP": {
+  "name": "Pound sterling",
+  "per_usd": 0.782334,
+  "basis": "mid-market rate, cross-checked against the ECB daily reference rate",
+  "as_of": "2026-12-25",
+  "read_at": "2026-12-25T01:06:35+00:00",
+  "source": "open.er-api.com (central-bank mid-market aggregate)",
+  "source_url": "https://open.er-api.com/v6/latest/USD"
+ },
+ "SAR": {
+  "name": "Saudi riyal",
+  "per_usd": 3.75,
+  "basis": "mid-market rate; the riyal is pegged to the dollar",
+  "as_of": "2026-12-25",
+  "read_at": "2026-12-25T01:06:35+00:00",
+  "source": "open.er-api.com (central-bank mid-market aggregate)",
+  "source_url": "https://open.er-api.com/v6/latest/USD"
+ },
+ "AED": {
+  "name": "UAE dirham",
+  "per_usd": 3.6725,
+  "basis": "mid-market rate; the dirham is pegged to the dollar",
+  "as_of": "2026-12-25",
+  "read_at": "2026-12-25T01:06:35+00:00",
+  "source": "open.er-api.com (central-bank mid-market aggregate)",
+  "source_url": "https://open.er-api.com/v6/latest/USD"
+ },
+ "QAR": {
+  "name": "Qatari riyal",
+  "per_usd": 3.64,
+  "basis": "mid-market rate; the riyal is pegged to the dollar",
+  "as_of": "2026-12-25",
+  "read_at": "2026-12-25T01:06:35+00:00",
+  "source": "open.er-api.com (central-bank mid-market aggregate)",
+  "source_url": "https://open.er-api.com/v6/latest/USD"
+ },
+ "KWD": {
+  "name": "Kuwaiti dinar",
+  "per_usd": 0.311477,
+  "basis": "mid-market rate",
+  "as_of": "2026-12-25",
+  "read_at": "2026-12-25T01:06:35+00:00",
+  "source": "open.er-api.com (central-bank mid-market aggregate)",
+  "source_url": "https://open.er-api.com/v6/latest/USD"
+ },
+ "JOD": {
+  "name": "Jordanian dinar",
+  "per_usd": 0.709,
+  "basis": "mid-market rate; the dinar is pegged to the dollar",
+  "as_of": "2026-12-25",
+  "read_at": "2026-12-25T01:06:35+00:00",
+  "source": "open.er-api.com (central-bank mid-market aggregate)",
+  "source_url": "https://open.er-api.com/v6/latest/USD"
+ },
+ "OMR": {
+  "name": "Omani rial",
+  "per_usd": 0.384497,
+  "basis": "mid-market rate; the rial is pegged to the dollar",
+  "as_of": "2026-12-25",
+  "read_at": "2026-12-25T01:06:35+00:00",
+  "source": "open.er-api.com (central-bank mid-market aggregate)",
+  "source_url": "https://open.er-api.com/v6/latest/USD"
+ },
+ "BHD": {
+  "name": "Bahraini dinar",
+  "per_usd": 0.376,
+  "basis": "mid-market rate; the dinar is pegged to the dollar",
+  "as_of": "2026-12-25",
+  "read_at": "2026-12-25T01:06:35+00:00",
+  "source": "open.er-api.com (central-bank mid-market aggregate)",
+  "source_url": "https://open.er-api.com/v6/latest/USD"
+ },
+ "TRY": {
+  "name": "Turkish lira",
+  "per_usd": 51.615627,
+  "basis": "mid-market rate",
+  "as_of": "2026-12-25",
+  "read_at": "2026-12-25T01:06:35+00:00",
+  "source": "open.er-api.com (central-bank mid-market aggregate)",
+  "source_url": "https://open.er-api.com/v6/latest/USD"
  }
 }
