@@ -6977,3 +6977,11 @@ html[dir="rtl"] .site-price-local { display: block; }
 .site-about-intro p { font-size: 16.5px; line-height: 1.75; color: #2b2b3a; margin: 0 0 16px; }
 .site-about-intro .site-portrait-name { font-size: 20px; font-weight: 800; color: #2d144b; margin: 26px 0 2px; }
 .site-about-intro .site-portrait-title { font-size: 14px; font-weight: 600; color: #5b4b6e; margin: 0; }
+
+/* px95: on a phone the top bar keeps only the phone number and WhatsApp; in Arabic the arrow in the button at the end of an article points left */
+@media (max-width: 700px) {
+  .site-utility-left .site-utility-item { display: none; }
+  .site-utility-left .site-utility-wa,
+  .site-utility-left a[href^="tel:"] { display: inline-flex; align-items: center; }
+}
+[dir='rtl'] .site-article-cta svg { transform: scaleX(-1); }
