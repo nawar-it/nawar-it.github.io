@@ -1,0 +1,36 @@
+name: px27
+on:
+  push:
+    paths:
+      - '.github/workflows/px27.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: One price file, and a gate that means it
+        run: |
+          set -e
+          unzip -o -q px27.zip -d .
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+          if grep -rl 'data-usd="11.55"' --include='*.html' . | head -1 | grep -q .; then
+            echo 'a stale VPS price is still on a page'
+            exit 1
+          fi
+          echo 'every figure on the site is a price the file knows'
+      - name: Commit
+        run: |
+          set -e
+          rm -f px27.zip
+          git rm -q --ignore-unmatch .github/workflows/px27.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "The 28 fixed-scope services live in the price file; a gate that fails on any unknown figure; CSP meta on every page"
+          git push
