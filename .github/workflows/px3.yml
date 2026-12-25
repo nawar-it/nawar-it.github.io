@@ -1,0 +1,70 @@
+name: px3
+on:
+  push:
+    paths:
+      - '.github/workflows/px3.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Portal links, exact prices, Source C priced live
+        run: |
+          set -e
+          test -f px2.zip
+          unzip -o -q px2.zip -d .
+          python3 - <<'CHK'
+          import json, os, re
+          from decimal import Decimal
+          def text(v):
+              d = Decimal(str(v))
+              if d == d.to_integral_value():
+                  return '{:,}'.format(int(d))
+              return '{:,.{p}f}'.format(d, p=max(2, -d.normalize().as_tuple().exponent))
+          old = new = bad = 0
+          pat = re.compile(r'data-usd="([0-9.]+)"[^>]*>\$([0-9,]+(?:\.[0-9]+)?)')
+          for base, dirs, fs in os.walk('.'):
+              dirs[:] = [d for d in dirs if d != '.git']
+              for f in fs:
+                  if not f.endswith('.html'):
+                      continue
+                  p = os.path.join(base, f)
+                  h = open(p, encoding='utf-8').read()
+                  old += h.count('nawar-account.nwarictpro.workers.dev/request')
+                  new += h.count('nawar-admin.nwarictpro.workers.dev/my')
+                  for m in pat.finditer(h):
+                      if m.group(2) != text(m.group(1)):
+                          bad += 1
+          assert old == 0, 'old worker linked %d times' % old
+          assert new >= 700, new
+          assert bad == 0, 'rounded figures: %d' % bad
+          js = open('assets/currency.js', encoding='utf-8').read()
+          assert 'toFixed(2)' in js and 'toFixed(3)' in js
+          ded = open('dedicated/index.html', encoding='utf-8').read()
+          assert ded.count('<article class="site-plan-card"') == 23
+          assert '$43.50' in ded and '$8,998.50' in ded
+          assert 'from $74 ' not in ded, 'stale from-price in the meta description'
+          hos = open('hosting/index.html', encoding='utf-8').read()
+          assert hos.count('Source C shared hosting') == 3
+          assert 'data-usd="7.485">$7.485' in hos and 'data-usd="20.685">$20.685' in hos
+          cfg = json.load(open('sync/vendors/source-c.json', encoding='utf-8'))
+          assert cfg['enabled'] is True and len(cfg['code_map']) == 3
+          prices = json.load(open('data/prices.json', encoding='utf-8'))
+          assert prices['hosting']['hosting-starter']['price'] == 7.485
+          assert abs(prices['hosting']['hosting-business']['price'] - 11.985) < 1e-9
+          assert 'v.js' in ded and 'beacon.min.js' in ded
+          print('portal links %d, no rounded figure, source-c live' % new)
+          CHK
+      - name: Commit
+        run: |
+          set -e
+          rm -f px2.zip px3.zip
+          git rm -q --ignore-unmatch .github/workflows/px2.yml .github/workflows/px3.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Buy buttons point at the portal, prices are exact, Source C priced from its own page"
+          git push
