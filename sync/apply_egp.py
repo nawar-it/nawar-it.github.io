@@ -65,7 +65,7 @@ def note(arabic, r):
     if arabic:
         return ('<p class="site-rate-note">الأسعار محددة بالدولار الأمريكي. الشكل بالجنيه المصري هو السعر نفسه '
                 'بسعر %s جنيهًا للدولار، وهو %s بتاريخ %s، والتحصيل يتم بالجنيه على هذا الأساس.</p>'
-                % (str(per).translate(AR_DIGITS), r.get('source_ar') or r.get('source', ''), day))
+                % (str(per).translate(AR_DIGITS), 'البنك المركزي المصري', day))
     return ('<p class="site-rate-note">Prices are set in US dollars. The Egyptian pound figure is the same '
             'price at EGP %s to the dollar, the %s rate published on %s; the charge is settled in pounds on '
             'that basis.</p>' % (per, r.get('source', ''), day))
