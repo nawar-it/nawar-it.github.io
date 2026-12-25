@@ -1,0 +1,67 @@
+name: px62
+
+# The first five search articles: a page each, an index card each, a sitemap entry each.
+# The price gate now reads article prose too, so a figure typed into an article fails here.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px62.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack the pages
+        run: |
+          set -e
+          unzip -o -q px62.zip -d .
+      - name: Every article page is whole
+        run: |
+          set -e
+          python3 - <<'CHK'
+          import json, re, os
+          pages = ['ar/insights/vps-egypt/index.html', 'insights/vps-egypt/index.html',
+                   'ar/insights/dedicated-vs-vps/index.html', 'ar/insights/proxmox-vs-vmware/index.html',
+                   'ar/insights/windows-hosting/index.html', 'ar/insights/it-support-contract/index.html']
+          for p in pages:
+              assert os.path.exists(p), p + ' missing'
+              s = open(p, encoding='utf-8').read()
+              nodes = []
+              for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+                  parsed = json.loads(block)
+                  nodes += parsed.get('@graph') or [parsed]
+              kinds = [n.get('@type') for n in nodes if isinstance(n, dict)]
+              assert 'Article' in kinds, p + ': no Article'
+              assert 'BreadcrumbList' in kinds, p + ': no BreadcrumbList'
+              article = [n for n in nodes if n.get('@type') == 'Article'][0]
+              assert article.get('author') and article.get('publisher') and article.get('datePublished'), p + ': article incomplete'
+              assert '<h1' in s and 'site-article-body' in s, p + ': no body'
+          sitemap = open('sitemap.xml', encoding='utf-8').read()
+          for p in pages:
+              url = 'https://nawar-it.github.io/' + p.replace('index.html', '')
+              assert url in sitemap, url + ' not in the sitemap'
+          print('six article pages carry an Article, a breadcrumb, a body and a sitemap entry')
+          CHK
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          rm -f px62.zip
+          git rm -q --ignore-unmatch .github/workflows/px62.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Five search articles: VPS in Egypt, dedicated vs VPS, Proxmox vs VMware, Windows hosting, support contracts"
+          git push
