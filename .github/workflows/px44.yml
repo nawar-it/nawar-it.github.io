@@ -61,3 +61,5 @@ jobs:
           git add -A
           git commit -m "Buying opens the request form: no account and no sign-in before the order"
           git push
+
+# re-run: the payload commit landed after this file
