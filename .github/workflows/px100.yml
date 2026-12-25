@@ -1,0 +1,76 @@
+name: px100
+
+# ND 5 comes off the public catalogue (the row stays in data/prices.json), and the VPS
+# article table carries all eleven plans with their price.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px100.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: |
+          set -e
+          test -f px100.zip || { echo "px100.zip is not in the repo"; exit 1; }
+          unzip -o -q px100.zip -d .
+          rm -f px100.zip
+      - name: ND 5 is hidden but kept, and the tables are complete
+        run: |
+          set -e
+          python3 - <<'PY'
+          import json, re
+          d = json.load(open('data/prices.json', encoding='utf-8'))
+          assert d['plans']['ND 5'].get('hidden') is True, 'ND 5 is not hidden'
+          assert d['plans']['ND 5']['price'] == 87, 'the ND 5 price was changed'
+          hidden = [k for k, v in d['plans'].items() if v.get('hidden')]
+          assert hidden == ['ND 5'], 'only ND 5 may be hidden, found %s' % hidden
+
+          for page in ['dedicated/index.html', 'ar/dedicated/index.html']:
+              s = open(page, encoding='utf-8').read()
+              assert 'site-plan-card-name">ND 5<' not in s, page + ' still shows the ND 5 card'
+              assert 'data-usd="177.00"' in s, page + ' floor is not 177'
+
+          for page, plan_col in [('plans/index.html', '22 plans'), ('ar/plans/index.html', '22 خطة')]:
+              s = open(page, encoding='utf-8').read()
+              assert plan_col in s, page + ' does not say 22 plans'
+              assert 'from $177' in s or 'من $177' in s, page + ' floor is not 177'
+
+          for page in ['insights/vps-egypt/index.html', 'ar/insights/vps-egypt/index.html']:
+              s = open(page, encoding='utf-8').read()
+              t = re.search(r'<table class="site-table">.*?</table>', s, re.S).group(0)
+              rows = t.count('<tr>') - 1
+              prices = t.count('data-usd=')
+              assert rows == 11, '%s has %d rows' % (page, rows)
+              assert prices == 11, '%s has %d prices' % (page, prices)
+              for code in ['NV 4','NV 6','NV 8','NV 12','NV 16','NV 18','NS 1','NS 2','NS 3','NS 4','NS 5']:
+                  assert code in t, '%s misses %s' % (page, code)
+              assert '500 GB SSD or 250 GB NVMe' in t or '500 جيجا SSD أو 250 جيجا NVMe' in t, page + ' NV 16 specs are still vague'
+              assert 'site-price-local-f' in t, page + ' table prices carry no local figure'
+          print('catalogue and tables check out')
+          PY
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px100.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "ND 5 leaves the catalogue and the VPS article lists all eleven plans with prices"
+          git push
