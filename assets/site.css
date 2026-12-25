@@ -7017,3 +7017,14 @@ html[dir="rtl"] .site-price-local { display: block; }
 .site-article-layout:not(:has(> :nth-child(2))) .site-article-copy { max-width: 720px; margin-inline: auto; }
 .site-article-layout:not(:has(> :nth-child(2))) .site-article-body,
 .site-article-layout:not(:has(> :nth-child(2))) .site-article-foot { max-width: none; }
+
+/* px101: the plan table in an article needs its own column widths: the plan code is short, the specs carry the words, and the price must not wrap */
+.site-table-plans th:first-child { width: 13%; }
+.site-table-plans th:nth-child(2) { width: 41%; }
+.site-table-plans th:nth-child(3) { width: 18%; }
+.site-table-plans th:nth-child(4) { width: 28%; }
+.site-table-plans td:nth-child(3) { white-space: nowrap; }
+.site-table-plans td:nth-child(3) .site-price-local { display: block; font-size: 12.5px; color: #6b5a7e; }
+@media (max-width: 640px) {
+  .site-table-plans td:nth-child(3) { white-space: normal; }
+}
