@@ -81,7 +81,7 @@ def build_span(usd, arabic):
     for code in SHOW:
         parts.append('<span class="site-price-local-f" data-cur="%s" hidden>%s</span>'
                      % (code, label(usd, code, arabic)))
-    return '<span class="site-price-local">%s</span>' % ''.join(parts)
+    return ' <span class="site-price-local">%s</span>' % ''.join(parts)
 
 
 def build_notes(arabic):
