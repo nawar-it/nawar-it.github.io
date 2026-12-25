@@ -1,0 +1,19 @@
+{
+  "note": "Domain-ownership checks that have to sit in the head of the homepage. One entry per service; add or delete a line here and run sync/verifications.py, never edit index.html by hand. The script owns the block between the two markers and rewrites it whole, so a check that is no longer needed disappears with its line.",
+  "pages": {
+    "index.html": [
+      {
+        "name": "google-site-verification",
+        "content": "vQjAFFRCQwN6Kxoh4moove0mcIPwI0DWdccuWe9yUWo",
+        "added": "2026-12-25",
+        "remove_when": "never - this is the Search Console property check"
+      },
+      {
+        "name": "vhr-site-verification",
+        "content": "4a3e116b-114d-4236-ae0b-f2621b2a6e1d",
+        "added": "2026-12-26",
+        "remove_when": "after VPSHostReview settles the claim; their note says the tag can then come out"
+      }
+    ]
+  }
+}
