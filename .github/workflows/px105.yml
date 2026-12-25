@@ -1,0 +1,57 @@
+name: px105
+
+# Hiding ND 5 left the dedicated page's visible floor price and its metadata still saying
+# $87 and describing a 2-core machine that is no longer offered.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px105.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: |
+          set -e
+          test -f px105.zip || { echo "px105.zip is not in the repo"; exit 1; }
+          unzip -o -q px105.zip -d .
+          rm -f px105.zip
+      - name: Nothing on the page still describes the withdrawn machine
+        run: |
+          set -e
+          python3 - <<'PY'
+          import re
+          for page in ['dedicated/index.html', 'ar/dedicated/index.html']:
+              s = open(page, encoding='utf-8').read()
+              assert '$87' not in s, page + ' still shows $87'
+              assert '87$' not in s, page + ' still shows 87$'
+              assert '٨٧ دولاراً' not in s, page + ' still says 87 in Arabic'
+              assert '2 cores, 8 GB RAM' not in s and 'نواتان و٨ جيجابايت' not in s, page + ' still describes the old machine'
+              assert 'data-usd="177.00">$177' in s, page + ' floor price text is not 177'
+              assert '177' in s
+              print(page, 'clean')
+          PY
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px105.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "The dedicated page stops advertising the withdrawn machine in its price, title and description"
+          git push
