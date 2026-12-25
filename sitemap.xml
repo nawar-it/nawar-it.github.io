@@ -1110,4 +1110,84 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/plans/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/plans/"/>
   </url>
+  <url>
+    <loc>https://nawar-it.github.io/insights/single-server/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/single-server/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/single-server/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/single-server/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/single-server/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/single-server/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/single-server/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/single-server/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/insights/email-spoofing/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/email-spoofing/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/email-spoofing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/email-spoofing/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/email-spoofing/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/email-spoofing/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/email-spoofing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/email-spoofing/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/insights/employee-offboarding/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/employee-offboarding/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/employee-offboarding/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/employee-offboarding/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/employee-offboarding/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/employee-offboarding/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/employee-offboarding/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/employee-offboarding/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/insights/client-file-retention/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/client-file-retention/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/client-file-retention/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/client-file-retention/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/client-file-retention/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/client-file-retention/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/client-file-retention/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/client-file-retention/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/insights/five-questions/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/five-questions/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/five-questions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/five-questions/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/five-questions/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/five-questions/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/five-questions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/five-questions/"/>
+  </url>
 </urlset>
