@@ -67,12 +67,15 @@ def rewrite_span(m, usd, arabic, changes, where):
     if arabic:
         egp = to_ar(egp)
     new_text = usd_text(usd)
-    if old_attr != new_text:
+    if float(old_attr) != float(new_text):
         changes.append('%s dollars: %s -> %s' % (where, old_attr, new_text))
     if egp not in egp_body:
         changes.append('%s pounds: %s -> %s' % (where, egp_body.strip(), egp))
+    same = float(old_attr) == float(new_text) and float(old_text.replace(',', '')) == float(new_text)
+    attr_out = old_attr if same else new_text
+    text_out = old_text if same else new_text
     egp_body = re.sub(r'[\d٠-٩][\d٠-٩,\.]*', egp, egp_body, count=1)
-    return '%s%s%s%s%s%s%s' % (pre, new_text, mid, new_text, egp_pre, egp_body, tail)
+    return '%s%s%s%s%s%s%s' % (pre, attr_out, mid, text_out, egp_pre, egp_body, tail)
 
 
 def page_floor(html):
@@ -112,7 +115,7 @@ def fix_row(m, arabic, changes):
     for attr, val in ATTR.findall(attrs):
         target = monthly if attr == 'data-usd' else monthly * 6
         new_val = usd_text(target) if attr == 'data-usd' else usd_text(target)
-        if val != new_val:
+        if float(val) != float(new_val):
             changes.append('%s %s: %s -> %s' % (label, attr, val, new_val))
         attrs = attrs.replace('%s="%s"' % (attr, val), '%s="%s"' % (attr, new_val), 1)
     return '<tr%s>%s</tr>' % (attrs, body)
@@ -127,12 +130,15 @@ def fix_page(html, floor, arabic, changes):
         pre, old_attr, mid, old_text, egp_pre, egp_body, tail = m.groups()
         egp = to_ar(pounds(floor)) if arabic else pounds(floor)
         new_text = usd_text(floor)
-        if old_attr != new_text:
+        if float(old_attr) != float(new_text):
             changes.append('floor dollars: %s -> %s' % (old_attr, new_text))
         if egp not in egp_body:
             changes.append('floor pounds: %s -> %s' % (egp_body.strip(), egp))
+        same = float(old_attr) == float(new_text) and float(old_text.replace(',', '')) == float(new_text)
+        attr_out = old_attr if same else new_text
+        text_out = old_text if same else new_text
         egp_body = re.sub(r'[\d٠-٩][\d٠-٩,\.]*', egp, egp_body, count=1)
-        return '%s%s%s%s%s%s%s' % (pre, new_text, mid, new_text, egp_pre, egp_body, tail)
+        return '%s%s%s%s%s%s%s' % (pre, attr_out, mid, text_out, egp_pre, egp_body, tail)
 
     html = FLOOR.sub(floor_sub, html)
 
