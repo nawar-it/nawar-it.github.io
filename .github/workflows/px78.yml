@@ -1,0 +1,41 @@
+name: px78
+
+# The SEO working papers are out of the repository, so their workflows go too: they point at
+# tools/seo, which no longer exists, and the work now belongs to the marketing lane.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px78.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove the SEO workflows
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/seo-apply.yml .github/workflows/seo-audit.yml .github/workflows/seo-content.yml .github/workflows/seo-content2.yml .github/workflows/seo-content3.yml .github/workflows/seo-content4.yml
+          ls .github/workflows/
+      - name: The check and the price gates still pass
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px78.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Retire the SEO workflows whose scripts left the repository"
+          git push
