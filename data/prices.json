@@ -6,122 +6,89 @@
    "price": 12.0,
    "stock_signal": false,
    "read_at": "2026-12-25T01:00:28+00:00",
-   "spec": {
-    "vcpu": 4,
-    "ram_gb": 8,
-    "disk_gb": 100,
-    "disk_type": "SSD"
-   }
+   "cores": 4,
+   "ram": "8 GB",
+   "disk": "100 GB SSD"
   },
   "NV 6": {
    "price": 15.0,
    "stock_signal": false,
    "read_at": "2026-12-25T01:00:28+00:00",
-   "spec": {
-    "vcpu": 6,
-    "ram_gb": 12,
-    "disk_gb": 200,
-    "disk_type": "SSD"
-   }
+   "cores": 6,
+   "ram": "12 GB",
+   "disk": "200 GB SSD"
   },
   "NV 8": {
    "price": 28.0,
    "stock_signal": false,
    "read_at": "2026-12-25T01:00:28+00:00",
-   "spec": {
-    "vcpu": 8,
-    "ram_gb": 24,
-    "disk_gb": 300,
-    "disk_type": "SSD"
-   }
+   "cores": 8,
+   "ram": "24 GB",
+   "disk": "300 GB SSD"
   },
   "NV 12": {
    "price": 49.0,
    "stock_signal": false,
    "read_at": "2026-12-25T01:00:28+00:00",
-   "spec": {
-    "vcpu": 12,
-    "ram_gb": 48,
-    "disk_gb": 400,
-    "disk_type": "SSD"
-   }
+   "cores": 12,
+   "ram": "48 GB",
+   "disk": "400 GB SSD"
   },
   "NV 16": {
    "price": 72.0,
    "stock_signal": false,
    "read_at": "2026-12-25T01:00:28+00:00",
-   "spec": {
-    "vcpu": 16,
-    "ram_gb": 64,
-    "disk_gb": 500,
-    "disk_type": "SSD"
-   }
+   "cores": 16,
+   "ram": "64 GB",
+   "disk": "500 GB SSD"
   },
   "NV 18": {
    "price": 94.0,
    "stock_signal": false,
    "read_at": "2026-12-25T01:00:28+00:00",
-   "spec": {
-    "vcpu": 18,
-    "ram_gb": 96,
-    "disk_gb": 600,
-    "disk_type": "SSD"
-   }
+   "cores": 18,
+   "ram": "96 GB",
+   "disk": "600 GB SSD"
   },
   "NS 1": {
    "price": 12.0,
    "stock_signal": false,
    "read_at": "2026-12-25T01:00:28+00:00",
-   "spec": {
-    "vcpu": 2,
-    "ram_gb": 4,
-    "disk_gb": 300,
-    "disk_type": "SSD"
-   }
+   "cores": 2,
+   "ram": "4 GB",
+   "disk": "300 GB SSD"
   },
   "NS 2": {
    "price": 15.0,
    "stock_signal": false,
    "read_at": "2026-12-25T01:00:28+00:00",
-   "spec": {
-    "vcpu": 3,
-    "ram_gb": 8,
-    "disk_gb": 400,
-    "disk_type": "SSD"
-   }
+   "cores": 3,
+   "ram": "8 GB",
+   "disk": "400 GB SSD"
   },
   "NS 3": {
    "price": 28.0,
    "stock_signal": false,
    "read_at": "2026-12-25T01:00:28+00:00",
-   "spec": {
-    "vcpu": 6,
-    "ram_gb": 18,
-    "disk_gb": 1000,
-    "disk_type": "SSD"
-   }
+   "cores": 6,
+   "ram": "18 GB",
+   "disk": "1000 GB SSD"
   },
   "NS 4": {
    "price": 49.0,
    "stock_signal": false,
    "read_at": "2026-12-25T01:00:28+00:00",
-   "spec": {
-    "vcpu": 8,
-    "ram_gb": 30,
-    "disk_gb": 1200,
-    "disk_type": "SSD"
-   }
+   "cores": 8,
+   "ram": "30 GB",
+   "disk": "1200 GB SSD"
   },
   "NS 5": {
    "price": 72.0,
    "stock_signal": false,
    "read_at": "2026-12-25T01:00:28+00:00",
-   "spec": {
-    "vcpu": 14,
-    "ram_gb": 50,
-    "disk_gb": 1400,
-    "disk_type": "SSD"
-   }
+   "cores": 14,
+   "ram": "50 GB",
+   "disk": "1400 GB SSD"
   },
   "ND 1": {
    "available": true,
