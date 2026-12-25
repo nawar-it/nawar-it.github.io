@@ -4033,7 +4033,7 @@ summary:focus-visible {
     border-radius: 16px;
 }
 .site-plan-card.is-selected {
-    border-color: #E65100;
+    border-color: #C2410C;
     box-shadow: 0 12px 30px rgba(45, 20, 75, .10);
 }
 .site-plan-scope {
@@ -4042,7 +4042,7 @@ summary:focus-visible {
     font-weight: 700;
     letter-spacing: .08em;
     text-transform: uppercase;
-    color: #E65100;
+    color: #C2410C;
 }
 .site-plan-name {
     margin: 0;
@@ -4148,7 +4148,7 @@ summary:focus-visible {
 }
 .site-remote-card .site-btn-primary {
     background: #E65100;
-    border-color: #E65100;
+    border-color: #C2410C;
     color: #fff;
 }
 .site-remote-card .site-btn-primary:hover {
