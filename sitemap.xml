@@ -1012,32 +1012,35 @@
     <loc>https://nawar-it.github.io/ar/insights/dedicated-vs-vps/</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/dedicated-vs-vps/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/dedicated-vs-vps/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/dedicated-vs-vps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/dedicated-vs-vps/"/>
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/insights/proxmox-vs-vmware/</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/proxmox-vs-vmware/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/proxmox-vs-vmware/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/proxmox-vs-vmware/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/proxmox-vs-vmware/"/>
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/insights/windows-hosting/</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/windows-hosting/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/windows-hosting/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/windows-hosting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/windows-hosting/"/>
   </url>
   <url>
     <loc>https://nawar-it.github.io/ar/insights/it-support-contract/</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/it-support-contract/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/it-support-contract/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/it-support-contract/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/it-support-contract/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/downtime-cost/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/downtime-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/downtime-cost/"/>
   </url>
 </urlset>

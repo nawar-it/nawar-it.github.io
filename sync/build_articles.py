@@ -9,7 +9,7 @@ import json
 import os
 import re
 
-ROOT = '/tmp/chk2'
+ROOT = os.environ.get('SITE_ROOT', '/tmp/chk2')
 BASE = 'https://nawar-it.github.io'
 
 
@@ -115,7 +115,7 @@ def strip_front(md):
     return '', md
 
 
-def build(lang, slug, md_path, description, date_iso, date_human, service_href, service_label, kicker, keywords=''):
+def build(lang, slug, md_path, description, date_iso, date_human, service_href, service_label, kicker, keywords='', has_en=True):
     md = open(md_path, encoding='utf-8').read()
     title, body_md = strip_front(md)
     body = convert(body_md)
@@ -150,6 +150,12 @@ def build(lang, slug, md_path, description, date_iso, date_human, service_href, 
                      lambda m: m.group(1) + other + m.group(2), shell_head)
     shell_head = sub(r'(<link rel="alternate" hreflang="x-default" href=")[^"]*(")',
                      lambda m: m.group(1) + (url if lang == 'en' else other) + m.group(2), shell_head)
+    if not has_en:
+        # an Arabic-only article has no English twin: a hreflang pointing at a page that
+        # does not exist is worse than no hreflang at all.
+        shell_head = re.sub(r'<link rel="alternate" hreflang="en" href="[^"]*">\s*', '', shell_head)
+        shell_head = sub(r'(<link rel="alternate" hreflang="x-default" href=")[^"]*(")',
+                         lambda m: m.group(1) + url + m.group(2), shell_head)
     shell_head = sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % htmllib.escape(title, quote=True), shell_head)
     shell_head = sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % htmllib.escape(description, quote=True), shell_head)
     shell_head = sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % url, shell_head)
@@ -223,13 +229,17 @@ if __name__ == '__main__':
           '2026-12-25', 'Published 25 December 2026', '/vps/', 'See the VPS plans and prices', 'Insights', 'VPS hosting Egypt, VPS Egypt, KVM VPS, VPS prices')
     build('ar', 'dedicated-vs-vps', '/downloads/02-dedicated-vs-vps-ar-f1cf2199.md',
           'الفرق الحقيقي بين السيرفر المخصص وVPS في التكلفة والتحكم والأداء، وامتى يستحق تدفع أكتر وامتى VPS يكفي.',
-          '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/dedicated/', 'شوف السيرفرات المخصصة', 'مقالات', 'سيرفر مخصص, VPS, مقارنة سيرفرات')
+          '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/dedicated/', 'شوف السيرفرات المخصصة', 'مقالات', 'سيرفر مخصص, VPS, مقارنة سيرفرات', has_en=False)
     build('ar', 'it-support-contract', '/downloads/05-it-support-contract-ar-90cb3863.md',
           'البنود اللي تحميك في عقد الدعم الفني والبنود اللي بتضرك: نطاق الخدمة ووقت الاستجابة والمسؤولية والخروج.',
-          '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/managed-it-support/', 'شوف دعم IT المُدار', 'مقالات', 'عقد دعم فني, دعم IT, اتفاقية مستوى خدمة')
+          '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/managed-it-support/', 'شوف دعم IT المُدار', 'مقالات', 'عقد دعم فني, دعم IT, اتفاقية مستوى خدمة', has_en=False)
     build('ar', 'proxmox-vs-vmware', '/downloads/04-proxmox-vs-vmware-ar-e60885b0.md',
           'Proxmox ولا VMware؟ مقارنة في الترخيص والتكلفة والتحكم والنسخ الاحتياطي، وامتى تكون الحل المفتوح كافية لعملك.',
-          '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/dedicated/', 'شوف السيرفرات المخصصة', 'مقالات', 'سيرفر مخصص, VPS, مقارنة سيرفرات')
+          '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/dedicated/', 'شوف السيرفرات المخصصة', 'مقالات', 'سيرفر مخصص, VPS, مقارنة سيرفرات', has_en=False)
     build('ar', 'windows-hosting', '/downloads/03-windows-hosting-ar-135fc411.md',
           'امتى تحتاج استضافة ويندوز فعلاً وامتى لينكس أوفر وأسرع: الترخيص والتطبيقات والتحكم والنسخ الاحتياطي.',
-          '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/hosting/', 'شوف خطط الاستضافة', 'مقالات', 'استضافة ويندوز, ويندوز سيرفر, استضافة مواقع')
+          '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/hosting/', 'شوف خطط الاستضافة', 'مقالات', 'استضافة ويندوز, ويندوز سيرفر, استضافة مواقع', has_en=False)
+
+    build('ar', 'downtime-cost', '/downloads/06-downtime-cost-ar-300e116c.md',
+          'طريقة حساب تكلفة توقف السيرفر بالجنيه: أجور الموظفين المتأثرين والإيراد المفقود والاستعادة والالتزامات، بجدول تملأه بأرقامك.',
+          '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/managed-it-support/', 'شوف دعم IT المُدار', 'مقالات', 'تكلفة توقف السيرفر, وقت التوقف, خطة استعادة, دعم IT', has_en=False)
