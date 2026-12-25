@@ -250,7 +250,17 @@ if __name__ == '__main__':
 
     build('en', 'managed-it-egypt', '/downloads/07-managed-it-en-a37bac26.md',
           'What managed IT actually covers, the pricing models you will see in Egypt, what sits outside the contract, and the questions to ask before signing.',
-          '2026-12-25', 'Published 25 December 2026', '/managed-it-support/', 'See managed IT support', 'Insights', 'managed IT services Egypt, IT support contract, managed IT pricing', has_ar=False)
+          '2026-12-25', 'Published 25 December 2026', '/managed-it-support/', 'See managed IT support', 'Insights', 'managed IT services Egypt, IT support contract, managed IT pricing')
     build('ar', 'company-backup', '/downloads/08-backup-ar-065476bb.md',
           'الأسئلة اللي بتحدد إذا كانت النسخة الاحتياطية هتنجح فعلاً: ماذا ترجّع، وامتى آخر اختبار، وقاعدة 3-2-1، والاحتفاظ والفدية.',
           '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/managed-it-support/', 'شوف دعم IT المُدار', 'مقالات', 'النسخ الاحتياطي للشركات, استرجاع النسخة, قاعدة 3-2-1, RPO RTO', has_en=False)
+
+    build('ar', 'managed-it-egypt', '/downloads/07-managed-it-ar-e0c5f0b5.md',
+          'إنت بتشتري إيه بالظبط في الدعم الفني المُدار: نطاق الخدمة، نماذج السعر في مصر، اللي بيفضل بره العقد، والأسئلة اللي تسألها قبل التوقيع.',
+          '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/managed-it-support/', 'شوف دعم IT المُدار', 'مقالات', 'الدعم الفني المُدار, إدارة أنظمة, سعر الدعم الفني')
+    build('ar', 'email-hosting', '/downloads/09-email-hosting-ar-4bdbf298.md',
+          'إزاي تختار استضافة البريد للشركة من غير ما تدفع مرتين: المساحة والحسابات والسبام والنسخ الاحتياطي والانتقال.',
+          '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/hosting/', 'شوف خطط الاستضافة', 'مقالات', 'استضافة بريد, بريد الشركات, SPF DKIM DMARC', has_en=False)
+    build('ar', 'small-business-security', '/downloads/10-security-ar-dd2a2afe.md',
+          'الأساسيات اللي بتقفل أكثر الأبواب المفتوحة في شركة صغيرة: الحسابات والتحقق بخطوتين والتحديثات والنسخ والصلاحيات.',
+          '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/managed-it-support/', 'شوف دعم IT المُدار', 'مقالات', 'أمن المعلومات, أمن الشركات الصغيرة, التحقق بخطوتين', has_en=False)

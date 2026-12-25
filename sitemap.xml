@@ -1055,6 +1055,29 @@
     <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/managed-it-egypt/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/managed-it-egypt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/managed-it-egypt/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/managed-it-egypt/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/managed-it-egypt/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/managed-it-egypt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/managed-it-egypt/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/email-hosting/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/email-hosting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/email-hosting/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/small-business-security/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/small-business-security/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/small-business-security/"/>
   </url>
 </urlset>
