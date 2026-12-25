@@ -1,0 +1,76 @@
+name: px66
+
+# Articles nine, ten and the Arabic twin of the managed-IT article. The English managed-IT page
+# gains its Arabic hreflang now that the twin exists.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px66.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: |
+          set -e
+          unzip -o -q px66.zip -d .
+      - name: Pages, twins, links and cards
+        run: |
+          set -e
+          python3 - <<'CHK'
+          import json, re, os
+          pages = {
+              'ar/insights/managed-it-egypt/index.html': ['/ar/managed-it-support/', 'hreflang="en"'],
+              'ar/insights/email-hosting/index.html': ['/ar/hosting/'],
+              'ar/insights/small-business-security/index.html': ['/ar/managed-it-support/', '/ar/hosting/'],
+              'insights/managed-it-egypt/index.html': ['hreflang="ar"'],
+          }
+          sitemap = open('sitemap.xml', encoding='utf-8').read()
+          for page, needles in pages.items():
+              assert os.path.exists(page), page + ' missing'
+              s = open(page, encoding='utf-8').read()
+              nodes = []
+              for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+                  parsed = json.loads(block)
+                  nodes += parsed.get('@graph') or [parsed]
+              kinds = [n.get('@type') for n in nodes if isinstance(n, dict)]
+              assert 'Article' in kinds and 'BreadcrumbList' in kinds, page + ': structured data'
+              assert '<h1' in s and 'site-article-body' in s, page + ': no title or body'
+              for n in needles:
+                  assert n in s, page + ': missing ' + n
+              url = 'https://nawar-it.github.io/' + page.replace('index.html', '')
+              assert url in sitemap, page + ': not in the sitemap'
+              print(page, 'ok')
+          for index, base in [('ar/insights/index.html', 'ar/insights'), ('insights/index.html', 'insights')]:
+              s = open(index, encoding='utf-8').read()
+              cards = re.findall(r'<article class="site-article-card">.*?</article>', s, re.S)
+              hrefs = [re.search(r'href="([^"]+)"', c).group(1) for c in cards]
+              assert len(hrefs) == len(set(hrefs)), index + ': duplicate cards'
+              for h in hrefs:
+                  assert os.path.exists(os.path.join(base, h.strip('/').split('/')[-1], 'index.html')), index + ': card for a missing page ' + h
+              print(index, len(cards), 'cards, all real')
+          CHK
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          rm -f px66.zip
+          git rm -q --ignore-unmatch .github/workflows/px66.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Articles nine and ten, and the Arabic managed-IT article with its English twin linked both ways"
+          git push
