@@ -1,0 +1,124 @@
+name: px110
+
+# /hosting/ printed NV 4 at $12 while the price data and /vps/ both say $24.
+# It was the one price page written by hand rather than built from data, and the price checker
+# never looked at it: that checker asked only whether a number was known somewhere in the data,
+# and $12 is a real figure (a domain registration), so the wrong row passed every gate.
+#
+# This drop does three things:
+#   1. NV 4 prints $24 in all six places, both languages, with the local-currency figures
+#      regenerated from the same rates file.
+#   2. Four /vps/ rows printed half their stored monthly price (NV 6, NV 16, NS 2, NS 5, both
+#      languages). Their printed figure now follows the data, the same correction as NV 4.
+#   3. The hole is closed: the price script now reads the div-built plan rows on /hosting/,
+#      a sentence that quotes a plan names it in data-plan, and the hard gate asks the
+#      question that was missing - does the number in this row equal the price of the plan
+#      this row names.
+#
+# The term column (the figure under the six-month heading) is deliberately untouched: those
+# rows print three times the monthly price under a heading that says six months, and which
+# of the two is right is the owner's decision, not arithmetic.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px110.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack
+        run: |
+          set -e
+          test -f px110.zip || { echo "px110.zip is not in the repo"; exit 1; }
+          unzip -o -q px110.zip -d .
+          rm -f px110.zip
+
+      - name: NV 4 prints 24 in both languages, and the term column is untouched
+        run: |
+          set -e
+          python3 - <<'PY'
+          import re
+
+          for p, egp, old in (('hosting/index.html', '1,300', '≈ EGP 650'),
+                              ('ar/hosting/index.html', '١,٣٠٠', '≈ ٦٥٠ ج.م')):
+              s = open(p, encoding='utf-8').read()
+              assert 'data-usd="12"' not in s, p + ' still carries 12'
+              assert '$12' not in s, p + ' still prints $12'
+              assert s.count('data-plan="NV 4">$24') == 3, (p, s.count('data-plan="NV 4">$24'))
+              assert old not in s, (p, 'the old pounds figure is still on the page')
+              assert s.count(egp) >= 3, (p, 'pounds figure', s.count(egp))
+              row = re.search(r'<span class="site-plan-name"[^>]*>\s*<strong>NV 4</strong>.*?</div>', s, re.S).group(0)
+              assert re.search(r'data-usd="([0-9.]+)"', row).group(1) == '24', p + ' row'
+              # the range sentence: NV 4 to NV 18
+              assert 'data-usd="24" data-plan="NV 4"' in s and 'data-usd="188" data-plan="NV 18"' in s, p
+
+          for p in ('vps/index.html', 'ar/vps/index.html'):
+              s = open(p, encoding='utf-8').read()
+              want = {'NV 6': '30', 'NV 16': '144', 'NS 2': '30', 'NS 5': '144'}
+              for name, usd in want.items():
+                  m = re.search(r'<th scope="row">' + name + r'</th>', s)
+                  assert m, (p, name)
+                  first = re.search(r'data-usd="([0-9.]+)">\$', s[m.start():m.start() + 900]).group(1)
+                  assert first == usd, (p, name, first, usd)
+              # the term column is not part of this drop
+              m = re.search(r'<th scope="row">NV 4</th>', s)
+              assert re.search(r'data-usd="72">\$72', s[m.start():m.start() + 900]), p + ' term column moved'
+          print('NV 4 is 24 in both languages, four VPS rows follow the data, term column untouched')
+          PY
+
+      - name: The new gate would have caught the old figure
+        run: |
+          set -e
+          python3 - <<'PY'
+          import re, shutil, subprocess, tempfile, os
+          # put the wrong figure back in a scratch copy of the page and prove the gate fails
+          src = 'hosting/index.html'
+          text = open(src, encoding='utf-8').read()
+          bad = text.replace('data-usd="24" data-plan="NV 4">$24', 'data-usd="12" data-plan="NV 4">$12', 1)
+          assert bad != text
+          tmp = tempfile.mkdtemp()
+          shutil.copy('data/prices.json', os.path.join(tmp, 'x'))
+          out = subprocess.run(['python3', 'sync/check_all_prices.py', '--check'],
+                               capture_output=True, text=True)
+          assert out.returncode == 0, out.stdout + out.stderr
+          # and the same check on the wrong page, run in a throwaway tree
+          root = tempfile.mkdtemp()
+          for name in ('sync', 'data'):
+              shutil.copytree(name, os.path.join(root, name))
+          os.makedirs(os.path.join(root, 'hosting'))
+          open(os.path.join(root, 'hosting', 'index.html'), 'w', encoding='utf-8').write(bad)
+          out = subprocess.run(['python3', 'sync/check_all_prices.py', '--check'],
+                               cwd=root, capture_output=True, text=True)
+          assert out.returncode != 0, 'the gate did not fail on the old figure'
+          assert 'the row for NV 4 prints $12' in out.stdout, out.stdout
+          assert 'a sentence quotes NV 4 at $12' in out.stdout, out.stdout
+          print('gate fails on the old figure and passes on the new one')
+          PY
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py --check
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+          python3 sync/check_prose_prices.py
+
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px110.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "NV 4 prints the price the data says, and the price gate asks the right question"
+          git push
