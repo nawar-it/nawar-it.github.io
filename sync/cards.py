@@ -14,7 +14,7 @@ import json
 import os
 import re
 import sys
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal, ROUND_HALF_UP, ROUND_CEILING
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -97,9 +97,10 @@ def card(code, row, price, lang='en'):
     shown = int(Decimal(str(price)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
     suffix = '/شهر' if lang == 'ar' else '/month'
     lis = ''.join('<li>%s <span>%s</span></li>' % (TICK, b) for b in bullets(row, lang))
-    href = ('%s?item=%s%s&img=%s&desc=%s&code=%s&usd=%.2f'
+    href = ('%s?item=%s%s&img=%s&desc=%s&code=%s&usd=%d'
             % (ORDER_URL, quote(code), '&lang=ar' if lang == 'ar' else '', quote(ORDER_IMG),
-               quote(desc(row, code, lang)), quote(code), float(price)))
+               quote(desc(row, code, lang)), quote(code),
+               int(Decimal(str(price)).quantize(Decimal('1'), rounding=ROUND_CEILING))))
     cta = 'اطلب الآن' if lang == 'ar' else 'Request now'
     return ('<article class="site-plan-card"><h2 class="site-plan-card-name">%s</h2>'
             '<p class="site-plan-card-price" dir="ltr" data-usd="%.2f">$%d<span>%s</span></p>'

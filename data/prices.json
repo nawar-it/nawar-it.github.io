@@ -3,738 +3,569 @@
  "eur_usd": 1.2,
  "plans": {
   "NV 4": {
-   "vendor": "source-a",
-   "cost_usd": 7.7,
-   "price": 11.55,
-   "eur_ex_vat": 6.4,
-   "source": "https://source-a.com/en/vps/",
-   "stock_signal": false
+   "price": 12.0,
+   "stock_signal": false,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "NV 6": {
-   "vendor": "source-a",
-   "cost_usd": 9.95,
-   "price": 14.93,
-   "eur_ex_vat": 8.3,
-   "source": "https://source-a.com/en/vps/",
-   "stock_signal": false
+   "price": 15.0,
+   "stock_signal": false,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "NV 8": {
-   "vendor": "source-a",
-   "cost_usd": 18.6,
-   "price": 27.9,
-   "eur_ex_vat": 15.5,
-   "source": "https://source-a.com/en/vps/",
-   "stock_signal": false
+   "price": 28.0,
+   "stock_signal": false,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "NV 12": {
-   "vendor": "source-a",
-   "cost_usd": 32.4,
-   "price": 48.6,
-   "eur_ex_vat": 27.0,
-   "source": "https://source-a.com/en/vps/",
-   "stock_signal": false
+   "price": 49.0,
+   "stock_signal": false,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "NV 16": {
-   "vendor": "source-a",
-   "cost_usd": 48.0,
    "price": 72.0,
-   "eur_ex_vat": 40.0,
-   "source": "https://source-a.com/en/vps/",
-   "stock_signal": false
+   "stock_signal": false,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "NV 18": {
-   "vendor": "source-a",
-   "cost_usd": 62.4,
-   "price": 93.6,
-   "eur_ex_vat": 52.0,
-   "source": "https://source-a.com/en/vps/",
-   "stock_signal": false
+   "price": 94.0,
+   "stock_signal": false,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "NS 1": {
-   "vendor": "source-a",
-   "cost_usd": 7.7,
-   "price": 11.55,
-   "eur_ex_vat": 6.4,
-   "source": "https://source-a.com/en/storage-vps/",
-   "stock_signal": false
+   "price": 12.0,
+   "stock_signal": false,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "NS 2": {
-   "vendor": "source-a",
-   "cost_usd": 9.95,
-   "price": 14.93,
-   "eur_ex_vat": 8.3,
-   "source": "https://source-a.com/en/storage-vps/",
-   "stock_signal": false
+   "price": 15.0,
+   "stock_signal": false,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "NS 3": {
-   "vendor": "source-a",
-   "cost_usd": 18.6,
-   "price": 27.9,
-   "eur_ex_vat": 15.5,
-   "source": "https://source-a.com/en/storage-vps/",
-   "stock_signal": false
+   "price": 28.0,
+   "stock_signal": false,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "NS 4": {
-   "vendor": "source-a",
-   "cost_usd": 32.4,
-   "price": 48.6,
-   "eur_ex_vat": 27.0,
-   "source": "https://source-a.com/en/storage-vps/",
-   "stock_signal": false
+   "price": 49.0,
+   "stock_signal": false,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "NS 5": {
-   "vendor": "source-a",
-   "cost_usd": 48.0,
    "price": 72.0,
-   "eur_ex_vat": 40.0,
-   "source": "https://source-a.com/en/storage-vps/",
-   "stock_signal": false
+   "stock_signal": false,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 1": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 59.0,
-   "price": 88.5,
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "price": 89.0,
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 2": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 119.0,
-   "price": 178.5,
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "price": 179.0,
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 4": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 209.0,
-   "price": 313.5,
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "price": 314.0,
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 3": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 139.0,
-   "price": 208.5,
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "price": 209.0,
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 5": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 29.0,
-   "price": 43.5,
+   "price": 44.0,
    "name": "Server Intel Atom D525",
    "cores": 2,
    "ram": "8GB DDR3",
    "disk": "64GB SSD+1TB HD",
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 6": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 199.0,
-   "price": 298.5,
+   "price": 299.0,
    "name": "Server HDD Storage 32TB",
    "cores": 4,
    "ram": "16GB DDR3",
    "disk": "4x8TB HD",
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 7": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 199.0,
-   "price": 298.5,
+   "price": 299.0,
    "name": "Server HDD Storage 40TB",
    "cores": 4,
    "ram": "32GB DDR3",
    "disk": "2x20TB HD",
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 8": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 149.0,
-   "price": 223.5,
+   "price": 224.0,
    "name": "Server AMD Ryzen 5600X",
    "cores": 6,
    "ram": "64GB DDR4",
    "disk": "512GB NVMe",
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 9": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 199.0,
-   "price": 298.5,
+   "price": 299.0,
    "name": "Server Intel Special 6 Core",
    "cores": 6,
    "ram": "256GB DDR3+",
    "disk": "4x2TB SSD",
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 10": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 219.0,
-   "price": 328.5,
+   "price": 329.0,
    "name": "Server AMD Ryzen 5800X",
    "cores": 8,
    "ram": "128GB DDR4",
    "disk": "1TB NVMe",
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 11": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 279.0,
-   "price": 418.5,
+   "price": 419.0,
    "name": "Server AMD Ryzen 7700",
    "cores": 8,
    "ram": "128GB DDR5",
    "disk": "2x1TB NVMe",
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 12": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 349.0,
-   "price": 523.5,
+   "price": 524.0,
    "name": "Server HDD Storage 80TB",
    "cores": 8,
    "ram": "32GB DDR4",
    "disk": "4x20TB HD",
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 13": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 399.0,
-   "price": 598.5,
+   "price": 599.0,
    "name": "Server AMD Ryzen 7900",
    "cores": 12,
    "ram": "192GB DDR5",
    "disk": "2x4TB NVMe",
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 14": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 899.0,
-   "price": 1348.5,
+   "price": 1349.0,
    "name": "Server nVidia A10 GPU",
    "cores": 12,
    "ram": "128GB DDR5",
    "disk": "2x2TB NVMe",
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 15": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 249.0,
-   "price": 373.5,
+   "price": 374.0,
    "name": "Server AMD Epyc 4545P",
    "cores": 16,
    "ram": "64GB DDR5",
    "disk": "1TB NVMe",
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 16": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 399.0,
-   "price": 598.5,
+   "price": 599.0,
    "name": "Server AMD Epyc 4545P",
    "cores": 16,
    "ram": "128GB DDR5",
    "disk": "2TB NVMe",
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 17": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 649.0,
-   "price": 973.5,
+   "price": 974.0,
    "name": "Server AMD Epyc 4545P",
    "cores": 16,
    "ram": "256GB DDR5",
    "disk": "4TB NVMe",
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 18": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 649.0,
-   "price": 973.5,
+   "price": 974.0,
    "name": "Server AMD Ryzen 9950X",
    "cores": 16,
    "ram": "192GB DDR5",
    "disk": "2x4TB NVMe",
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 19": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 699.0,
-   "price": 1048.5,
+   "price": 1049.0,
    "name": "Server AMD Ryzen 9950X",
    "cores": 16,
    "ram": "256GB DDR5",
    "disk": "2x4TB NVMe",
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 20": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 249.0,
-   "price": 373.5,
+   "price": 374.0,
    "name": "Server Intel Special 256GB",
    "cores": 20,
    "ram": "256GB DDR3+",
    "disk": "2TB SSD+2TB NVMe",
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 21": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 499.0,
-   "price": 748.5,
+   "price": 749.0,
    "name": "Server Intel Core i9 14900K",
    "cores": 24,
    "ram": "192GB DDR5",
    "disk": "2x4TB NVMe",
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 22": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 2499.0,
-   "price": 3748.5,
+   "price": 3749.0,
    "name": "Server Dual Xeon Plat. 8160",
    "cores": 48,
    "ram": "1024GB DDR4",
    "disk": "2TB NVMe+4x2TB SSD",
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   },
   "ND 23": {
-   "vendor": "source-b",
    "available": true,
-   "cost_usd": 5999.0,
-   "price": 8998.5,
+   "price": 8999.0,
    "name": "Server AMD Threadripper 7995WX",
    "cores": 96,
    "ram": "2048GB DDR5",
    "disk": "6x4TB NVMe",
-   "source": "https://www.source-b.net/dedicated-servers/",
-   "stock_signal": true
+   "stock_signal": true,
+   "read_at": "2026-12-24T21:48:40+00:00"
   }
  },
  "dedicated": [
   {
-   "vendor": "source-b",
    "name": "Server Intel Atom D525",
    "cores": 2,
    "ram": "8GB DDR3",
    "disk": "64GB SSD+1TB HD",
-   "cost_usd": 29.0,
-   "price": 43.5,
+   "price": 44.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server HDD Storage 32TB",
    "cores": 4,
    "ram": "16GB DDR3",
    "disk": "4x8TB HD",
-   "cost_usd": 199.0,
-   "price": 298.5,
+   "price": 299.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server HDD Storage 40TB",
    "cores": 4,
    "ram": "32GB DDR3",
    "disk": "2x20TB HD",
-   "cost_usd": 199.0,
-   "price": 298.5,
+   "price": 299.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server Intel Special",
    "cores": 4,
    "ram": "32GB DDR3",
    "disk": "1TB SSD",
-   "cost_usd": 59.0,
-   "price": 88.5,
+   "price": 89.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server Intel Special 64GB",
    "cores": 4,
    "ram": "64GB DDR4",
    "disk": "2x2TB SSD",
-   "cost_usd": 119.0,
-   "price": 178.5,
+   "price": 179.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server AMD Ryzen 5600X",
    "cores": 6,
    "ram": "64GB DDR4",
    "disk": "512GB NVMe",
-   "cost_usd": 149.0,
-   "price": 223.5,
+   "price": 224.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server Intel Special 6 Core",
    "cores": 6,
    "ram": "256GB DDR3+",
    "disk": "4x2TB SSD",
-   "cost_usd": 199.0,
-   "price": 298.5,
+   "price": 299.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server AMD Ryzen 3700X",
    "cores": 8,
    "ram": "64GB DDR4",
    "disk": "2x512GB NVMe",
-   "cost_usd": 159.0,
-   "price": 238.5,
+   "price": 239.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server AMD Ryzen 3700X",
    "cores": 8,
    "ram": "128GB DDR4",
    "disk": "2x1TB NVMe",
-   "cost_usd": 209.0,
-   "price": 313.5,
+   "price": 314.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server AMD Ryzen 5800X",
    "cores": 8,
    "ram": "128GB DDR4",
    "disk": "1TB NVMe",
-   "cost_usd": 219.0,
-   "price": 328.5,
+   "price": 329.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server AMD Ryzen 7700",
    "cores": 8,
    "ram": "128GB DDR5",
    "disk": "2x1TB NVMe",
-   "cost_usd": 279.0,
-   "price": 418.5,
+   "price": 419.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server HDD Storage 80TB",
    "cores": 8,
    "ram": "32GB DDR4",
    "disk": "4x20TB HD",
-   "cost_usd": 349.0,
-   "price": 523.5,
+   "price": 524.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server Intel Core i7 9700K",
    "cores": 8,
    "ram": "64GB DDR4",
    "disk": "512GB NVMe SSD",
-   "cost_usd": 139.0,
-   "price": 208.5,
+   "price": 209.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server AMD Ryzen 7900",
    "cores": 12,
    "ram": "192GB DDR5",
    "disk": "2x4TB NVMe",
-   "cost_usd": 399.0,
-   "price": 598.5,
+   "price": 599.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server nVidia A10 GPU",
    "cores": 12,
    "ram": "128GB DDR5",
    "disk": "2x2TB NVMe",
-   "cost_usd": 899.0,
-   "price": 1348.5,
+   "price": 1349.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server AMD Epyc 4545P",
    "cores": 16,
    "ram": "64GB DDR5",
    "disk": "1TB NVMe",
-   "cost_usd": 249.0,
-   "price": 373.5,
+   "price": 374.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server AMD Epyc 4545P",
    "cores": 16,
    "ram": "128GB DDR5",
    "disk": "2TB NVMe",
-   "cost_usd": 399.0,
-   "price": 598.5,
+   "price": 599.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server AMD Epyc 4545P",
    "cores": 16,
    "ram": "256GB DDR5",
    "disk": "4TB NVMe",
-   "cost_usd": 649.0,
-   "price": 973.5,
+   "price": 974.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server AMD Ryzen 9950X",
    "cores": 16,
    "ram": "192GB DDR5",
    "disk": "2x4TB NVMe",
-   "cost_usd": 649.0,
-   "price": 973.5,
+   "price": 974.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server AMD Ryzen 9950X",
    "cores": 16,
    "ram": "256GB DDR5",
    "disk": "2x4TB NVMe",
-   "cost_usd": 699.0,
-   "price": 1048.5,
+   "price": 1049.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server Intel Special 256GB",
    "cores": 20,
    "ram": "256GB DDR3+",
    "disk": "2TB SSD+2TB NVMe",
-   "cost_usd": 249.0,
-   "price": 373.5,
+   "price": 374.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server Intel Core i9 14900K",
    "cores": 24,
    "ram": "192GB DDR5",
    "disk": "2x4TB NVMe",
-   "cost_usd": 499.0,
-   "price": 748.5,
+   "price": 749.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server Dual Xeon Plat. 8160",
    "cores": 48,
    "ram": "1024GB DDR4",
    "disk": "2TB NVMe+4x2TB SSD",
-   "cost_usd": 2499.0,
-   "price": 3748.5,
+   "price": 3749.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   },
   {
-   "vendor": "source-b",
    "name": "Server AMD Threadripper 7995WX",
    "cores": 96,
    "ram": "2048GB DDR5",
    "disk": "6x4TB NVMe",
-   "cost_usd": 5999.0,
-   "price": 8998.5,
+   "price": 8999.0,
    "stock": [],
    "pre_order": false,
-   "source": "https://www.source-b.net/dedicated-servers/",
    "stock_signal": true
   }
  ],
  "hosting": {
   "hosting-starter": {
    "name": "Starter",
-   "price": 7.485,
-   "display": 7,
-   "renewal": 20.685,
-   "source": "/hosting/",
-   "vendor": "own",
-   "stock_signal": false
+   "price": 8.0,
+   "renewal": 21.0,
+   "stock_signal": false,
+   "read_at": "2026-12-24T22:11:00+00:00"
   },
   "hosting-business": {
    "name": "Business",
-   "price": 11.985,
-   "display": 12,
-   "renewal": 27.435,
-   "source": "/hosting/",
-   "vendor": "own",
-   "stock_signal": false
+   "price": 12.0,
+   "renewal": 28.0,
+   "stock_signal": false,
+   "read_at": "2026-12-24T22:11:00+00:00"
   },
   "hosting-ecommerce": {
    "name": "eCommerce Essentials",
-   "price": 23.985,
-   "display": 24,
-   "renewal": 41.235,
-   "source": "/hosting/",
-   "vendor": "own",
-   "stock_signal": false
+   "price": 24.0,
+   "renewal": 42.0,
+   "stock_signal": false,
+   "read_at": "2026-12-24T22:11:00+00:00"
   }
  },
  "services": {
   "managed-infrastructure-starter": {
    "name": "Starter",
    "price": 200,
-   "source": "/managed-infrastructure/",
-   "vendor": "own",
    "stock_signal": false
   },
   "managed-infrastructure-business": {
    "name": "Business",
    "price": 350,
-   "source": "/managed-infrastructure/",
-   "vendor": "own",
    "stock_signal": false
   },
   "managed-infrastructure-professional": {
    "name": "Professional",
    "price": 600,
-   "source": "/managed-infrastructure/",
-   "vendor": "own",
    "stock_signal": false
   },
   "managed-it-support-essential": {
    "name": "Essential",
    "price": 200,
-   "source": "/managed-it-support/",
-   "vendor": "own",
    "stock_signal": false
   },
   "managed-it-support-business": {
    "name": "Business",
    "price": 500,
-   "source": "/managed-it-support/",
-   "vendor": "own",
    "stock_signal": false
   },
   "infrastructure-management": {
    "name": "Infrastructure Management",
    "price": 200,
-   "source": "/managed-infrastructure/",
-   "vendor": "own",
    "stock_signal": false
   }
  }

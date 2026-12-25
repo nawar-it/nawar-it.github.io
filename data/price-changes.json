@@ -4,151 +4,398 @@
   "plan": "ND 10",
   "action": "added",
   "before": null,
-  "after": 328.5,
-  "vendor": "source-b"
+  "after": 328.5
  },
  {
   "at": "2026-12-24T22:38:49+00:00",
   "plan": "ND 11",
   "action": "added",
   "before": null,
-  "after": 418.5,
-  "vendor": "source-b"
+  "after": 418.5
  },
  {
   "at": "2026-12-24T22:38:49+00:00",
   "plan": "ND 12",
   "action": "added",
   "before": null,
-  "after": 523.5,
-  "vendor": "source-b"
+  "after": 523.5
  },
  {
   "at": "2026-12-24T22:38:49+00:00",
   "plan": "ND 13",
   "action": "added",
   "before": null,
-  "after": 598.5,
-  "vendor": "source-b"
+  "after": 598.5
  },
  {
   "at": "2026-12-24T22:38:49+00:00",
   "plan": "ND 14",
   "action": "added",
   "before": null,
-  "after": 1348.5,
-  "vendor": "source-b"
+  "after": 1348.5
  },
  {
   "at": "2026-12-24T22:38:49+00:00",
   "plan": "ND 15",
   "action": "added",
   "before": null,
-  "after": 373.5,
-  "vendor": "source-b"
+  "after": 373.5
  },
  {
   "at": "2026-12-24T22:38:49+00:00",
   "plan": "ND 16",
   "action": "added",
   "before": null,
-  "after": 598.5,
-  "vendor": "source-b"
+  "after": 598.5
  },
  {
   "at": "2026-12-24T22:38:49+00:00",
   "plan": "ND 17",
   "action": "added",
   "before": null,
-  "after": 973.5,
-  "vendor": "source-b"
+  "after": 973.5
  },
  {
   "at": "2026-12-24T22:38:49+00:00",
   "plan": "ND 18",
   "action": "added",
   "before": null,
-  "after": 973.5,
-  "vendor": "source-b"
+  "after": 973.5
  },
  {
   "at": "2026-12-24T22:38:49+00:00",
   "plan": "ND 19",
   "action": "added",
   "before": null,
-  "after": 1048.5,
-  "vendor": "source-b"
+  "after": 1048.5
  },
  {
   "at": "2026-12-24T22:38:49+00:00",
   "plan": "ND 20",
   "action": "added",
   "before": null,
-  "after": 373.5,
-  "vendor": "source-b"
+  "after": 373.5
  },
  {
   "at": "2026-12-24T22:38:49+00:00",
   "plan": "ND 21",
   "action": "added",
   "before": null,
-  "after": 748.5,
-  "vendor": "source-b"
+  "after": 748.5
  },
  {
   "at": "2026-12-24T22:38:49+00:00",
   "plan": "ND 22",
   "action": "added",
   "before": null,
-  "after": 3748.5,
-  "vendor": "source-b"
+  "after": 3748.5
  },
  {
   "at": "2026-12-24T22:38:49+00:00",
   "plan": "ND 23",
   "action": "added",
   "before": null,
-  "after": 8998.5,
-  "vendor": "source-b"
+  "after": 8998.5
  },
  {
   "at": "2026-12-24T22:38:49+00:00",
   "plan": "ND 5",
   "action": "added",
   "before": null,
-  "after": 43.5,
-  "vendor": "source-b"
+  "after": 43.5
  },
  {
   "at": "2026-12-24T22:38:49+00:00",
   "plan": "ND 6",
   "action": "added",
   "before": null,
-  "after": 298.5,
-  "vendor": "source-b"
+  "after": 298.5
  },
  {
   "at": "2026-12-24T22:38:49+00:00",
   "plan": "ND 7",
   "action": "added",
   "before": null,
-  "after": 298.5,
-  "vendor": "source-b"
+  "after": 298.5
  },
  {
   "at": "2026-12-24T22:38:49+00:00",
   "plan": "ND 8",
   "action": "added",
   "before": null,
-  "after": 223.5,
-  "vendor": "source-b"
+  "after": 223.5
  },
  {
   "at": "2026-12-24T22:38:49+00:00",
   "plan": "ND 9",
   "action": "added",
   "before": null,
-  "after": 298.5,
-  "vendor": "source-b"
+  "after": 298.5
+ },
+ {
+  "at": "2026-12-25T00:13:08+00:00",
+  "plan": "hosting-starter",
+  "action": "price",
+  "before": 7.485,
+  "after": 7.49
+ },
+ {
+  "at": "2026-12-25T00:13:08+00:00",
+  "plan": "hosting-business",
+  "action": "price",
+  "before": 11.985,
+  "after": 11.99
+ },
+ {
+  "at": "2026-12-25T00:13:08+00:00",
+  "plan": "hosting-ecommerce",
+  "action": "price",
+  "before": 23.985,
+  "after": 23.99
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 1",
+  "action": "price",
+  "before": 88.5,
+  "after": 89.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 10",
+  "action": "price",
+  "before": 328.5,
+  "after": 329.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 11",
+  "action": "price",
+  "before": 418.5,
+  "after": 419.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 12",
+  "action": "price",
+  "before": 523.5,
+  "after": 524.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 13",
+  "action": "price",
+  "before": 598.5,
+  "after": 599.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 14",
+  "action": "price",
+  "before": 1348.5,
+  "after": 1349.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 15",
+  "action": "price",
+  "before": 373.5,
+  "after": 374.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 16",
+  "action": "price",
+  "before": 598.5,
+  "after": 599.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 17",
+  "action": "price",
+  "before": 973.5,
+  "after": 974.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 18",
+  "action": "price",
+  "before": 973.5,
+  "after": 974.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 19",
+  "action": "price",
+  "before": 1048.5,
+  "after": 1049.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 2",
+  "action": "price",
+  "before": 178.5,
+  "after": 179.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 20",
+  "action": "price",
+  "before": 373.5,
+  "after": 374.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 21",
+  "action": "price",
+  "before": 748.5,
+  "after": 749.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 22",
+  "action": "price",
+  "before": 3748.5,
+  "after": 3749.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 23",
+  "action": "price",
+  "before": 8998.5,
+  "after": 8999.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 3",
+  "action": "price",
+  "before": 208.5,
+  "after": 209.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 4",
+  "action": "price",
+  "before": 313.5,
+  "after": 314.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 5",
+  "action": "price",
+  "before": 43.5,
+  "after": 44.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 6",
+  "action": "price",
+  "before": 298.5,
+  "after": 299.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 7",
+  "action": "price",
+  "before": 298.5,
+  "after": 299.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 8",
+  "action": "price",
+  "before": 223.5,
+  "after": 224.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "ND 9",
+  "action": "price",
+  "before": 298.5,
+  "after": 299.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "NS 1",
+  "action": "price",
+  "before": 11.55,
+  "after": 12.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "NS 2",
+  "action": "price",
+  "before": 14.93,
+  "after": 15.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "NS 3",
+  "action": "price",
+  "before": 27.9,
+  "after": 28.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "NS 4",
+  "action": "price",
+  "before": 48.6,
+  "after": 49.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "NV 12",
+  "action": "price",
+  "before": 48.6,
+  "after": 49.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "NV 18",
+  "action": "price",
+  "before": 93.6,
+  "after": 94.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "NV 4",
+  "action": "price",
+  "before": 11.55,
+  "after": 12.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "NV 6",
+  "action": "price",
+  "before": 14.93,
+  "after": 15.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "NV 8",
+  "action": "price",
+  "before": 27.9,
+  "after": 28.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "hosting-business",
+  "action": "price",
+  "before": 11.99,
+  "after": 12.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "hosting-ecommerce",
+  "action": "price",
+  "before": 23.99,
+  "after": 24.0
+ },
+ {
+  "at": "2026-12-25T00:13:41+00:00",
+  "plan": "hosting-starter",
+  "action": "price",
+  "before": 7.49,
+  "after": 8.0
  }
 ]
