@@ -231,43 +231,43 @@ if __name__ == '__main__':
     build('en', 'vps-egypt', '/downloads/01-vps-egypt-en-5a80dac3.md',
           'How to choose VPS specs and price without overpaying: memory, cores, storage type, port speed, and when a server in Egypt actually helps.',
           '2026-12-25', 'Published 25 December 2026', '/vps/', 'See the VPS plans and prices', 'Insights', 'VPS hosting Egypt, VPS Egypt, KVM VPS, VPS prices')
-    build('ar', 'dedicated-vs-vps', '/downloads/02-dedicated-vs-vps-ar-f1cf2199.md',
+    build('ar', 'dedicated-vs-vps', '/downloads/02-dedicated-vs-vps-ar-c8ebb3c6.md',
           'الفرق الحقيقي بين السيرفر المخصص وVPS في التكلفة والتحكم والأداء، وامتى يستحق تدفع أكتر وامتى VPS يكفي.',
           '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/dedicated/', 'شوف السيرفرات المخصصة', 'مقالات', 'سيرفر مخصص, VPS, مقارنة سيرفرات', has_en=False)
-    build('ar', 'it-support-contract', '/downloads/05-it-support-contract-ar-90cb3863.md',
+    build('ar', 'it-support-contract', '/downloads/05-it-support-contract-ar-c0cb68cd.md',
           'البنود اللي تحميك في عقد الدعم الفني والبنود اللي بتضرك: نطاق الخدمة ووقت الاستجابة والمسؤولية والخروج.',
           '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/managed-it-support/', 'شوف دعم IT المُدار', 'مقالات', 'عقد دعم فني, دعم IT, اتفاقية مستوى خدمة', has_en=False)
-    build('ar', 'proxmox-vs-vmware', '/downloads/04-proxmox-vs-vmware-ar-e60885b0.md',
+    build('ar', 'proxmox-vs-vmware', '/downloads/04-proxmox-vs-vmware-ar-6101f2e5.md',
           'Proxmox ولا VMware؟ مقارنة في الترخيص والتكلفة والتحكم والنسخ الاحتياطي، وامتى تكون الحل المفتوح كافية لعملك.',
           '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/dedicated/', 'شوف السيرفرات المخصصة', 'مقالات', 'سيرفر مخصص, VPS, مقارنة سيرفرات', has_en=False)
-    build('ar', 'windows-hosting', '/downloads/03-windows-hosting-ar-135fc411.md',
+    build('ar', 'windows-hosting', '/downloads/03-windows-hosting-ar-650ad7a7.md',
           'امتى تحتاج استضافة ويندوز فعلاً وامتى لينكس أوفر وأسرع: الترخيص والتطبيقات والتحكم والنسخ الاحتياطي.',
           '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/hosting/', 'شوف خطط الاستضافة', 'مقالات', 'استضافة ويندوز, ويندوز سيرفر, استضافة مواقع', has_en=False)
 
-    build('ar', 'downtime-cost', '/downloads/06-downtime-cost-ar-300e116c.md',
+    build('ar', 'downtime-cost', '/downloads/06-downtime-cost-ar-0a972332.md',
           'طريقة حساب تكلفة توقف السيرفر بالجنيه: أجور الموظفين المتأثرين والإيراد المفقود والاستعادة والالتزامات، بجدول تملأه بأرقامك.',
           '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/managed-it-support/', 'شوف دعم IT المُدار', 'مقالات', 'تكلفة توقف السيرفر, وقت التوقف, خطة استعادة, دعم IT', has_en=False)
 
-    build('en', 'managed-it-egypt', '/downloads/07-managed-it-en-a37bac26.md',
+    build('en', 'managed-it-egypt', '/downloads/07-managed-it-en-a4a21c3e.md',
           'What managed IT actually covers, the pricing models you will see in Egypt, what sits outside the contract, and the questions to ask before signing.',
           '2026-12-25', 'Published 25 December 2026', '/managed-it-support/', 'See managed IT support', 'Insights', 'managed IT services Egypt, IT support contract, managed IT pricing')
-    build('ar', 'company-backup', '/downloads/08-backup-ar-065476bb.md',
+    build('ar', 'company-backup', '/downloads/08-backup-ar-d3ab21c4.md',
           'الأسئلة اللي بتحدد إذا كانت النسخة الاحتياطية هتنجح فعلاً: ماذا ترجّع، وامتى آخر اختبار، وقاعدة 3-2-1، والاحتفاظ والفدية.',
           '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/managed-it-support/', 'شوف دعم IT المُدار', 'مقالات', 'النسخ الاحتياطي للشركات, استرجاع النسخة, قاعدة 3-2-1, RPO RTO', has_en=False)
 
-    build('ar', 'managed-it-egypt', '/downloads/07-managed-it-ar-e0c5f0b5.md',
+    build('ar', 'managed-it-egypt', '/downloads/07-managed-it-ar-0a27dbc7.md',
           'إنت بتشتري إيه بالظبط في الدعم الفني المُدار: نطاق الخدمة، نماذج السعر في مصر، اللي بيفضل بره العقد، والأسئلة اللي تسألها قبل التوقيع.',
           '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/managed-it-support/', 'شوف دعم IT المُدار', 'مقالات', 'الدعم الفني المُدار, إدارة أنظمة, سعر الدعم الفني')
-    build('ar', 'email-hosting', '/downloads/09-email-hosting-ar-4bdbf298.md',
+    build('ar', 'email-hosting', '/downloads/09-email-hosting-ar-04d94967.md',
           'إزاي تختار استضافة البريد للشركة من غير ما تدفع مرتين: المساحة والحسابات والسبام والنسخ الاحتياطي والانتقال.',
           '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/hosting/', 'شوف خطط الاستضافة', 'مقالات', 'استضافة بريد, بريد الشركات, SPF DKIM DMARC', has_en=False)
-    build('ar', 'small-business-security', '/downloads/10-security-ar-dd2a2afe.md',
+    build('ar', 'small-business-security', '/downloads/10-security-ar-e532cb55.md',
           'الأساسيات اللي بتقفل أكثر الأبواب المفتوحة في شركة صغيرة: الحسابات والتحقق بخطوتين والتحديثات والنسخ والصلاحيات.',
           '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/managed-it-support/', 'شوف دعم IT المُدار', 'مقالات', 'أمن المعلومات, أمن الشركات الصغيرة, التحقق بخطوتين', has_en=False)
 
-    build('ar', 'dedicated-server-specs', '/downloads/11-dedicated-server-specs-ar-d5feaaa2.md',
+    build('ar', 'dedicated-server-specs', '/downloads/11-dedicated-server-specs-ar-864a46b2.md',
           'إزاي تحدد مواصفات السيرفر المخصص بالحمل مش بالسعر: القرص والذاكرة والمعالج والشبكة، والأرقام اللي تطلبها قبل الدفع.',
           '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/dedicated/', 'شوف السيرفرات المخصصة', 'مقالات', 'مواصفات سيرفر, سيرفر مخصص, اختيار سيرفر', has_en=False)
-    build('ar', 'choosing-host-egypt', '/downloads/12-choosing-host-egypt-ar-5738f5f0.md',
+    build('ar', 'choosing-host-egypt', '/downloads/12-choosing-host-egypt-ar-cefd8227.md',
           'اثنا عشر سؤالاً تسألهم لمزوّد الاستضافة قبل الدفع: الدعم والنسخ والترقية والانتقال ووقت الاستجابة والشروط.',
           '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/hosting/', 'شوف خطط الاستضافة', 'مقالات', 'اختيار مزود استضافة, استضافة مصر, أسئلة الاستضافة', has_en=False)
