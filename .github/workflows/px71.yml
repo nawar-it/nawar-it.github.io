@@ -1,0 +1,51 @@
+name: px71
+
+# The owner's call: /preview/ comes off the site entirely. Nothing in it is part of the site,
+# nothing links to it, and it was readable by anyone who had the URL.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px71.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove the preview folder
+        run: |
+          set -e
+          git rm -r -q --ignore-unmatch preview ar/preview
+          find . -type d -empty -not -path './.git/*' -delete
+      - name: Nothing points at it any more
+        run: |
+          set -e
+          test ! -e preview
+          test ! -e ar/preview
+          python3 - <<'CHK'
+          import glob
+          hits = [p for p in glob.glob('**/*.html', recursive=True) if '/preview/' in p]
+          assert not hits, 'still there: ' + ', '.join(hits)
+          print('preview folder gone, no page under it')
+          CHK
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px71.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Remove the preview folder from the site"
+          git push
