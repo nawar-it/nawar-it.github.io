@@ -7,7 +7,12 @@
     return l.indexOf('ar')===0||/^\/ar(\/|$)/.test(location.pathname);
   }
   function toAr(s){return s.replace(/[0-9]/g,function(d){return AR_DIGITS.charAt(+d);});}
-  function pad(n){var s=String(Math.round(n));return s.replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+  function pad(n){
+    var r=Math.round(n*100)/100,s;
+    if(Math.abs(n-r)<1e-9){s=(Math.abs(r-Math.round(r))<1e-9)?String(Math.round(r)):r.toFixed(2);}
+    else{s=n.toFixed(3);}
+    var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return p.join('.');
+  }
   function fmt(v,code){
     var s=pad(v);
     if(isAr()){
