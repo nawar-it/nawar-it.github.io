@@ -506,21 +506,27 @@
    "price": 8.0,
    "renewal": 21.0,
    "stock_signal": false,
-   "read_at": "2026-12-24T22:11:00+00:00"
+   "read_at": "2026-12-24T22:11:00+00:00",
+   "renewal_cost": 13.79,
+   "renewal_price": 21
   },
   "hosting-business": {
    "name": "Business",
    "price": 12.0,
    "renewal": 28.0,
    "stock_signal": false,
-   "read_at": "2026-12-24T22:11:00+00:00"
+   "read_at": "2026-12-24T22:11:00+00:00",
+   "renewal_cost": 18.29,
+   "renewal_price": 28
   },
   "hosting-ecommerce": {
    "name": "eCommerce Essentials",
    "price": 24.0,
    "renewal": 42.0,
    "stock_signal": false,
-   "read_at": "2026-12-24T22:11:00+00:00"
+   "read_at": "2026-12-24T22:11:00+00:00",
+   "renewal_cost": 27.49,
+   "renewal_price": 42
   }
  },
  "services": {
@@ -553,6 +559,138 @@
    "name": "Infrastructure Management",
    "price": 200,
    "stock_signal": false
+  }
+ },
+ "fixed_services": {
+  "active-directory-domain-controller": {
+   "name": "Active Directory Domain Controller Setup",
+   "price": 80.0
+  },
+  "active-directory-group-policy": {
+   "name": "Active Directory & Group Policy Setup",
+   "price": 80.0
+  },
+  "additional-domain-controller": {
+   "name": "Additional Domain Controller Setup",
+   "price": 80.0
+  },
+  "cloudflare-dns-setup": {
+   "name": "Cloudflare DNS & Website Setup",
+   "price": 50.0
+  },
+  "connect-domain-to-website": {
+   "name": "Connect Domain to Website",
+   "price": 25.0
+  },
+  "domain-registration-dns": {
+   "name": "Domain Registration & DNS Setup",
+   "price": 12.0
+  },
+  "email-dns-authentication": {
+   "name": "Email DNS Authentication & Delivery Setup",
+   "price": 60.0
+  },
+  "freepbx-asterisk-setup": {
+   "name": "FreePBX / Asterisk PBX Setup",
+   "price": 80.0
+  },
+  "linux-hosting-panel": {
+   "name": "Linux Hosting Control Panel Setup",
+   "price": 70.0
+  },
+  "linux-vps-hardening": {
+   "name": "Linux VPS Security Hardening",
+   "price": 80.0
+  },
+  "mailcow-email-server": {
+   "name": "Mailcow Email Server Deployment",
+   "price": 80.0
+  },
+  "new-linux-vps-setup": {
+   "name": "New Linux VPS Setup & Configuration",
+   "price": 50.0
+  },
+  "nodejs-vps-deployment": {
+   "name": "Node.js VPS Deployment",
+   "price": 65.0
+  },
+  "php-mysql-web-server": {
+   "name": "PHP & MySQL Web Server Setup",
+   "price": 65.0
+  },
+  "php-nodejs-environment": {
+   "name": "Complete PHP + Node.js Environment",
+   "price": 80.0
+  },
+  "proxmox-backup-restore": {
+   "name": "Proxmox Backup & Restore Setup",
+   "price": 80.0
+  },
+  "proxmox-network-storage": {
+   "name": "Proxmox Network & Storage Configuration",
+   "price": 80.0
+  },
+  "proxmox-ve-install": {
+   "name": "Proxmox VE Installation & Initial Setup",
+   "price": 80.0
+  },
+  "proxmox-vm-lxc": {
+   "name": "Proxmox VM & LXC Deployment",
+   "price": 65.0
+  },
+  "server-health-check": {
+   "name": "Server Health Check & Troubleshooting",
+   "price": 60.0
+  },
+  "server-monitoring-installation": {
+   "name": "Server Monitoring Installation",
+   "price": 70.0
+  },
+  "website-server-deployment": {
+   "name": "Website Server Deployment",
+   "price": 80.0
+  },
+  "website-vps-migration": {
+   "name": "Website & VPS Migration",
+   "price": 80.0
+  },
+  "whm-cpanel-setup": {
+   "name": "WHM/cPanel Installation & Setup",
+   "price": 80.0
+  },
+  "windows-dns-dhcp": {
+   "name": "Windows DNS & DHCP Server Setup",
+   "price": 70.0
+  },
+  "windows-server-hardening": {
+   "name": "Windows Server Security Hardening",
+   "price": 80.0
+  },
+  "windows-server-setup": {
+   "name": "Windows Server Initial Setup",
+   "price": 60.0
+  },
+  "zoom-phone-setup": {
+   "name": "Zoom Phone / Business Calling Configuration",
+   "price": 80.0
+  }
+ },
+ "domains": {
+  "com": {
+   "price": 9.48,
+   "note": "registrar first-year price read at the same sync as the plans"
+  },
+  "net": {
+   "price": 11.38,
+   "note": "registrar first-year price read at the same sync as the plans"
+  },
+  "org": {
+   "price": 10.68,
+   "note": "registrar first-year price read at the same sync as the plans"
+  },
+  "com-renewal": {
+   "price": 19.98,
+   "note": "registrar renewal price read at the same sync as the plans"
   }
  }
 }
