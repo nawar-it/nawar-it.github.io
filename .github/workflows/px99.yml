@@ -1,0 +1,60 @@
+name: px99
+
+# px98 shipped a site.css taken from a working copy that did not have px97 in it, so the
+# empty sidebar column came back. This puts the px97 rules back and re-hashes the link.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px99.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: |
+          set -e
+          test -f px99.zip || { echo "px99.zip is not in the repo"; exit 1; }
+          unzip -o -q px99.zip -d .
+          rm -f px99.zip
+      - name: All five rules are in the stylesheet and the hash matches
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob, hashlib
+          css = open('assets/site.css', encoding='utf-8').read()
+          for marker in ['px95', 'px96', 'px97', 'px98']:
+              assert marker in css, 'missing ' + marker
+          assert 'table-layout: fixed' in css
+          assert ':not(:has(> :nth-child(2)))' in css
+          assert 'data-label' in css
+          v = hashlib.sha256(open('assets/site.css','rb').read()).hexdigest()[:8]
+          pages = [p for p in glob.glob('**/*.html', recursive=True) if '/assets/site.css?v=' in open(p, encoding='utf-8').read()]
+          bad = [p for p in pages if '/assets/site.css?v=%s' % v not in open(p, encoding='utf-8').read()]
+          print('css', v, 'pages', len(pages), 'stale', len(bad))
+          assert not bad
+          assert len(pages) > 140
+          PY
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px99.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Put back the article layout rule that the previous stylesheet dropped"
+          git push
