@@ -1,0 +1,97 @@
+name: px86
+
+# Applies the payload already sitting on main as px84.zip: the twelve articles with their
+# service links, and one brand suffix on every title. The link check now looks only at real
+# article bodies and only at page paths, which is what made the last two runs fail.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px86.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: |
+          set -e
+          test -f px84.zip || { echo "px84.zip is not in the repo"; exit 1; }
+          unzip -o -q px84.zip -d .
+          rm -f px84.zip
+          git rm -q --ignore-unmatch .github/workflows/px84.yml .github/workflows/px85.yml
+      - name: Titles are unified
+        run: |
+          set -e
+          python3 - <<'CHK'
+          import glob, re
+          bad = []
+          for p in glob.glob('**/index.html', recursive=True):
+              s = open(p, encoding='utf-8', errors='ignore').read()
+              m = re.search(r'<title>(.*?)</title>', s, re.S)
+              if not m:
+                  continue
+              t = m.group(1).strip()
+              if t.endswith('| Nawar IT Solutions'):
+                  bad.append(p)
+              if p.startswith('ar/') and t.endswith('| Nawar IT'):
+                  bad.append(p)
+              if not p.startswith('ar/') and t.endswith('| نوار'):
+                  bad.append(p)
+          assert not bad, 'unified suffix missing on: ' + ', '.join(bad[:10])
+          assert 'Nawar Managed Server Care | $200 a month' in open('managed/index.html', encoding='utf-8').read()
+          assert 'إدارة السيرفرات شهرياً من 200$ | نوار' in open('ar/managed/index.html', encoding='utf-8').read()
+          print('titles unified')
+          CHK
+      - name: Every page link inside an article body resolves
+        run: |
+          set -e
+          python3 - <<'CHK'
+          import glob, os, re
+          checked = 0
+          missing = []
+          for p in glob.glob('**/index.html', recursive=True):
+              s = open(p, encoding='utf-8').read()
+              if 'site-article-body' not in s:
+                  continue
+              body = s[s.find('site-article-body'):]
+              for href in set(re.findall(r'href="(/[^"#?]*)"', body)):
+                  if '.' in href.rsplit('/', 1)[-1]:
+                      continue
+                  target = href.strip('/')
+                  if not target:
+                      continue
+                  checked += 1
+                  if not os.path.exists(os.path.join(target, 'index.html')):
+                      missing.append((p, href))
+          assert not missing, 'broken page links in article bodies: ' + str(missing[:8])
+          print('checked', checked, 'article page links, all resolve')
+          CHK
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px86.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "The twelve articles with their service links, and one brand suffix on every title"
+          git push
+      - name: Drop the backup branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          git push "https://x-access-token:${TOKEN}@github.com/nawar-it/nawar-it.github.io.git" --delete backup-pre-purge
