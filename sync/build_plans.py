@@ -74,18 +74,31 @@ def build(lang):
         {'@type':'ListItem','position':i+1,'name':name,'url':BASE+href,
          'item':{'@type':'Offer','price':str(lo),'priceCurrency':'USD','url':BASE+href}}
         for i,(name,href,cnt,lo,hi,desc) in enumerate(FAM[lang])]}]}
+    style=('<style>'
+      '.site-plans-grid{display:grid;grid-template-columns:1fr;gap:18px}'
+      '@media(min-width:640px){.site-plans-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}'
+      '.site-plans-grid .site-article-card{display:flex;flex-direction:column;gap:6px;padding:20px}'
+      '.site-plans-grid .site-article-title{margin:0}'
+      '.site-plans-grid .site-floor-value{font-size:28px;line-height:1.15;margin:4px 0 0}'
+      '.site-plans-grid .site-floor-unit{font-size:14px;font-weight:600;opacity:.75}'
+      '.site-plans-grid .site-article-date{margin:0;opacity:.8}'
+      '.site-plans-grid .site-article-summary{margin:6px 0 0}'
+      '.site-plans-grid .site-article-more{margin:auto 0 0;padding-top:14px;text-align:center}'
+      '.site-plans-grid .site-article-more a{display:inline-flex;align-items:center;gap:6px;font-weight:600}'
+      '</style>\n')
+    shell_head=shell_head.replace('</head>', style+'</head>',1)
     shell_head=shell_head.replace('</head>','<script type="application/ld+json">\n'+json.dumps(graph,ensure_ascii=False,indent=1)+'\n</script>\n</head>',1)
     arrow='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>'
     cards=[]
     for name,href,cnt,lo,hi,desc in FAM[lang]:
         price='<p class="site-floor-value" data-usd="%d">$%d<span class="site-floor-unit"> %s</span></p>'%(lo,lo,t['month'])
-        stat='<p class="site-article-summary">%d %s · $%d–$%d</p>'%(cnt,t['plans'],lo,hi)
+        stat='<p class="site-article-date">%d %s · %s $%d %s $%d</p>'%(cnt,t['plans'],('from' if lang=='en' else 'من'),lo,('to' if lang=='en' else 'لـ'),hi)
         cards.append('<article class="site-article-card"><h2 class="site-article-title">%s</h2>%s%s<p class="site-article-summary">%s</p><p class="site-article-more"><a href="%s">%s %s</a></p></article>'
                      %(html.escape(name),price,stat,html.escape(desc),href,t['details'],arrow))
     main=('<main id="site-main" class="site-main">'
       '<section class="site-banner"><div class="site-banner-inner"><div class="site-banner-copy">'
       '<p class="site-banner-eyebrow">%s</p><h1 class="site-banner-title">%s</h1><p class="site-banner-lead">%s</p></div></div></section>'
-      '<section class="site-section"><div class="site-article-grid">%s</div><p class="site-article-summary">%s</p></section></main>'
+      '<section class="site-section"><div class="site-plans-grid">%s</div><p class="site-article-summary">%s</p></section></main>'
       %(t['crumb'],html.escape(t['h1']),html.escape(t['lead']),''.join(cards),html.escape(t['note'])))
     out=ROOT+('/ar/plans' if lang=='ar' else '/plans')
     os.makedirs(out,exist_ok=True)
