@@ -1,0 +1,34 @@
+name: px35
+on:
+  push:
+    paths:
+      - '.github/workflows/px35.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: A licence with no price asks for a quote
+        run: |
+          set -e
+          unzip -o -q px35.zip -d .
+          python3 sync/check_all_prices.py
+          python3 sync/check_local_prices.py
+          if grep -rl 'Request this licence' --include='*.html' . | head -1 | grep -q .; then
+            echo 'a licence link still offers a purchase'
+            exit 1
+          fi
+          echo 'every licence link is a quote request'
+      - name: Commit
+        run: |
+          set -e
+          rm -f px35.zip
+          git rm -q --ignore-unmatch .github/workflows/px35.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Licences with no published price ask for a quote instead of offering a purchase"
+          git push
