@@ -7005,3 +7005,11 @@ html[dir="rtl"] .site-price-local { display: block; }
   .site-table td::before { content: attr(data-label); display: block; font-size: 12.5px; font-weight: 700; color: #6b5a7e; margin-bottom: 3px; }
   .site-table td:not([data-label])::before { content: none; }
 }
+
+/* px97: an article page carries no sidebar, so the second grid column must not take a third of the page; the copy sits in one centred reading column */
+@media (min-width: 900px) {
+  .site-article-layout:not(:has(> :nth-child(2))) { grid-template-columns: minmax(0, 1fr); }
+}
+.site-article-layout:not(:has(> :nth-child(2))) .site-article-copy { max-width: 720px; margin-inline: auto; }
+.site-article-layout:not(:has(> :nth-child(2))) .site-article-body,
+.site-article-layout:not(:has(> :nth-child(2))) .site-article-foot { max-width: none; }
