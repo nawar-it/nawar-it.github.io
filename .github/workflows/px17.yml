@@ -1,0 +1,68 @@
+name: px17
+on:
+  push:
+    paths:
+      - '.github/workflows/px17.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The order link quotes the plan price, and the rate keeps its own date
+        run: |
+          set -e
+          unzip -o -q px17.zip -d .
+          python3 - <<'CHK'
+          import json, os, re, html as H
+          from urllib.parse import urlparse, parse_qs
+          def q(u):
+              return {k: v[0] for k, v in parse_qs(urlparse(H.unescape(u)).query).items()}
+          prices = json.load(open('data/prices.json', encoding='utf-8'))
+          bad = []
+          # every card's order link must carry that card's own price
+          for page, kind in (('hosting/index.html', 'nx'), ('ar/hosting/index.html', 'nx'),
+                             ('dedicated/index.html', 'plan'), ('ar/dedicated/index.html', 'plan'),
+                             ('vps/index.html', 'plan'), ('ar/vps/index.html', 'plan')):
+              h = open(page, encoding='utf-8').read()
+              pat = r'<article class="nx-hcard">.*?</article>' if kind == 'nx' else r'<article class="site-plan-card">.*?</article>'
+              for m in re.finditer(pat, h, re.S):
+                  card = m.group(0)
+                  first = re.search(r'data-usd="([0-9.]+)"', card)
+                  link = re.search(r'href="([^"]*)"', card)
+                  if not first or not link:
+                      bad.append((page, 'card without price or link'))
+                      continue
+                  usd = q(link.group(1)).get('usd')
+                  if usd is None or abs(float(usd) - float(first.group(1))) > 0.01:
+                      bad.append((page, first.group(1), usd))
+                  if ',' in str(usd or ''):
+                      bad.append((page, 'comma in usd', usd))
+          assert not bad, bad[:6]
+          # no order link anywhere carries a grouped figure
+          commas = 0
+          for base, dirs, fs in os.walk('.'):
+              dirs[:] = [d for d in dirs if d != '.git']
+              for f in fs:
+                  if f.endswith('.html'):
+                      commas += len(re.findall(r'usd=[0-9]+,[0-9]', open(os.path.join(base, f), encoding='utf-8').read()))
+          assert commas == 0, 'grouped usd in a link: %d' % commas
+          ar = open('ar/dedicated/index.html', encoding='utf-8').read()
+          assert 'البنك المركزي المصري' in ar and 'Central Bank of Egypt' not in ar.split('site-rate-note')[1][:400]
+          r = json.load(open('data/rates.json', encoding='utf-8'))['EGP']
+          assert r['as_of'] == '2026-12-24' and abs(r['per_usd'] - 53.9283) < 1e-9
+          assert os.path.exists('sync/rates.py')
+          print('links carry the plan price, rate dated %s' % r['as_of'])
+          CHK
+      - name: Commit
+        run: |
+          set -e
+          rm -f px17.zip
+          git rm -q --ignore-unmatch .github/workflows/px17.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Order links quote the plan price, not the renewal; the rate keeps its own date"
+          git push
