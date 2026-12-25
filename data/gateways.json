@@ -1,0 +1,27 @@
+{
+ "active": "polar",
+ "xpay_ready": false,
+ "xpay": {},
+ "polar": {
+  "hosting-starter": {
+   "url": "https://buy.polar.sh/polar_cl_aiLDl0KrGJ7eZiktU6wOcnHX7jPuBfXCX9OGW3DacAd",
+   "price": 8,
+   "term": "month",
+   "product": "Hosting - Starter"
+  },
+  "vps-starter": {
+   "url": "https://buy.polar.sh/polar_cl_UPKGUbS4PPydE2eSiajk28sFbtFAeYcmBqXqq0XoJZt",
+   "price": 12,
+   "term": "month",
+   "product": "VPS - Starter"
+  },
+  "dedicated-server-starter": {
+   "url": "https://buy.polar.sh/polar_cl_vS2jTDdL4R7JdRnWq00lxQh4Gk0T8WBhXUYD93QXnmy",
+   "price": 89,
+   "term": "month",
+   "product": "Dedicated Server - Starter"
+  }
+ },
+ "checked_at": "2026-12-25T03:19:00+02:00",
+ "note": "Polar is the fallback gateway. xpay_ready stays false until every visible plan has a live XPay link; until then Polar is what a buy button points at, and a plan with no link renders no button."
+}
