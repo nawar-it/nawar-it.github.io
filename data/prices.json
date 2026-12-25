@@ -1,57 +1,57 @@
 {
  "plans": {
   "NV 4": {
-   "price": 24.0
+   "price": 24
   },
   "NV 6": {
-   "price": 30.0
+   "price": 30
   },
   "NV 8": {
-   "price": 56.0
+   "price": 56
   },
   "NV 12": {
-   "price": 98.0
+   "price": 98
   },
   "NV 16": {
-   "price": 144.0
+   "price": 144
   },
   "NV 18": {
-   "price": 188.0
+   "price": 188
   },
   "NS 1": {
-   "price": 24.0
+   "price": 24
   },
   "NS 2": {
-   "price": 30.0
+   "price": 30
   },
   "NS 3": {
-   "price": 56.0
+   "price": 56
   },
   "NS 4": {
-   "price": 98.0
+   "price": 98
   },
   "NS 5": {
-   "price": 144.0
+   "price": 144
   },
   "ND 1": {
    "available": true,
-   "price": 177.0
+   "price": 177
   },
   "ND 2": {
    "available": true,
-   "price": 357.0
+   "price": 357
   },
   "ND 4": {
    "available": true,
-   "price": 627.0
+   "price": 627
   },
   "ND 3": {
    "available": true,
-   "price": 417.0
+   "price": 417
   },
   "ND 5": {
    "available": true,
-   "price": 87.0,
+   "price": 87,
    "name": "Server Intel Atom D525",
    "cores": 2,
    "ram": "8GB DDR3",
@@ -59,7 +59,7 @@
   },
   "ND 6": {
    "available": true,
-   "price": 597.0,
+   "price": 597,
    "name": "Server HDD Storage 32TB",
    "cores": 4,
    "ram": "16GB DDR3",
@@ -67,7 +67,7 @@
   },
   "ND 7": {
    "available": true,
-   "price": 597.0,
+   "price": 597,
    "name": "Server HDD Storage 40TB",
    "cores": 4,
    "ram": "32GB DDR3",
@@ -75,7 +75,7 @@
   },
   "ND 8": {
    "available": true,
-   "price": 447.0,
+   "price": 447,
    "name": "Server AMD Ryzen 5600X",
    "cores": 6,
    "ram": "64GB DDR4",
@@ -83,7 +83,7 @@
   },
   "ND 9": {
    "available": true,
-   "price": 597.0,
+   "price": 597,
    "name": "Server Intel Special 6 Core",
    "cores": 6,
    "ram": "256GB DDR3+",
@@ -91,7 +91,7 @@
   },
   "ND 10": {
    "available": true,
-   "price": 657.0,
+   "price": 657,
    "name": "Server AMD Ryzen 5800X",
    "cores": 8,
    "ram": "128GB DDR4",
@@ -99,7 +99,7 @@
   },
   "ND 12": {
    "available": true,
-   "price": 1047.0,
+   "price": 1047,
    "name": "Server HDD Storage 80TB",
    "cores": 8,
    "ram": "32GB DDR4",
@@ -107,7 +107,7 @@
   },
   "ND 25": {
    "available": true,
-   "price": 777.0,
+   "price": 777,
    "name": "Server AMD Ryzen 5900X",
    "cores": 12,
    "ram": "128GB DDR4",
@@ -115,7 +115,7 @@
   },
   "ND 13": {
    "available": true,
-   "price": 1197.0,
+   "price": 1197,
    "name": "Server AMD Ryzen 7900",
    "cores": 12,
    "ram": "192GB DDR5",
@@ -123,7 +123,7 @@
   },
   "ND 14": {
    "available": true,
-   "price": 2697.0,
+   "price": 2697,
    "name": "Server nVidia A10 GPU",
    "cores": 12,
    "ram": "128GB DDR5",
@@ -131,7 +131,7 @@
   },
   "ND 15": {
    "available": true,
-   "price": 747.0,
+   "price": 747,
    "name": "Server AMD Epyc 4545P",
    "cores": 16,
    "ram": "64GB DDR5",
@@ -139,7 +139,7 @@
   },
   "ND 16": {
    "available": true,
-   "price": 1197.0,
+   "price": 1197,
    "name": "Server AMD Epyc 4545P",
    "cores": 16,
    "ram": "128GB DDR5",
@@ -147,7 +147,7 @@
   },
   "ND 17": {
    "available": true,
-   "price": 1947.0,
+   "price": 1947,
    "name": "Server AMD Epyc 4545P",
    "cores": 16,
    "ram": "256GB DDR5",
@@ -155,7 +155,7 @@
   },
   "ND 18": {
    "available": true,
-   "price": 1947.0,
+   "price": 1947,
    "name": "Server AMD Ryzen 9950X",
    "cores": 16,
    "ram": "192GB DDR5",
@@ -163,7 +163,7 @@
   },
   "ND 19": {
    "available": true,
-   "price": 2097.0,
+   "price": 2097,
    "name": "Server AMD Ryzen 9950X",
    "cores": 16,
    "ram": "256GB DDR5",
@@ -171,7 +171,7 @@
   },
   "ND 20": {
    "available": true,
-   "price": 747.0,
+   "price": 747,
    "name": "Server Intel Special 256GB",
    "cores": 20,
    "ram": "256GB DDR3+",
@@ -179,7 +179,7 @@
   },
   "ND 21": {
    "available": true,
-   "price": 1497.0,
+   "price": 1497,
    "name": "Server Intel Core i9 14900K",
    "cores": 24,
    "ram": "192GB DDR5",
@@ -187,7 +187,7 @@
   },
   "ND 22": {
    "available": true,
-   "price": 7497.0,
+   "price": 7497,
    "name": "Server Dual Xeon Plat. 8160",
    "cores": 48,
    "ram": "1024GB DDR4",
@@ -195,7 +195,7 @@
   },
   "ND 23": {
    "available": true,
-   "price": 17997.0,
+   "price": 17997,
    "name": "Server AMD Threadripper 7995WX",
    "cores": 96,
    "ram": "2048GB DDR5",
@@ -213,18 +213,18 @@
  "hosting": {
   "hosting-starter": {
    "name": "Starter",
-   "price": 15.0,
-   "renewal": 42.0
+   "price": 15,
+   "renewal": 42
   },
   "hosting-business": {
    "name": "Business",
-   "price": 24.0,
-   "renewal": 55.0
+   "price": 24,
+   "renewal": 55
   },
   "hosting-ecommerce": {
    "name": "eCommerce Essentials",
-   "price": 48.0,
-   "renewal": 83.0
+   "price": 48,
+   "renewal": 83
   }
  },
  "services": {
@@ -256,115 +256,115 @@
  "fixed_services": {
   "active-directory-domain-controller": {
    "name": "Active Directory Domain Controller Setup",
-   "price": 80.0
+   "price": 80
   },
   "active-directory-group-policy": {
    "name": "Active Directory & Group Policy Setup",
-   "price": 80.0
+   "price": 80
   },
   "additional-domain-controller": {
    "name": "Additional Domain Controller Setup",
-   "price": 80.0
+   "price": 80
   },
   "cloudflare-dns-setup": {
    "name": "Cloudflare DNS & Website Setup",
-   "price": 50.0
+   "price": 50
   },
   "connect-domain-to-website": {
    "name": "Connect Domain to Website",
-   "price": 25.0
+   "price": 25
   },
   "domain-registration-dns": {
    "name": "Domain Registration & DNS Setup",
-   "price": 12.0
+   "price": 12
   },
   "email-dns-authentication": {
    "name": "Email DNS Authentication & Delivery Setup",
-   "price": 60.0
+   "price": 60
   },
   "freepbx-asterisk-setup": {
    "name": "FreePBX / Asterisk PBX Setup",
-   "price": 80.0
+   "price": 80
   },
   "linux-hosting-panel": {
    "name": "Linux Hosting Control Panel Setup",
-   "price": 70.0
+   "price": 70
   },
   "linux-vps-hardening": {
    "name": "Linux VPS Security Hardening",
-   "price": 80.0
+   "price": 80
   },
   "mailcow-email-server": {
    "name": "Mailcow Email Server Deployment",
-   "price": 80.0
+   "price": 80
   },
   "new-linux-vps-setup": {
    "name": "New Linux VPS Setup & Configuration",
-   "price": 50.0
+   "price": 50
   },
   "nodejs-vps-deployment": {
    "name": "Node.js VPS Deployment",
-   "price": 65.0
+   "price": 65
   },
   "php-mysql-web-server": {
    "name": "PHP & MySQL Web Server Setup",
-   "price": 65.0
+   "price": 65
   },
   "php-nodejs-environment": {
    "name": "Complete PHP + Node.js Environment",
-   "price": 80.0
+   "price": 80
   },
   "proxmox-backup-restore": {
    "name": "Proxmox Backup & Restore Setup",
-   "price": 80.0
+   "price": 80
   },
   "proxmox-network-storage": {
    "name": "Proxmox Network & Storage Configuration",
-   "price": 80.0
+   "price": 80
   },
   "proxmox-ve-install": {
    "name": "Proxmox VE Installation & Initial Setup",
-   "price": 80.0
+   "price": 80
   },
   "proxmox-vm-lxc": {
    "name": "Proxmox VM & LXC Deployment",
-   "price": 65.0
+   "price": 65
   },
   "server-health-check": {
    "name": "Server Health Check & Troubleshooting",
-   "price": 60.0
+   "price": 60
   },
   "server-monitoring-installation": {
    "name": "Server Monitoring Installation",
-   "price": 70.0
+   "price": 70
   },
   "website-server-deployment": {
    "name": "Website Server Deployment",
-   "price": 80.0
+   "price": 80
   },
   "website-vps-migration": {
    "name": "Website & VPS Migration",
-   "price": 80.0
+   "price": 80
   },
   "whm-cpanel-setup": {
    "name": "WHM/cPanel Installation & Setup",
-   "price": 80.0
+   "price": 80
   },
   "windows-dns-dhcp": {
    "name": "Windows DNS & DHCP Server Setup",
-   "price": 70.0
+   "price": 70
   },
   "windows-server-hardening": {
    "name": "Windows Server Security Hardening",
-   "price": 80.0
+   "price": 80
   },
   "windows-server-setup": {
    "name": "Windows Server Initial Setup",
-   "price": 60.0
+   "price": 60
   },
   "zoom-phone-setup": {
    "name": "Zoom Phone / Business Calling Configuration",
-   "price": 80.0
+   "price": 80
   }
  },
  "domains": {
