@@ -275,3 +275,10 @@ if __name__ == '__main__':
     build('ar', 'choosing-host-egypt', '/downloads/12-choosing-host-egypt-ar-cefd8227.md',
           'اثنا عشر سؤالاً تسألهم لمزوّد الاستضافة قبل الدفع: الدعم والنسخ والترقية والانتقال ووقت الاستجابة والشروط.',
           '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/hosting/', 'شوف خطط الاستضافة', 'مقالات', 'اختيار مزود استضافة, استضافة مصر, أسئلة الاستضافة', has_en=False)
+
+    # the stylesheet link carries the file's own hash, so a deploy never leaves a stale copy
+    try:
+        import css_version
+        css_version.main()
+    except Exception as exc:
+        print('css version step skipped:', exc)

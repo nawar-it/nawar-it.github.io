@@ -7006,10 +7006,6 @@ html[dir="rtl"] .site-price-local { display: block; }
   .site-table td:not([data-label])::before { content: none; }
 }
 
-/* px97: an article page carries no sidebar, so the second grid column must not take a third of the page; the copy sits in one centred reading column */
-@media (min-width: 900px) {
-  .site-article-layout:not(:has(> :nth-child(2))) { grid-template-columns: minmax(0, 1fr); }
-}
-.site-article-layout:not(:has(> :nth-child(2))) .site-article-copy { max-width: 720px; margin-inline: auto; }
-.site-article-layout:not(:has(> :nth-child(2))) .site-article-body,
-.site-article-layout:not(:has(> :nth-child(2))) .site-article-foot { max-width: none; }
+/* px98: the article section is 820 wide inside a 1160 main, so it has to be centred,
+   otherwise it hugs one edge and the page looks lopsided */
+.site-article-page { margin-inline: auto; }
