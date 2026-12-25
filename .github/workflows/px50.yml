@@ -1,0 +1,81 @@
+name: px50
+on:
+  push:
+    paths:
+      - '.github/workflows/px50.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the payload
+        run: |
+          set -e
+          unzip -o -q px50.zip -d .
+      - name: The equation is three, and no page leaks the cost
+        run: |
+          set -e
+          python3 - <<'CHK'
+          import json, re
+          p = json.load(open('data/prices.json', encoding='utf-8'))
+          assert set(p) == {'plans', 'hosting', 'services', 'fixed_services', 'domains'}, sorted(p)
+          blob = json.dumps(p)
+          for word in ('margin', 'vendor', 'cost', 'supplier', 'read_at', 'eur'):
+              assert word not in blob, (word, blob[max(0, blob.find(word) - 60):blob.find(word) + 40])
+          def keys(o):
+              if isinstance(o, dict):
+                  for k, v in o.items():
+                      yield k
+                      yield from keys(v)
+              elif isinstance(o, list):
+                  for v in o:
+                      yield from keys(v)
+          bad = {'vendor', 'cost', 'cost_usd', 'renewal_cost', 'supplier', 'margin', 'eur_usd',
+                 'read_at', 'note', 'stock', 'stock_signal'} & set(keys(p))
+          assert not bad, bad
+          assert p['plans']['NV 4']['price'] == 24.0, p['plans']['NV 4']
+          assert p['plans']['ND 1']['price'] == 177.0, p['plans']['ND 1']
+          assert p['plans']['ND 5']['price'] == 87.0, p['plans']['ND 5']
+          assert p['plans']['ND 25']['price'] == 777.0, p['plans']['ND 25']
+          assert p['plans']['ND 11'].get('available') is False
+          assert p['plans']['ND 24'].get('available') is False
+          assert p['hosting']['hosting-starter']['price'] == 15.0
+          assert p['hosting']['hosting-starter']['renewal'] == 42.0
+          print('prices: three times the cost, and the public file carries no cost at all')
+          CHK
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Cards, buttons and markup
+        run: |
+          set -e
+          python3 - <<'CHK'
+          import re
+          for page in ('vps/index.html', 'ar/vps/index.html', 'dedicated/index.html', 'ar/dedicated/index.html'):
+              h = open(page, encoding='utf-8').read()
+              assert h.count('<span') == h.count('</span>'), page
+              assert h.count('<article') == h.count('</article>'), page
+              arts = re.findall(r'<article class="site-plan-card">.*?</article>', h, re.S)
+              for a in arts:
+                  code = re.search(r'card-name">\s*([A-Z]{2} \d+)', a).group(1)
+                  avail = 'data-available="false"' not in a
+                  b, o = a.count('site-buy-btn'), a.count('site-order-btn')
+                  assert (b == 1 and o == 1) if avail else (b == 0 and o == 1), (page, code, b, o)
+              if page.startswith('dedicated'):
+                  assert len(arts) == 25, (page, len(arts))
+          print('cards healthy: a buy button where we can sell, none where we cannot')
+          CHK
+      - name: Commit
+        run: |
+          set -e
+          rm -f px50.zip
+          git rm -q --ignore-unmatch .github/workflows/px49.yml .github/workflows/px50.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Prices are three times the cost; the cost itself never reaches the site"
+          git push
