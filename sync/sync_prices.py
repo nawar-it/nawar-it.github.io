@@ -60,6 +60,14 @@ FLOOR = re.compile(r'(<p class="site-floor-value" data-usd=")([\d.]+)(">\$)([\d,
 NOTE = re.compile(r'(<p class="site-floor-note">)([\s\S]*?)(</p>)')
 ATTR = re.compile(r'(data-usd|data-six)="([\d.]+)"')
 
+# A plan table can also be built from divs rather than a <tr>. The row names its plan once,
+# in <strong>, and the first price in the row is that plan's monthly price.
+DIV_ROW = re.compile(r'<div class="site-plans-row"[^>]*>(.*?)</div>', re.S)
+DIV_NAME = re.compile(r'<span class="site-plan-name"[^>]*>.*?<strong>(.*?)</strong>', re.S)
+SPAN_ATTR = re.compile(r'(<span data-usd=")([\d.]+)(">\$)([\d,.]+)')
+# A figure in a sentence that names the plan it quotes: <span data-usd="24" data-plan="NV 4">$24
+PLAN_SPAN = re.compile(r'(<span data-usd=")([\d.]+)(" data-plan=")([^"]+)("[^>]*>\$)([\d,.]+)')
+
 
 def rewrite_span(m, usd, arabic, changes, where):
     pre, old_attr, mid, old_text, egp_pre, egp_body, tail = m.groups()
@@ -78,6 +86,48 @@ def rewrite_span(m, usd, arabic, changes, where):
     return '%s%s%s%s%s%s%s' % (pre, attr_out, mid, text_out, egp_pre, egp_body, tail)
 
 
+
+def put_span(m, usd, where, changes):
+    pre, old_attr, mid, old_text = m.groups()
+    new = usd_text(usd)
+    if float(old_attr) != float(new):
+        changes.append('%s dollars: %s -> %s' % (where, old_attr, new))
+    if float(old_text.replace(',', '')) != float(new):
+        changes.append('%s text: %s -> %s' % (where, old_text, new))
+    return '%s%s%s%s' % (pre, new, mid, new)
+
+
+def fix_div_row(m, changes):
+    body = m.group(1)
+    nm = DIV_NAME.search(body)
+    if not nm:
+        return m.group(0)
+    label = re.sub(r'<[^>]+>', '', nm.group(1)).strip()
+    if label not in PLANS:
+        return m.group(0)
+    first = SPAN_ATTR.search(body)
+    if not first:
+        return m.group(0)
+    new_body = body[:first.start()] + put_span(first, PLANS[label], label, changes) + body[first.end():]
+    whole = m.group(0)
+    a, b = m.start(1) - m.start(0), m.end(1) - m.start(0)
+    return whole[:a] + new_body + whole[b:]
+
+
+def fix_plan_span(m, changes):
+    pre, old_attr, mid, plan, tail, old_text = m.groups()
+    plan = plan.strip()
+    if plan not in PLANS:
+        changes.append('data-plan="%s" is not a plan in data/prices.json' % plan)
+        return m.group(0)
+    new = usd_text(PLANS[plan])
+    if float(old_attr) != float(new):
+        changes.append('%s quoted in a sentence: %s -> %s' % (plan, old_attr, new))
+    if float(old_text.replace(',', '')) != float(new):
+        changes.append('%s quoted in a sentence: text %s -> %s' % (plan, old_text, new))
+    return '%s%s%s%s%s%s' % (pre, new, mid, plan, tail, new)
+
+
 def page_floor(html):
     seen = []
     for m in ROW.finditer(html):
@@ -86,6 +136,13 @@ def page_floor(html):
             if label in PLANS:
                 seen.append(PLANS[label])
                 break
+    for m in DIV_ROW.finditer(html):
+        nm = DIV_NAME.search(m.group(1))
+        if not nm:
+            continue
+        label = re.sub(r'<[^>]+>', '', nm.group(1)).strip()
+        if label in PLANS:
+            seen.append(PLANS[label])
     return min(seen) if seen else None
 
 
@@ -100,18 +157,19 @@ def fix_row(m, arabic, changes):
     if label is None:
         return m.group(0)
     monthly = PLANS[label]
-    spans = SPAN.findall(body)
-    # first figure is the monthly price, the second (when present) the six-month total
-    wanted = [monthly, monthly * 6]
-    idx = [0]
-
-    def sub(mm):
-        i = idx[0]
-        idx[0] += 1
-        usd = wanted[i] if i < len(wanted) else monthly
-        return rewrite_span(mm, usd, arabic, changes, label)
-
-    body = SPAN.sub(sub, body)
+    # Every price in the row is a span that says its own dollar figure. The first is the
+    # monthly price, the second (when present) the six-month total. Reading the figure from
+    # the span itself is what keeps this working whatever markup follows it: the old pattern
+    # wanted a class that a later change removed, and every row's printed text went stale
+    # while this check reported the page clean.
+    spans = list(SPAN_ATTR.finditer(body))
+    if spans:
+        # The first figure in the row is the monthly price. A second figure is the term
+        # total, and what a term is worth is a pricing decision, not arithmetic: the rows
+        # currently print three times the monthly price under a heading that says six
+        # months, so this script leaves that column alone until the owner says which it is.
+        sm = spans[0]
+        body = body[:sm.start()] + put_span(sm, monthly, label, changes) + body[sm.end():]
     for attr, val in ATTR.findall(attrs):
         target = monthly if attr == 'data-usd' else monthly * 6
         new_val = usd_text(target) if attr == 'data-usd' else usd_text(target)
@@ -122,6 +180,8 @@ def fix_row(m, arabic, changes):
 
 
 def fix_page(html, floor, arabic, changes):
+    html = DIV_ROW.sub(lambda m: fix_div_row(m, changes), html)
+    html = PLAN_SPAN.sub(lambda m: fix_plan_span(m, changes), html)
     html = ROW.sub(lambda m: fix_row(m, arabic, changes), html)
     if floor is None:
         return html

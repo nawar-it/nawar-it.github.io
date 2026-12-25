@@ -29,6 +29,15 @@ FROM_PATTERNS = [
 ]
 AR_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 
+# A row that names a plan must print that plan's price. This is the question the old check
+# never asked: it only asked whether a number was known somewhere in the data file, so a row
+# could carry a real price that belonged to a different plan and pass.
+ROW_HTML = re.compile(r'<tr\b([^>]*)>(.*?)</tr>', re.S)
+DIV_ROW_HTML = re.compile(r'<div class="site-plans-row"[^>]*>(.*?)</div>', re.S)
+TH_NAME = re.compile(r'<th[^>]*>\s*([^<]+?)\s*</th>')
+DIV_NAME = re.compile(r'<span class="site-plan-name"[^>]*>.*?<strong>(.*?)</strong>', re.S)
+PLAN_SPAN = re.compile(r'<span data-usd="([0-9.]+)" data-plan="([^"]+)"')
+
 
 def known():
     vals = set()
@@ -67,6 +76,49 @@ def is_term_total(value, context, vals):
     return any(round(value / k, 2) in vals for k in (3, 6, 12))
 
 
+
+def usd_text(v):
+    return ('%d' % v) if float(v).is_integer() else ('%.2f' % v)
+
+
+def plan_prices():
+    out = {}
+    for group in ('plans', 'hosting', 'services'):
+        block = DATA.get(group) or {}
+        if isinstance(block, dict):
+            for name, rec in block.items():
+                if isinstance(rec, dict) and isinstance(rec.get('price'), (int, float)):
+                    out.setdefault(name.strip(), float(rec['price']))
+    for rec in (DATA.get('dedicated') or []):
+        if isinstance(rec, dict) and isinstance(rec.get('price'), (int, float)):
+            out.setdefault(str(rec.get('name', '')).strip(), float(rec['price']))
+    return {k: v for k, v in out.items() if k}
+
+
+def named_rows(html, plans):
+    """Every row that names a plan, with the first price the row prints."""
+    out = []
+    for m in ROW_HTML.finditer(html):
+        label = None
+        for th in TH_NAME.finditer(m.group(2)):
+            cand = th.group(1).strip()
+            if cand in plans:
+                label = cand
+                break
+        if label:
+            first = USD.search(m.group(2))
+            out.append((label, first.group(1) if first else None))
+    for m in DIV_ROW_HTML.finditer(html):
+        nm = DIV_NAME.search(m.group(1))
+        if not nm:
+            continue
+        label = re.sub(r'<[^>]+>', '', nm.group(1)).strip()
+        if label in plans:
+            first = USD.search(m.group(1))
+            out.append((label, first.group(1) if first else None))
+    return out
+
+
 def walk_json(node, out):
     if isinstance(node, dict):
         for key, value in node.items():
@@ -81,6 +133,7 @@ def walk_json(node, out):
 
 def main():
     vals = known()
+    plans = plan_prices()
     problems, seen = [], 0
     for base, dirs, files in os.walk(ROOT):
         dirs[:] = [d for d in dirs if d not in ('.git', 'node_modules')]
@@ -131,6 +184,22 @@ def main():
                         continue
                     if v not in vals:
                         problems.append('%s: the article says $%s, which is not a price in data/prices.json' % (rel, m.group(1)))
+
+            for label, raw in named_rows(html, plans):
+                seen += 1
+                if raw is None:
+                    problems.append('%s: the row for %s prints no price' % (rel, label))
+                elif abs(float(raw) - plans[label]) > 0.001:
+                    problems.append('%s: the row for %s prints $%s, but %s is $%s'
+                                    % (rel, label, raw, label, usd_text(plans[label])))
+            for raw, plan in PLAN_SPAN.findall(html):
+                seen += 1
+                plan = plan.strip()
+                if plan not in plans:
+                    problems.append('%s: a sentence quotes "%s", which is not a plan in data/prices.json' % (rel, plan))
+                elif abs(float(raw) - plans[plan]) > 0.001:
+                    problems.append('%s: a sentence quotes %s at $%s, but %s is $%s'
+                                    % (rel, plan, raw, plan, usd_text(plans[plan])))
 
             text = re.sub(r'<[^>]+>', ' ', html)
             for pattern in FROM_PATTERNS:
