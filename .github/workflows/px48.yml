@@ -1,0 +1,57 @@
+name: px48
+on:
+  push:
+    paths:
+      - '.github/workflows/px48.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the payload
+        run: |
+          set -e
+          unzip -o -q px48.zip -d .
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Both cards say unavailable, neither can be bought, nothing else moved
+        run: |
+          set -e
+          python3 - <<'CHK'
+          import re
+          for page, label in (('dedicated/index.html', 'Currently unavailable'),
+                              ('ar/dedicated/index.html', 'غير متاح حالياً')):
+              h = open(page, encoding='utf-8').read()
+              assert h.count('<span') == h.count('</span>'), (page, 'unbalanced spans')
+              assert h.count('<article') == h.count('</article>'), page
+              assert '</s<' not in h, (page, 'torn markup')
+              arts = re.findall(r'<article class="site-plan-card">.*?</article>', h, re.S)
+              assert len(arts) == 24, (page, len(arts))
+              for code in ('ND 11', 'ND 24'):
+                  card = [a for a in arts if '>%s</h2>' % code in a][0]
+                  price = re.search(r'<p class="site-plan-card-price"([^>]*)>([^<]*)', card)
+                  assert 'data-available="false"' in price.group(1), (page, code)
+                  assert price.group(2).strip() == label, (page, code, price.group(2))
+                  assert 'data-usd' not in price.group(1), (page, code)
+                  assert 'site-buy-btn' not in card, (page, code)
+                  assert card.count('site-order-btn') == 1, (page, code)
+              for code in ('ND 5', 'ND 1'):
+                  card = [a for a in arts if '>%s</h2>' % code in a][0]
+                  assert card.count('site-buy-btn') == 1 and card.count('site-order-btn') == 1, (page, code)
+          print('ND 11 and ND 24 are off sale, the rest still sell, markup balanced')
+          CHK
+      - name: Commit
+        run: |
+          set -e
+          rm -f px48.zip
+          git rm -q --ignore-unmatch .github/workflows/px48.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "ND 11 and ND 24 read as unavailable on the card, not just flagged"
+          git push
