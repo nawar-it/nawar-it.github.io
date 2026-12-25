@@ -1,0 +1,36 @@
+name: px36
+on:
+  push:
+    paths:
+      - '.github/workflows/px36.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Supplier read 25 December, 08:50
+        run: |
+          set -e
+          unzip -o -q px36.zip -d .
+          python3 - <<'CHK'
+          import json
+          p = json.load(open('data/prices.json'))
+          assert len(p.get('fixed_services') or {}) == 28
+          assert 'domains' in p
+          print('price file intact')
+          CHK
+          python3 sync/check_all_prices.py
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          rm -f px36.zip
+          git rm -q --ignore-unmatch .github/workflows/px36.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Supplier read 25 December 08:50: no price moved"
+          git push
