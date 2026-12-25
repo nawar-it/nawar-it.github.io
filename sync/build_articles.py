@@ -56,7 +56,11 @@ def convert(md):
                 head, body = cells[0], cells[1:]
                 table = ['<table class="site-table"><thead><tr>' + ''.join('<th>' + inline(c) + '</th>' for c in head) + '</tr></thead><tbody>']
                 for row in body:
-                    table.append('<tr>' + ''.join('<td>' + inline(c) + '</td>' for c in row) + '</tr>')
+                    cells = []
+                    for k, c in enumerate(row):
+                        label = htmllib.escape(head[k], quote=True) if k < len(head) else ''
+                        cells.append('<td data-label="%s">%s</td>' % (label, inline(c)))
+                    table.append('<tr>' + ''.join(cells) + '</tr>')
                 table.append('</tbody></table>')
                 out.append(''.join(table))
             continue
