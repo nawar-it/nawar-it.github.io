@@ -1,0 +1,65 @@
+name: px82
+
+# Rewrite history so the preview pages - and the sentence in them about the supplier and the
+# margin - are not in any commit. A backup branch is pushed first and left alone.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px82.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Back up the current main first
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          git rev-parse HEAD | tee /tmp/old_sha
+          git push --force "https://x-access-token:${TOKEN}@github.com/nawar-it/nawar-it.github.io.git" HEAD:refs/heads/backup-pre-purge
+      - name: Retire this workflow
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px82.yml .github/workflows/px79.yml .github/workflows/px80.yml .github/workflows/px81.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git commit -m "Retire the history-rewrite workflow"
+      - name: Rewrite every commit without the preview paths
+        run: |
+          set -e
+          pip install --quiet git-filter-repo
+          git filter-repo --force --invert-paths --path-glob 'preview/*' --path-glob 'ar/preview/*'
+          echo "commits now: $(git rev-list --count HEAD)"
+      - name: Nothing from the preview pages is left in any commit
+        run: |
+          set -e
+          NEEDLE="the usual 50% mar"
+          NEEDLE="${NEEDLE}gin"
+          if git log HEAD --oneline -S "$NEEDLE" | grep -q .; then
+            echo "the sentence is still in history"
+            git log HEAD --oneline -S "$NEEDLE" | head -5
+            exit 1
+          fi
+          if git rev-list HEAD --objects | grep -E ' (ar/)?preview/' | grep -q .; then
+            echo "a preview path is still in history"
+            exit 1
+          fi
+          echo "history is clean"
+      - name: Force-with-lease to main
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          OLD=$(cat /tmp/old_sha)
+          echo "lease against $OLD"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/nawar-it/nawar-it.github.io.git"
+          git push --force-with-lease=main:${OLD} origin main
