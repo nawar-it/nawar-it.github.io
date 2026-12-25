@@ -1,0 +1,63 @@
+name: px61
+
+# Two things: a breadcrumb on every page that had none, and a price gate that can no
+# longer be walked past. The gate now reads data-usd in any table, every price inside a
+# JSON-LD block, and every "from $X" in the page text, and fails on a figure the price
+# file does not know.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px61.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack the pages and the gate
+        run: |
+          set -e
+          unzip -o -q px61.zip -d .
+      - name: Every structured block parses
+        run: |
+          set -e
+          python3 - <<'CHK'
+          import glob, json, re
+          bad = []
+          crumbs = 0
+          for p in glob.glob('**/*.html', recursive=True):
+              if p.startswith(('preview/', 'ar/preview/')):
+                  continue
+              s = open(p, encoding='utf-8').read()
+              for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+                  try:
+                      json.loads(block)
+                  except Exception as exc:
+                      bad.append((p, str(exc)[:50]))
+              if '"BreadcrumbList"' in s:
+                  crumbs += 1
+          assert not bad, bad[:5]
+          print(str(crumbs) + ' pages carry a breadcrumb, every block parses')
+          CHK
+      - name: The stricter price gate
+        run: |
+          set -e
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          rm -f px61.zip
+          git rm -q --ignore-unmatch .github/workflows/px61.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "A breadcrumb on every page, and a gate that reads every price a page carries"
+          git push
