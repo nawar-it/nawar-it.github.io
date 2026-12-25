@@ -1,0 +1,35 @@
+name: px25
+on:
+  push:
+    paths:
+      - '.github/workflows/px25.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Short numbers, rounded up
+        run: |
+          set -e
+          unzip -o -q px25.zip -d .
+          python3 sync/sync_prices.py --check
+          python3 sync/check_local_prices.py
+          if grep -oE '>≈ [^<]*\.[0-9]' -r --include='*.html' . | head -1 | grep -q .; then
+            echo 'a local figure still carries decimals'
+            grep -oE '>≈ [^<]*\.[0-9]' -r --include='*.html' . | head -5
+            exit 1
+          fi
+          echo 'every local figure is short, whole and rounded up'
+      - name: Commit
+        run: |
+          set -e
+          rm -f px25.zip
+          git rm -q --ignore-unmatch .github/workflows/px25.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Short local figures: no decimals, rounded up, never long"
+          git push
