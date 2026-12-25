@@ -8,9 +8,8 @@
   }
   function toAr(s){return s.replace(/[0-9]/g,function(d){return AR_DIGITS.charAt(+d);});}
   function pad(n){
-    var r=Math.round(n*100)/100,s;
-    if(Math.abs(n-r)<1e-9){s=(Math.abs(r-Math.round(r))<1e-9)?String(Math.round(r)):r.toFixed(2);}
-    else{s=n.toFixed(3);}
+    var r=Math.round(n*100)/100;
+    var s=(Math.abs(r-Math.round(r))<1e-9)?String(Math.round(r)):r.toFixed(2);
     var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return p.join('.');
   }
   function fmt(v,code){
@@ -27,6 +26,10 @@
     for(var i=0;i<nodes.length;i++){
       var el=nodes[i],usd=parseFloat(el.getAttribute('data-usd'));
       if(!isFinite(usd))continue;
+      // the page already shows this price in dollars and in pounds, from the stored rate.
+      // Converting it again would print a second, different pound figure next to the first.
+      if(el.querySelector('.site-price-egp,.site-price-egp-inline'))continue;
+      if(el.parentNode&&el.parentNode.querySelector&&el.parentNode.querySelector('.site-price-egp,.site-price-egp-inline')&&el.parentNode.getAttribute('data-usd')===null)continue;
       var out=fmt(usd*d.rate,d.currency||d.symbol);
       for(var j=0;j<el.childNodes.length;j++){
         var t=el.childNodes[j];
