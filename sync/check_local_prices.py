@@ -7,7 +7,7 @@ recomputes each one from data/rates.json, so a hand-edited figure or a rate that
 without a re-render fails the deploy instead of reaching a customer.
 """
 import json, os, re, sys
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal, ROUND_CEILING
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RATES = json.load(open(os.path.join(ROOT, 'data/rates.json'), encoding='utf-8'))
@@ -26,12 +26,16 @@ STALE = re.compile(r'site-price-egp(?:-inline)?')
 def expect(usd, code):
     per = Decimal(str(RATES[code]['per_usd']))
     v = Decimal(str(usd)) * per
-    q = Decimal('1') if code in WHOLE else (Decimal('0.001') if code in THREE else Decimal('0.01'))
-    n = v.quantize(q, rounding=ROUND_HALF_UP)
-    s = '{:,}'.format(n)
-    if q == Decimal('0.01') and n == n.to_integral_value():
-        s = '{:,}'.format(n) + '.00'
-    return s
+    if v < 100:
+        step = Decimal('1')
+    elif v < 1000:
+        step = Decimal('10')
+    elif v < 10000:
+        step = Decimal('100')
+    else:
+        step = Decimal('1000')
+    n = (v / step).to_integral_value(rounding=ROUND_CEILING) * step
+    return '{:,}'.format(int(n))
 
 
 def containers(html):

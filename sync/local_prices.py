@@ -10,7 +10,7 @@ the visitor's timezone and language. No country match, no rate, no figure.
 Run: python3 sync/local_prices.py [--dry-run]
 """
 import json, os, re, sys
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal, ROUND_CEILING
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DRY = '--dry-run' in sys.argv
@@ -22,25 +22,29 @@ AR_MONTHS = {1: 'يناير', 2: 'فبراير', 3: 'مارس', 4: 'أبريل',
 SHOW = ['EGP', 'SAR', 'AED', 'QAR', 'KWD', 'EUR', 'GBP']
 WHOLE = {'EGP', 'SAR', 'AED', 'QAR'}
 THREE = {'KWD'}
-AR_NAME = {'EGP': 'ج.م', 'SAR': 'ريال', 'AED': 'درهم', 'QAR': 'ريال قطري', 'KWD': 'دينار كويتي',
-           'EUR': 'يورو', 'GBP': 'جنيه إسترليني'}
+AR_NAME = {'EGP': 'ج.م', 'SAR': 'ر.س', 'AED': 'د.إ', 'QAR': 'ر.ق', 'KWD': 'د.ك',
+           'EUR': 'يورو', 'GBP': 'إسترليني'}
 SYMBOL = {'EUR': '€', 'GBP': '£'}
 
 
 def figure(usd, code):
+    """The shortest honest form: no decimals, and always rounded up, never down.
+
+    Under 100 it is a whole unit, under 1,000 a multiple of ten, under 10,000 a multiple of
+    a hundred, above that a multiple of a thousand. A customer reading 10,800 instead of
+    10,786 is reading a shorter number that never understates what the price costs."""
     per = Decimal(str(RATES[code]['per_usd']))
     v = Decimal(str(usd)) * per
-    if code in WHOLE:
-        q = Decimal('1')
-    elif code in THREE:
-        q = Decimal('0.001')
+    if v < 100:
+        step = Decimal('1')
+    elif v < 1000:
+        step = Decimal('10')
+    elif v < 10000:
+        step = Decimal('100')
     else:
-        q = Decimal('0.01')
-    n = v.quantize(q, rounding=ROUND_HALF_UP)
-    s = '{:,}'.format(n)
-    if q == Decimal('0.01') and n == n.to_integral_value():
-        s = '{:,}'.format(n) + '.00'
-    return s
+        step = Decimal('1000')
+    n = (v / step).to_integral_value(rounding=ROUND_CEILING) * step
+    return '{:,}'.format(int(n))
 
 
 def label(usd, code, arabic):
@@ -73,6 +77,7 @@ def note(code, arabic):
 
 
 PRICE = re.compile(r'<span class="site-price-egp(?:-inline)?">[^<]*</span>')
+USD_ATTR = re.compile(r'data-usd="([0-9.]+)"')
 RATENOTE = re.compile(r'<p class="site-rate-note">.*?</p>', re.S)
 
 
@@ -88,6 +93,43 @@ def build_notes(arabic):
     out = ['<p class="site-rate-note" data-rate-note>Prices are set in US dollars; no local figure is shown here.</p>']
     for code in SHOW:
         out.append('<p class="site-rate-note" data-cur="%s" hidden>%s</p>' % (code, note(code, arabic)))
+    return ''.join(out)
+
+
+CONTAINER = '<span class="site-price-local">'
+
+
+def rerender(html, arabic):
+    """Rewrite every existing local-price container from the dollar price beside it."""
+    out, i = [], 0
+    while True:
+        start = html.find(CONTAINER, i)
+        if start == -1:
+            out.append(html[i:])
+            break
+        depth, j = 1, start + len(CONTAINER)
+        while depth and j < len(html):
+            nxt_open = html.find('<span', j)
+            nxt_close = html.find('</span>', j)
+            if nxt_close == -1:
+                j = len(html)
+                break
+            if nxt_open != -1 and nxt_open < nxt_close:
+                depth += 1
+                j = nxt_open + 5
+            else:
+                depth -= 1
+                j = nxt_close + 7
+        m = None
+        for m in USD_ATTR.finditer(html, 0, start):
+            pass
+        if not m:
+            out.append(html[i:j])
+            i = j
+            continue
+        out.append(html[i:start])
+        out.append(build_span(m.group(1), arabic).lstrip())
+        i = j
     return ''.join(out)
 
 
@@ -114,6 +156,8 @@ def main():
                     return m.group(0)
                 return build_span(v.group(1), arabic)
             new = PRICE.sub(price_sub, new)
+            # a page already carrying the per-currency figures: rewrite them from the data
+            new = rerender(new, arabic)
             new = RATENOTE.sub(build_notes(arabic), new)
             if 'site-price-local' in new and 'class="site-rate-note" data-cur=' not in new and '</body>' in new:
                 new = new.replace('</body>', build_notes(arabic) + '\n</body>', 1)
