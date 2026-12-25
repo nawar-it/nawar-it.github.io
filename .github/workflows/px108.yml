@@ -1,0 +1,73 @@
+name: px108
+
+# A quiet row of links in the footer to the directories the business is listed on. Plain
+# text, small, muted: a company footer, not a link wall.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px108.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: |
+          set -e
+          test -f px108.zip || { echo "px108.zip is not in the repo"; exit 1; }
+          unzip -o -q px108.zip -d .
+          rm -f px108.zip
+      - name: Every footer carries the row, once
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob, re
+          missing, doubled, wrong_lang = [], [], []
+          pages = 0
+          for p in glob.glob('**/*.html', recursive=True):
+              s = open(p, encoding='utf-8').read()
+              if '<div class="nx-f-base">' not in s:
+                  continue
+              pages += 1
+              n = s.count('<div class="nx-f-dirs">')
+              if n == 0:
+                  missing.append(p); continue
+              if n > 1:
+                  doubled.append(p); continue
+              block = re.search(r'<div class="nx-f-dirs">.*?</div>', s, re.S).group(0)
+              links = re.findall(r'<a class="nx-f-dir" href="([^"]+)" target="_blank" rel="noopener">([^<]+)</a>', block)
+              if [u for _, u in links] != ['https://www.whtop.com','https://www.vpschart.com','https://www.vpshostingradar.com']:
+                  wrong_lang.append((p, 'links'))
+              is_ar = bool(re.search(r'<html[^>]+lang="ar"', s))
+              want = 'تلاقينا على' if is_ar else 'Find us on'
+              if want not in block:
+                  wrong_lang.append((p, 'label'))
+          print('pages', pages, 'missing', len(missing), 'doubled', len(doubled), 'wrong', len(wrong_lang))
+          assert not missing and not doubled and not wrong_lang, (missing[:3], doubled[:3], wrong_lang[:3])
+          assert pages > 140
+          PY
+          grep -q 'px108' assets/site.css
+          grep -q '.nx-f-dirs .nx-f-dir' assets/site.css
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px108.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "A quiet row of directory links in the footer of every page"
+          git push
