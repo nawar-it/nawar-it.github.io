@@ -19,7 +19,7 @@ from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODES = os.path.join(ROOT, 'sync', 'codes.json')
-ORDER_URL = 'https://nawar-admin.nwarictpro.workers.dev/my'
+ORDER_URL = 'https://nawar-admin.nwarictpro.workers.dev/request'
 ORDER_IMG = '/assets/services/08-proxmox-ve-install.webp'
 
 TICK = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
