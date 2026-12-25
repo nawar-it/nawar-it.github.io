@@ -1,0 +1,65 @@
+name: px104
+
+# The dedicated page splits into two price bands so a visitor finds what fits their budget
+# without scrolling past everything, and the controls a thumb presses get 44px.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px104.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: |
+          set -e
+          test -f px104.zip || { echo "px104.zip is not in the repo"; exit 1; }
+          unzip -o -q px104.zip -d .
+          rm -f px104.zip
+      - name: Two bands, nothing lost
+        run: |
+          set -e
+          python3 - <<'PY'
+          import re
+          for page, low, high in [('dedicated/index.html','Up to $500 a month','Above $500 a month'),
+                                  ('ar/dedicated/index.html','حتى ٥٠٠ دولار شهريًا','فوق ٥٠٠ دولار شهريًا')]:
+              s = open(page, encoding='utf-8').read()
+              assert low in s and high in s, page + ' is missing a band heading'
+              cards = re.findall(r'<article class="site-plan-card">.*?</article>', s, re.S)
+              assert len(cards) == 24, '%s has %d cards' % (page, len(cards))
+              blocks = re.findall(r'<section class="site-section"><h2 class="site-h3 site-plans-band">.*?</section>', s, re.S)
+              assert len(blocks) == 2, page + ' does not have exactly two bands'
+              first = re.findall(r'<article class="site-plan-card">.*?</article>', blocks[0], re.S)
+              second = re.findall(r'<article class="site-plan-card">.*?</article>', blocks[1], re.S)
+              assert len(first) == 4 and len(second) == 20, '%s: %d and %d' % (page, len(first), len(second))
+              for c in first:
+                  if 'data-usd=' in c:
+                      assert float(re.search(r'data-usd="([0-9.]+)"', c).group(1)) <= 500, page + ': a price above 500 sits in the low band'
+              print(page, 'bands ok')
+          css = open('assets/site.css', encoding='utf-8').read()
+          assert 'px104' in css and 'min-height: 44px' in css
+          PY
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px104.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "The dedicated page splits into two price bands, and phone controls reach 44px"
+          git push
