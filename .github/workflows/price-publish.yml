@@ -1,0 +1,82 @@
+name: Price publish
+
+# The site's prices come from one place: the price file the worker publishes at
+# https://nawar-price-sync.nwarictpro.workers.dev/prices.json
+# This job copies that file into data/prices.json, rewrites the local-currency
+# figures from the stored rates, runs the price gates, and commits. The commit
+# triggers the Pages build, so the plan cards and the file never disagree.
+#
+# Nothing here reads a supplier page and nothing here holds a credential.
+
+on:
+  schedule:
+    - cron: '10 5 * * *'      # daily, 05:10 UTC, after the worker's 04:45 run
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/price-publish.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: price-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Take the published price file
+        run: |
+          set -e
+          curl -fsS --retry 3 --retry-delay 5 \
+            https://nawar-price-sync.nwarictpro.workers.dev/prices.json -o /tmp/prices.json
+          python3 - <<'CHK'
+          import json
+          new = json.load(open('/tmp/prices.json'))
+          old = json.load(open('data/prices.json'))
+          for key in ('plans', 'hosting', 'services', 'fixed_services', 'domains'):
+              assert key in new, f'{key} missing from the published file'
+              assert set(new[key]) == set(old[key]), f'{key} changed shape'
+          print('published file matches the file the site builds from')
+          CHK
+
+      - name: Write it in
+        run: |
+          set -e
+          python3 - <<'CHK'
+          import json
+          new = json.load(open('/tmp/prices.json'))
+          old = json.load(open('data/prices.json'))
+          merged = dict(old)
+          merged.update({k: new[k] for k in ('plans', 'hosting', 'services', 'fixed_services', 'domains')})
+          json.dump(merged, open('data/prices.json', 'w'), indent=1, ensure_ascii=False)
+          print('data/prices.json rewritten')
+          CHK
+
+      - name: Rewrite the local-currency figures from the stored rates
+        run: python3 sync/local_prices.py
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          if git diff --quiet; then
+            echo "prices unchanged, nothing to commit"
+          else
+            git add -A
+            git commit -m "Prices from the published price file"
+            git push
+          fi
