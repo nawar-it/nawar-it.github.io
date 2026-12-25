@@ -1,0 +1,131 @@
+name: px75
+
+# Self-contained: no zip, so nothing can land after this file and break the run.
+# Takes the SEO working papers out of the public repository, retires their workflows, and adds
+# a check that fails the build when anything here names a supplier or a cost price.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px75.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the public-surface check
+        run: |
+          set -e
+          cat > sync/check_public_surface.py <<'PY'
+          #!/usr/bin/env python3
+          """Nothing in this repository is private.
+
+          The repository is public and every file in it is readable, including files no page links
+          to and robots.txt blocks: a URL is enough. This check fails the build when a file says
+          where the plans come from or what they cost us, and it names the directories that are
+          not part of the site so they can be moved out instead of published.
+          """
+          import re
+          import subprocess
+          import sys
+
+          TEXT = ('.html', '.htm', '.md', '.json', '.txt', '.yml', '.yaml', '.py', '.js', '.css', '.xml')
+
+          PHRASES = [
+              (r'\bthe supplier\b', 'names a supplier'),
+              (r"supplier'?s (page|cost|price|prices|margin)", 'points at a supplier price source'),
+              (r'from the supplier', 'points at a supplier as a source'),
+              (r'margin on (their|the) cost', 'states the margin on supplier cost'),
+              (r'wholesale (cost|price)', 'states a wholesale price'),
+              (r'\bvendor (cost|price|margin)\b', 'states a vendor cost'),
+              (r'\bcost price\b', 'states a cost price'),
+              (r'\b(contabo|reliablesite|bluehost|hetzner|digitalocean|vultr|linode|ovh)\b', 'names a supplier'),
+          ]
+
+          SITE_DIRS = {'ar', 'assets', 'data', 'go', 'sync', 'worker', '.github'}
+
+
+          def tracked():
+              out = subprocess.run(['git', 'ls-files'], capture_output=True, text=True, check=True).stdout
+              return [p for p in out.splitlines() if p.strip()]
+
+
+          def main():
+              skip = {'sync/check_public_surface.py'}
+              files = [p for p in tracked() if p.lower().endswith(TEXT) and p not in skip]
+              problems = []
+              for path in files:
+                  try:
+                      text = open(path, encoding='utf-8', errors='ignore').read()
+                  except OSError:
+                      continue
+                  for pattern, why in PHRASES:
+                      m = re.search(pattern, text, re.I)
+                      if m:
+                          problems.append('%s: %s ("%s")' % (path, why, m.group(0).strip()))
+              top = {p.split('/')[0] for p in files if '/' in p}
+              page_dirs = {p.split('/')[0] for p in tracked()
+                           if p.endswith('/index.html') and p.count('/') <= 2}
+              strays = sorted(d for d in top if d not in SITE_DIRS and d not in page_dirs)
+              if problems:
+                  print('FAIL: something in this public repository should not be readable:')
+                  for p in problems:
+                      print('  ' + p)
+                  return 1
+              print('checked %d text files: nothing names a supplier or a cost price' % len(files))
+              if strays:
+                  print('not part of the site (readable by anyone with the URL, move out when you can): ' + ', '.join(strays))
+              return 0
+
+
+          if __name__ == '__main__':
+              sys.exit(main())
+          PY
+          chmod +x sync/check_public_surface.py
+      - name: Reword the one comment that named a supplier comparison
+        run: |
+          set -e
+          sed -i 's/the supplier comparison/the plan comparison/g' assets/*.js
+      - name: Take the working papers and their workflows out
+        run: |
+          set -e
+          git rm -r -q --ignore-unmatch seo tools/seo
+          git rm -q --ignore-unmatch .github/workflows/seo-apply.yml .github/workflows/seo-audit.yml .github/workflows/seo-content.yml .github/workflows/seo-content2.yml .github/workflows/seo-content3.yml .github/workflows/seo-content4.yml .github/workflows/px72.yml .github/workflows/px74.yml
+          git rm -q --ignore-unmatch px72.zip px74.zip
+          test ! -e seo
+          test ! -e tools/seo
+      - name: The site is untouched and the repository is clean
+        run: |
+          set -e
+          python3 - <<'CHK'
+          import glob
+          sitemap = open('sitemap.xml', encoding='utf-8').read()
+          assert sitemap.count('<url>') == 138, 'the sitemap lost pages: %d' % sitemap.count('<url>')
+          pages = glob.glob('**/index.html', recursive=True)
+          assert len(pages) > 100, 'pages went missing'
+          bad = [p for p in pages if '/seo/' in p or '/tools/' in p]
+          assert not bad, 'still there: ' + ', '.join(bad)
+          print(len(pages), 'pages, sitemap 138')
+          CHK
+      - name: The public-surface check and the price gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px75.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Take the SEO working papers out of the public repository and add a check that nothing here names a supplier"
+          git push
