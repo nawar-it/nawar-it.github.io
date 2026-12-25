@@ -7039,3 +7039,10 @@ html[dir="rtl"] .site-price-local { display: block; }
   .site-utility-item { min-height: 44px; display: inline-flex; align-items: center; }
   .site-footer .nx-f-link { min-height: 44px; display: inline-flex; align-items: center; }
 }
+
+/* px108: the row of directory links in the footer. Plain text, small and muted, so it reads as a company footer and not as a wall of links */
+.nx-f-dirs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; max-width: 1200px; margin: 0 auto; padding: 0 20px 14px; font-size: 12px; color: #8fa6c8; }
+.nx-f-dirs-label { font-weight: 700; color: #8fa6c8; }
+.nx-f-dirs .nx-f-dir { color: #b9cbe6; text-decoration: none; }
+.nx-f-dirs .nx-f-dir:hover { color: #ffffff; text-decoration: underline; }
+@media (max-width: 560px) { .nx-f-dirs { padding: 0 16px 12px; font-size: 12.5px; gap: 6px 12px; } }
