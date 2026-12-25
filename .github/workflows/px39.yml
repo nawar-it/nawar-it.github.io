@@ -1,0 +1,85 @@
+name: px39
+on:
+  push:
+    paths:
+      - '.github/workflows/px39.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the payload
+        run: |
+          set -e
+          unzip -o -q px39.zip -d .
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: ND 24 has a card, a spec line and one loud buy button
+        run: |
+          set -e
+          python3 - <<'CHK'
+          import json, re
+          d = json.load(open('data/prices.json', encoding='utf-8'))
+          assert len(d['fixed_services']) == 28, len(d['fixed_services'])
+          assert len(d['domains']) == 4, len(d['domains'])
+          nd24 = d['plans']['ND 24']
+          assert nd24['price'] == 239.0, nd24
+          assert nd24.get('available') is True, nd24
+          assert nd24['ram'] == '64GB DDR4', nd24
+          nd4 = d['plans']['ND 4']
+          assert nd4['ram'] == '128GB DDR4', nd4
+          for page in ('dedicated/index.html', 'ar/dedicated/index.html'):
+              h = open(page, encoding='utf-8').read()
+              arts = re.findall(r'<article class="site-plan-card">.*?</article>', h, re.S)
+              assert len(arts) == 24, (page, len(arts))
+              codes = [re.search(r'>\s*(ND \d+)\s*</h2>', a).group(1) for a in arts]
+              assert 'ND 24' in codes, (page, codes)
+              for a in arts:
+                  assert a.count('site-buy-btn') == 1, page
+                  assert a.count('site-order-btn') == 1, page
+                  assert a.find('site-buy-btn') < a.find('site-order-btn'), page
+                  assert 'site-btn-accent site-btn-block site-buy-btn' in a, page
+                  assert 'site-btn-ghost site-btn-block site-order-btn' in a, page
+                  lis = re.findall(r'<li>(.*?)</li>', a, re.S)
+                  assert len(lis) >= 3, (page, len(lis))
+                  for li in lis:
+                      m = re.search(r'<span>([^<]*)</span>', li)
+                      assert m and m.group(1).strip(), (page, li[:80])
+          print('24 cards each side, ND 24 among them, every card: specs filled, one loud buy button then one quiet request link')
+          CHK
+      - name: The widget talks to the panel
+        run: |
+          set -e
+          python3 - <<'CHK'
+          import glob, re
+          js = open('assets/chat.js', encoding='utf-8').read()
+          for needle in ("https://nawar-admin.nwarictpro.workers.dev", "'/chat/log'", "'/chat/poll'",
+                         "setInterval(panelPoll, 4000)", "panelLog('visitor', text)", "panelLog('bot', result.text)",
+                         "fromPanel: true", "nawar_chat_sid"):
+              assert needle in js, needle
+          assert js.count('nawar-admin.nwarictpro.workers.dev') == 1
+          pages = [p for p in glob.glob('**/*.html', recursive=True)
+                   if 'Content-Security-Policy' in open(p, encoding='utf-8').read()]
+          assert len(pages) >= 160, len(pages)
+          for p in pages:
+              h = open(p, encoding='utf-8').read()
+              m = re.search(r'connect-src([^;"]*)', h)
+              assert m, p
+              assert 'https://nawar-admin.nwarictpro.workers.dev' in m.group(1), p
+          print(len(pages), 'pages allow the panel origin in connect-src; the widget logs and polls')
+          CHK
+      - name: Commit
+        run: |
+          set -e
+          rm -f px39.zip
+          git rm -q --ignore-unmatch .github/workflows/px39.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "ND 24 is on the dedicated pages; the site widget now writes to the control panel and shows its replies"
+          git push
