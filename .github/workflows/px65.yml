@@ -1,0 +1,76 @@
+name: px65
+
+# Articles seven and eight: managed IT services (English) and what makes a company backup
+# worth having (Arabic). Each carries its own language only, since neither has a twin yet.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px65.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: |
+          set -e
+          unzip -o -q px65.zip -d .
+      - name: Both articles are whole, linked and listed
+        run: |
+          set -e
+          python3 - <<'CHK'
+          import json, re, os
+          pages = {
+              'insights/managed-it-egypt/index.html': ['/managed-it-support/'],
+              'ar/insights/company-backup/index.html': ['/ar/managed-it-support/', '/ar/hosting/'],
+          }
+          sitemap = open('sitemap.xml', encoding='utf-8').read()
+          for page, links in pages.items():
+              assert os.path.exists(page), page + ' missing'
+              s = open(page, encoding='utf-8').read()
+              nodes = []
+              for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+                  parsed = json.loads(block)
+                  nodes += parsed.get('@graph') or [parsed]
+              kinds = [n.get('@type') for n in nodes if isinstance(n, dict)]
+              assert 'Article' in kinds and 'BreadcrumbList' in kinds, page + ': structured data'
+              assert '<h1' in s and 'site-article-body' in s, page + ': no title or body'
+              for l in links:
+                  assert 'href="%s"' % l in s, page + ': missing link ' + l
+              url = 'https://nawar-it.github.io/' + page.replace('index.html', '')
+              assert url in sitemap, page + ': not in the sitemap'
+              other = 'hreflang="ar"' if page.startswith('insights/') else 'hreflang="en"'
+              assert other not in s, page + ': claims a twin that does not exist'
+              print(page, 'ok')
+          for index, base in [('ar/insights/index.html', 'ar/insights'), ('insights/index.html', 'insights')]:
+              s = open(index, encoding='utf-8').read()
+              cards = re.findall(r'<article class="site-article-card">.*?</article>', s, re.S)
+              hrefs = [re.search(r'href="([^"]+)"', c).group(1) for c in cards]
+              assert len(hrefs) == len(set(hrefs)), index + ': duplicate cards'
+              for h in hrefs:
+                  assert os.path.exists(os.path.join(base, h.strip('/').split('/')[-1], 'index.html')), index + ': card for a missing page ' + h
+              print(index, len(cards), 'cards, all real')
+          CHK
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+      - name: Commit
+        run: |
+          set -e
+          rm -f px65.zip
+          git rm -q --ignore-unmatch .github/workflows/px65.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Articles seven and eight: managed IT services in Egypt, and what makes a company backup worth having"
+          git push
