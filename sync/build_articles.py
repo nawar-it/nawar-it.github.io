@@ -115,7 +115,7 @@ def strip_front(md):
     return '', md
 
 
-def build(lang, slug, md_path, description, date_iso, date_human, service_href, service_label, kicker, keywords='', has_en=True):
+def build(lang, slug, md_path, description, date_iso, date_human, service_href, service_label, kicker, keywords='', has_en=True, has_ar=True):
     md = open(md_path, encoding='utf-8').read()
     title, body_md = strip_front(md)
     body = convert(body_md)
@@ -150,10 +150,14 @@ def build(lang, slug, md_path, description, date_iso, date_human, service_href, 
                      lambda m: m.group(1) + other + m.group(2), shell_head)
     shell_head = sub(r'(<link rel="alternate" hreflang="x-default" href=")[^"]*(")',
                      lambda m: m.group(1) + (url if lang == 'en' else other) + m.group(2), shell_head)
+    # an article with no twin in the other language must not advertise one: a hreflang that
+    # points at a page that does not exist is worse than no hreflang at all.
     if not has_en:
-        # an Arabic-only article has no English twin: a hreflang pointing at a page that
-        # does not exist is worse than no hreflang at all.
         shell_head = re.sub(r'<link rel="alternate" hreflang="en" href="[^"]*">\s*', '', shell_head)
+        shell_head = sub(r'(<link rel="alternate" hreflang="x-default" href=")[^"]*(")',
+                         lambda m: m.group(1) + url + m.group(2), shell_head)
+    if not has_ar:
+        shell_head = re.sub(r'<link rel="alternate" hreflang="ar" href="[^"]*">\s*', '', shell_head)
         shell_head = sub(r'(<link rel="alternate" hreflang="x-default" href=")[^"]*(")',
                          lambda m: m.group(1) + url + m.group(2), shell_head)
     shell_head = sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % htmllib.escape(title, quote=True), shell_head)
@@ -243,3 +247,10 @@ if __name__ == '__main__':
     build('ar', 'downtime-cost', '/downloads/06-downtime-cost-ar-300e116c.md',
           'طريقة حساب تكلفة توقف السيرفر بالجنيه: أجور الموظفين المتأثرين والإيراد المفقود والاستعادة والالتزامات، بجدول تملأه بأرقامك.',
           '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/managed-it-support/', 'شوف دعم IT المُدار', 'مقالات', 'تكلفة توقف السيرفر, وقت التوقف, خطة استعادة, دعم IT', has_en=False)
+
+    build('en', 'managed-it-egypt', '/downloads/07-managed-it-en-a37bac26.md',
+          'What managed IT actually covers, the pricing models you will see in Egypt, what sits outside the contract, and the questions to ask before signing.',
+          '2026-12-25', 'Published 25 December 2026', '/managed-it-support/', 'See managed IT support', 'Insights', 'managed IT services Egypt, IT support contract, managed IT pricing', has_ar=False)
+    build('ar', 'company-backup', '/downloads/08-backup-ar-065476bb.md',
+          'الأسئلة اللي بتحدد إذا كانت النسخة الاحتياطية هتنجح فعلاً: ماذا ترجّع، وامتى آخر اختبار، وقاعدة 3-2-1، والاحتفاظ والفدية.',
+          '2026-12-25', 'نُشر في ٢٥ ديسمبر ٢٠٢٦', '/ar/managed-it-support/', 'شوف دعم IT المُدار', 'مقالات', 'النسخ الاحتياطي للشركات, استرجاع النسخة, قاعدة 3-2-1, RPO RTO', has_en=False)

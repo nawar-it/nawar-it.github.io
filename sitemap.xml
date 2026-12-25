@@ -1043,4 +1043,18 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/downtime-cost/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/downtime-cost/"/>
   </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/company-backup/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/company-backup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/company-backup/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/insights/managed-it-egypt/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/managed-it-egypt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/managed-it-egypt/"/>
+  </url>
 </urlset>
