@@ -1080,4 +1080,18 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/small-business-security/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/small-business-security/"/>
   </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/dedicated-server-specs/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/dedicated-server-specs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/dedicated-server-specs/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/choosing-host-egypt/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/choosing-host-egypt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/choosing-host-egypt/"/>
+  </url>
 </urlset>
