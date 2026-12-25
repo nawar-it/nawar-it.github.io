@@ -1,0 +1,10 @@
+{
+ "EGP": {
+  "per_usd": 53.9283,
+  "basis": "CBE average market rate, sell side (what a bank charges for a dollar)",
+  "as_of": "2026-12-24",
+  "read_at": "2026-12-25T02:21:00+02:00",
+  "source": "Central Bank of Egypt",
+  "source_url": "https://www.cbe.org.eg/en/economic-research/statistics/exchange-rates"
+ }
+}
