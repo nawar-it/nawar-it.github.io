@@ -1,0 +1,108 @@
+name: px136
+
+# The last of the one-off workflows, and the stray payload zip at the repo root.
+#
+# px135 cleared the eight files the parent named. These six were left over from earlier drops: each
+# ran once and was never deleted, and none of them can fire again because every one is path-triggered
+# on its own filename. price-publish.yml is the live daily price job and stays.
+#
+# px89.zip is a 1.2 MB payload of pages that were applied weeks ago, sitting at the repo root of a
+# public repository where anyone can download it. Its own run never removed it. Nothing links to it.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px136.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Remove the six dead workflows and the stray zip
+        run: |
+          set -e
+          for f in br1.yml icons4.yml pchg1.yml px1.yml px108.yml px112.yml; do
+            git rm -q --ignore-unmatch ".github/workflows/$f"
+          done
+          git rm -q --ignore-unmatch px89.zip
+
+      - name: They are gone, and the live job is still there
+        run: |
+          set -e
+          for f in br1.yml icons4.yml pchg1.yml px1.yml px108.yml px112.yml; do
+            test ! -e ".github/workflows/$f" || { echo "still there: $f"; exit 1; }
+          done
+          test ! -e px89.zip || { echo "px89.zip is still at the root"; exit 1; }
+          test -f .github/workflows/price-publish.yml || { echo "price-publish.yml is missing"; exit 1; }
+          echo "six dead workflows and px89.zip removed, price-publish.yml intact"
+
+      - name: The site itself is untouched
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob, json, re
+
+          LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+          pages = articles = services = 0
+          for path in glob.glob('**/*.html', recursive=True):
+              s = open(path, encoding='utf-8').read()
+              blocks = LD.findall(s)
+              if not blocks:
+                  continue
+              pages += 1
+              for raw in blocks:
+                  d = json.loads(raw)
+                  for n in d.get('@graph', []):
+                      if n.get('@type') == 'Article':
+                          articles += 1
+                          assert n.get('@id') and n.get('image'), path
+                      if n.get('@type') == 'Service':
+                          services += 1
+                          assert n.get('areaServed') == 'Worldwide', path
+          assert (pages, articles, services) == (155, 44, 68), (pages, articles, services)
+          print('site unchanged: %d pages, %d Articles, %d Services' % (pages, articles, services))
+          PY
+
+      - name: Nothing else moved
+        run: |
+          set -e
+          python3 - <<'PY'
+          import subprocess
+          allowed = {'.github/workflows/br1.yml', '.github/workflows/icons4.yml',
+                     '.github/workflows/pchg1.yml', '.github/workflows/px1.yml',
+                     '.github/workflows/px108.yml', '.github/workflows/px112.yml', 'px89.zip'}
+          bad = []
+          for line in subprocess.run(['git', 'status', '--porcelain', '-uall'],
+                                     capture_output=True, text=True, check=True).stdout.splitlines():
+              path = line[3:].strip().strip('"')
+              if line.startswith('D ') and path in allowed:
+                  continue
+              bad.append(line)
+          assert not bad, bad
+          print('only the seven deletions')
+          PY
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py --check
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px136.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "The last dead workflows and the stray payload zip go"
+          git push
