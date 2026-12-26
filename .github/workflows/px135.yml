@@ -1,0 +1,130 @@
+name: px135
+
+# One shape for Article and Service structured data, and the dead workflows removed.
+#
+# The seo commit c3d8ce9 was titled "Article image and Service areaServed" but shipped neither:
+# no Article carried an image, areaServed was on 5 of 68 Service blocks, 26 of 44 Articles had no
+# @id, and 6 pages carried a doubled slash in the @id that is live on the site. This applies
+# sync/fix_schema.py, which sets one @id per Article (<canonical>#article), copies that page's own
+# og:image into the Article so schema and social card cannot disagree, gives every Service block
+# the areaServed the five already used, and touches nothing else.
+#
+# It also removes the eight one-off workflow files that ran and were never deleted, including the
+# duplicate seo3 pair that carry the same path trigger.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px135.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack, and drop the dead workflows
+        run: |
+          set -e
+          test -f px135.zip || { echo "px135.zip is not in the repo"; exit 1; }
+          unzip -o -q px135.zip -d .
+          rm -f px135.zip
+          for f in sd1.yml seo3.yml "seo3 (2).yml" seo1.yml px31.yml px50.yml px89.yml px93.yml; do
+            git rm -q --ignore-unmatch ".github/workflows/$f"
+          done
+
+      - name: Structured data is one shape, and no page lost it
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob, json, re
+
+          LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+          pages = 0
+          articles = services = 0
+          for path in glob.glob('**/*.html', recursive=True):
+              s = open(path, encoding='utf-8').read()
+              blocks = LD.findall(s)
+              if not blocks:
+                  continue
+              pages += 1
+              canon = re.search(r'<link rel="canonical" href="([^"]+)"', s)
+              og = re.search(r'<meta property="og:image" content="([^"]+)"', s)
+              for raw in blocks:
+                  assert '//#' not in raw and '//"' not in raw, 'doubled slash in ' + path
+                  d = json.loads(raw)
+                  for n in d.get('@graph', []):
+                      t = n.get('@type')
+                      if t == 'Article':
+                          articles += 1
+                          assert canon, 'Article page without canonical: ' + path
+                          want = canon.group(1).rstrip('/') + '/#article'
+                          assert n.get('@id') == want, (path, n.get('@id'), want)
+                          assert og, 'Article page without og:image: ' + path
+                          assert n.get('image') == og.group(1), (path, n.get('image'), og.group(1))
+                          assert n['image'].startswith('https://'), path
+                      if t == 'Service':
+                          services += 1
+                          assert n.get('areaServed') == 'Worldwide', (path, n.get('areaServed'))
+                      if t == 'Organization':
+                          logo = n.get('logo')
+                          assert isinstance(logo, list) and len(logo) == 2, path
+                          urls = [x.get('url') for x in logo]
+                          assert urls == ['https://nawar-it.github.io/assets/logo-512.png',
+                                          'https://nawar-it.github.io/assets/logo-lockup.png'], (path, urls)
+          assert pages == 155, pages
+          assert articles == 44, articles
+          assert services == 68, services
+          print('%d pages keep their JSON-LD: %d Articles with @id and image, %d Services with areaServed'
+                % (pages, articles, services))
+          PY
+
+      - name: The dead workflows are gone
+        run: |
+          set -e
+          for f in sd1.yml seo3.yml "seo3 (2).yml" seo1.yml px31.yml px50.yml px89.yml px93.yml; do
+            test ! -e ".github/workflows/$f" || { echo "still there: $f"; exit 1; }
+          done
+          echo "eight dead workflow files removed"
+
+      - name: Nothing else moved
+        run: |
+          set -e
+          python3 - <<'PY'
+          import subprocess
+          allowed = {'sync/fix_schema.py', 'px135.zip'}
+          bad = []
+          for line in subprocess.run(['git', 'status', '--porcelain', '-uall'],
+                                     capture_output=True, text=True, check=True).stdout.splitlines():
+              path = line[3:].strip().strip('"')
+              if path.endswith('.html') or path in allowed:
+                  continue
+              if line.startswith('D ') and path.startswith('.github/workflows/'):
+                  continue
+              bad.append(line)
+          assert not bad, bad
+          print('only the pages, the schema generator and the eight workflow deletions')
+          PY
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py --check
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px135.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "One shape for Article and Service structured data, and the dead workflows go"
+          git push
