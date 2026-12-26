@@ -12,7 +12,6 @@ BADGE = ('https://vpsgrade.com/wp-content/mu-plugins/vpsgrade-core/assets/badge/
 DIRS = [
     ('VPSChart', 'https://vpschart.com', None),
     ('VPSGrade', 'https://vpsgrade.com/specs-and-prices/?ref=badge', BADGE),
-    ('VPSHostingRadar', 'https://www.vpshostingradar.com', None),
 ]
 
 LABEL = {'en': 'Find us on', 'ar': 'تلاقينا على'}
