@@ -1,0 +1,130 @@
+name: px146
+
+# The price table on the two vps-egypt article pages spills out of its column.
+#
+# px101 set the Price cell to nowrap with the Price column at 18%, sized for a single figure like
+# "$24". With the pound as the base price the cell now holds "EGP 1,300 ≈ $24", which measured 233px
+# at 30px inside a 135px cell: it ran over the Fits column text on both the English and Arabic page.
+#
+# The cell wraps now, the dollar figure sits under the pound figure, and the price is set at 22px so
+# the pound figure fits the column on its own line. The Price column keeps its 18%: Fits is what
+# sells the plan, so it must not be squeezed.
+#
+# The payload is the stylesheet alone. The cache-busting version in the page heads is rewritten here
+# by sync/css_version.py, and the guard below requires every page diff to be exactly that string.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px146.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack
+        run: |
+          set -e
+          test -f px146.zip || { echo "px146.zip is not in the repo"; exit 1; }
+          unzip -o -q px146.zip -d .
+          rm -f px146.zip
+
+      - name: The table rules are the new ones
+        run: |
+          set -e
+          python3 - <<'PY'
+          css = open('assets/site.css', encoding='utf-8').read()
+          assert '.site-table-plans td:nth-child(3) { white-space: normal; }' in css
+          assert '.site-table-plans .site-price-usd { display: block;' in css
+          assert '.site-table-plans .site-side-price { font-size: 22px;' in css
+          assert '.site-table-plans td:nth-child(3) { white-space: nowrap; }' not in css
+          assert '.site-table-plans th:nth-child(4) { width: 28%; }' in css, 'Fits keeps its width'
+          print('price cell wraps, dollar under pound, Fits column untouched')
+          PY
+
+      - name: Cache-busting version, then generators change no page
+        run: |
+          set -e
+          python3 sync/css_version.py
+          find . -name '*.html' -not -path './.git/*' | sort | xargs sha256sum > /tmp/before.txt
+          python3 sync/local_prices.py
+          python3 sync/egp_base.py
+          find . -name '*.html' -not -path './.git/*' | sort | xargs sha256sum > /tmp/after.txt
+          diff -q /tmp/before.txt /tmp/after.txt > /dev/null || { echo "the price generators rewrote a page"; diff /tmp/before.txt /tmp/after.txt | head; exit 1; }
+          echo "the price generators are idempotent"
+
+      - name: Every page diff is only the stylesheet version
+        run: |
+          set -e
+          python3 - <<'PY'
+          import re, subprocess
+          out = subprocess.run(['git', 'diff', '-U0', '--', '*.html'], capture_output=True, text=True, check=True).stdout
+          changed = set()
+          bad = []
+          for line in out.splitlines():
+              if line.startswith('+++ b/') or line.startswith('--- a/'):
+                  continue
+              if not line.startswith(('+', '-')):
+                  continue
+              m = re.search(r'assets/site\.css\?v=[0-9a-f]{7,}', line)
+              if m:
+                  changed.add(m.group(0).split('?v=')[1])
+                  continue
+              bad.append(line[:160])
+          assert not bad, bad[:10]
+          assert len(changed) == 1, changed
+          print('page heads carry one new stylesheet version and nothing else')
+          PY
+
+      - name: No price element holds a local container inside its dollar span
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob, re
+          bad = [p for p in glob.glob('**/*.html', recursive=True)
+                 if re.search(r'site-price-usd">[^<]*<span class="site-price-local">', open(p, encoding='utf-8').read())]
+          assert not bad, bad
+          print('no nested containers')
+          PY
+
+      - name: Nothing else moved
+        run: |
+          set -e
+          python3 - <<'PY'
+          import subprocess
+          allowed = {'assets/site.css', 'px146.zip', '.github/workflows/px146.yml'}
+          bad = []
+          for line in subprocess.run(['git', 'status', '--porcelain', '-uall'],
+                                     capture_output=True, text=True, check=True).stdout.splitlines():
+              path = line[3:].strip().strip('"')
+              if path in allowed or path.endswith('.html'):
+                  continue
+              bad.append(line)
+          assert not bad, bad
+          print('the stylesheet, the page heads, and this workflow')
+          PY
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py --check
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px142.yml .github/workflows/px146.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "The plan table keeps its price inside its column, in both languages"
+          git push
