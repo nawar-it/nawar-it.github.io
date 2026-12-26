@@ -10,7 +10,7 @@ The question that follows is the one that matters: "When did you last restore a 
 
 The silence after that question is usually longer than the outage.
 
-![The backup nobody ever restored](/assets/articles/18-backup-restore-1.webp)
+![The backup nobody ever restored](/assets/articles/18-backup-restore-1-en.webp)
 
 ## The problem is rarely that there is no backup
 
@@ -18,7 +18,7 @@ Most companies I deal with do have backups. The job runs, the log says Success, 
 
 You only find out which one you have on the day you need it.
 
-![Five ways a backup breaks](/assets/articles/18-backup-restore-2.webp)
+![Five ways a backup breaks](/assets/articles/18-backup-restore-2-en.webp)
 
 ## Five ways a backup fails when it counts
 
@@ -49,7 +49,7 @@ Open the server panel and find out when the last backup ran and exactly where it
 
 A backup is not an insurance policy you buy and forget. It is something you test, record and repair when it fails.
 
-![Restore one file today](/assets/articles/18-backup-restore-3.webp)
+![Restore one file today](/assets/articles/18-backup-restore-3-en.webp)
 
 ---
 

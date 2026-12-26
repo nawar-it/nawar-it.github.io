@@ -12,7 +12,7 @@ ba.build('en', 'the-backup-nobody-ever-restored', 'sync/articles/18-backup-resto
          'Why a backup that runs every night can still fail the day you need it: five common failures, and a ten-minute restore test anyone can run.',
          D, EN, '/managed-infrastructure/', 'See managed infrastructure', 'Insights',
          'backup restore test, backup fails, restore verification, backup management',
-         og_image='https://nawar-it.github.io/assets/articles/18-backup-restore-1.png')
+         og_image='https://nawar-it.github.io/assets/articles/18-backup-restore-1-en.png')
 ba.build('ar', 'the-backup-nobody-ever-restored', 'sync/articles/18-backup-restore-ar.md',
          'ليه النسخة الاحتياطية اللي بتشتغل كل ليلة ممكن تفشل في اليوم اللي تحتاجها: خمس أسباب شائعة، واختبار رجوع في عشر دقايق.',
          D, AR, '/ar/managed-infrastructure/', 'شوف إدارة البنية التحتية', 'مقالات',
