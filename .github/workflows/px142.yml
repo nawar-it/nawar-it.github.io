@@ -1,0 +1,112 @@
+name: px142
+
+# The daily price run would have mangled two article pages, and would not have refreshed the pound.
+#
+# Two defects, both mine, both found by running the pipeline by hand instead of waiting for 05:10.
+#
+# 1. sync/local_prices.py walked a price element to the FIRST closing tag to find its body. Since the
+#    pound change, a price element holds a span of its own (the dollar figure beside the pound price),
+#    so that first close is the inner span's: the script thought the element had no local figures and
+#    wrote a new container inside the dollar span, twice over. It bit the two plan tables in the
+#    vps-egypt articles, where a price sits inside a table cell. It now counts nested same-tag
+#    elements, so the body ends where the element really ends.
+#
+# 2. price-publish.yml rewrote the local figures but not the pound base, so a price move would have
+#    left the pound figure and the "≈ $N" beside it on yesterday's number, and the gate would have
+#    failed the run. It now runs sync/egp_base.py straight after sync/local_prices.py.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px142.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack
+        run: |
+          set -e
+          test -f px142.zip || { echo "px142.zip is not in the repo"; exit 1; }
+          unzip -o -q px142.zip -d .
+          rm -f px142.zip
+
+      - name: Running the generators changes nothing
+        run: |
+          set -e
+          python3 sync/local_prices.py
+          python3 sync/egp_base.py
+          if [ -n "$(git status --porcelain -- '*.html')" ]; then
+            echo "the generators rewrote pages that were already correct:"
+            git status --porcelain -- '*.html' | head
+            exit 1
+          fi
+          echo "both generators are idempotent on the current tree"
+
+      - name: No price element holds a local container inside its dollar span
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob, re
+          bad = []
+          for path in glob.glob('**/*.html', recursive=True):
+              s = open(path, encoding='utf-8').read()
+              if re.search(r'site-price-usd">[^<]*<span class="site-price-local">', s):
+                  bad.append(path)
+          assert not bad, bad
+          print('no nested containers')
+          PY
+
+      - name: The daily run rewrites the pound too, in the right order
+        run: |
+          set -e
+          python3 - <<'PY'
+          wf = open('.github/workflows/price-publish.yml', encoding='utf-8').read()
+          i_local = wf.index('run: python3 sync/local_prices.py')
+          i_egp = wf.index('run: python3 sync/egp_base.py')
+          i_gates = wf.index('python3 sync/check_all_prices.py')
+          assert i_local < i_egp < i_gates, (i_local, i_egp, i_gates)
+          print('price-publish runs local_prices, then egp_base, then the gates')
+          PY
+
+      - name: Nothing else moved
+        run: |
+          set -e
+          python3 - <<'PY'
+          import subprocess
+          allowed = {'sync/local_prices.py', '.github/workflows/price-publish.yml', 'px142.zip'}
+          bad = []
+          for line in subprocess.run(['git', 'status', '--porcelain', '-uall'],
+                                     capture_output=True, text=True, check=True).stdout.splitlines():
+              path = line[3:].strip().strip('"')
+              if path in allowed:
+                  continue
+              bad.append(line)
+          assert not bad, bad
+          print('only the generator and the daily workflow')
+          PY
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py --check
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px142.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "The price run rewrites the pound too, and stops nesting a container in a span"
+          git push
