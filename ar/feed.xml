@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>نوار لتقنية المعلومات: مقالات</title>
+    <link>https://nawar-it.github.io/ar/insights/</link>
+    <description>إجابات مباشرة عن السيرفرات والاستضافة والأمان والنسخ الاحتياطي للشركات الصغيرة.</description>
+    <language>ar</language>
+    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://nawar-it.github.io/ar/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>النسخة الاحتياطية اللي محدش جرّب يرجّعها</title>
+      <link>https://nawar-it.github.io/ar/insights/the-backup-nobody-ever-restored/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/the-backup-nobody-ever-restored/</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <description>ليه النسخة الاحتياطية اللي بتشتغل كل ليلة ممكن تفشل في اليوم اللي تحتاجها: خمس أسباب شائعة، واختبار رجوع في عشر دقايق.</description>
+    </item>
+    <item>
+      <title>استضافة ويندوز: امتى تحتاجها فعلاً وامتى لينكس أوفر وأسرع</title>
+      <link>https://nawar-it.github.io/ar/insights/windows-hosting/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/windows-hosting/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>امتى تحتاج استضافة ويندوز فعلاً وامتى لينكس أوفر وأسرع: الترخيص والتطبيقات والتحكم والنسخ الاحتياطي.</description>
+    </item>
+    <item>
+      <title>سيرفر VPS في مصر: إزاي تختار المواصفات والسعر من غير ما تدفع زيادة</title>
+      <link>https://nawar-it.github.io/ar/insights/vps-egypt/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/vps-egypt/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>إزاي تختار مواصفات سيرفر VPS وسعره من غير ما تدفع زيادة: الذاكرة والمعالج ونوع التخزين وسرعة المنفذ، وامتى تحتاج سيرفر في مصر.</description>
+    </item>
+    <item>
+      <title>أمن المعلومات للشركات الصغيرة: الأساسيات اللي بتقفل أكثر الأبواب المفتوحة</title>
+      <link>https://nawar-it.github.io/ar/insights/small-business-security/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/small-business-security/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>الأساسيات اللي بتقفل أكثر الأبواب المفتوحة في شركة صغيرة: الحسابات والتحقق بخطوتين والتحديثات والنسخ والصلاحيات.</description>
+    </item>
+    <item>
+      <title>ملفات عملائك على سيرفر واحد… إيه اللي بيحصل لو وقع؟</title>
+      <link>https://nawar-it.github.io/ar/insights/single-server/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/single-server/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>ملف عملاء المكتب على سيرفر واحد: إيه اللي بيحصل لو وقع، وإيه البدائل العملية قبل ما تحصل مشكلة.</description>
+    </item>
+    <item>
+      <title>Proxmox ولا VMware؟ مقارنة عملية للتكلفة والإدارة</title>
+      <link>https://nawar-it.github.io/ar/insights/proxmox-vs-vmware/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/proxmox-vs-vmware/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Proxmox ولا VMware؟ مقارنة في الترخيص والتكلفة والتحكم والنسخ الاحتياطي، وامتى تكون الحل المفتوح كافية لعملك.</description>
+    </item>
+    <item>
+      <title>الدعم الفني المُدار: إنت بتشتري إيه بالظبط وإزاي تعرف السعر العادل</title>
+      <link>https://nawar-it.github.io/ar/insights/managed-it-egypt/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/managed-it-egypt/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>إنت بتشتري إيه بالظبط في الدعم الفني المُدار: نطاق الخدمة، نماذج السعر في مصر، اللي بيفضل بره العقد، والأسئلة اللي تسألها قبل التوقيع.</description>
+    </item>
+    <item>
+      <title>عقد دعم فني: البنود اللي تحميك والبنود اللي بتضرك</title>
+      <link>https://nawar-it.github.io/ar/insights/it-support-contract/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/it-support-contract/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>البنود اللي تحميك في عقد الدعم الفني والبنود اللي بتضرك: نطاق الخدمة ووقت الاستجابة والمسؤولية والخروج.</description>
+    </item>
+    <item>
+      <title>٥ أسئلة اسأل بيها أي حد بيقول إنه بيعمل IT</title>
+      <link>https://nawar-it.github.io/ar/insights/five-questions/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/five-questions/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>خمس أسئلة تسألها لأي حد بيقول إنه بيعمل IT، والإجابة اللي تطمّنك والإجابة اللي تقلقك لكل سؤال.</description>
+    </item>
+    <item>
+      <title>الموظف اللي مشي — إيه اللي لسه معاه من ملفات المكتب؟</title>
+      <link>https://nawar-it.github.io/ar/insights/employee-offboarding/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/employee-offboarding/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>الموظف اللي مشي: إيه اللي لسه معاه من ملفات المكتب وإيميلاته، وقائمة تسليم تمنع التسريب بعد شهور.</description>
+    </item>
+    <item>
+      <title>إزاي تعرف إن إيميل المكتب اتزوّر؟</title>
+      <link>https://nawar-it.github.io/ar/insights/email-spoofing/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/email-spoofing/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>إزاي تعرف إن إيميل المكتب اتزوّر، وإيه اللي يمنع التزوير من الأصل: SPF وDKIM وDMARC خطوة بخطوة.</description>
+    </item>
+    <item>
+      <title>استضافة البريد الإلكتروني للشركات: إزاي تختار من غير ما تدفع مرتين</title>
+      <link>https://nawar-it.github.io/ar/insights/email-hosting/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/email-hosting/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>إزاي تختار استضافة البريد للشركة من غير ما تدفع مرتين: المساحة والحسابات والسبام والنسخ الاحتياطي والانتقال.</description>
+    </item>
+    <item>
+      <title>تكلفة توقف السيرفر: إزاي تحسبها بالجنيه بدل ما تخمّن</title>
+      <link>https://nawar-it.github.io/ar/insights/downtime-cost/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/downtime-cost/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>طريقة حساب تكلفة توقف السيرفر بالجنيه: أجور الموظفين المتأثرين والإيراد المفقود والاستعادة والالتزامات، بجدول تملأه بأرقامك.</description>
+    </item>
+    <item>
+      <title>سيرفر مخصص ولا VPS؟ الفرق الحقيقي في التكلفة والتحكم</title>
+      <link>https://nawar-it.github.io/ar/insights/dedicated-vs-vps/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/dedicated-vs-vps/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>الفرق الحقيقي بين السيرفر المخصص وVPS في التكلفة والتحكم والأداء، وامتى يستحق تدفع أكتر وامتى VPS يكفي.</description>
+    </item>
+    <item>
+      <title>سيرفر مخصص: إزاي تحدد المواصفات بدل ما تدفع زيادة أو تقعد تصلّح</title>
+      <link>https://nawar-it.github.io/ar/insights/dedicated-server-specs/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/dedicated-server-specs/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>إزاي تحدد مواصفات السيرفر المخصص بالحمل مش بالسعر: القرص والذاكرة والمعالج والشبكة، والأرقام اللي تطلبها قبل الدفع.</description>
+    </item>
+    <item>
+      <title>النسخ الاحتياطي للشركات: ليه النسخة اللي عندك دلوقتي ممكن متساويش حاجة</title>
+      <link>https://nawar-it.github.io/ar/insights/company-backup/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/company-backup/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>الأسئلة اللي بتحدد إذا كانت النسخة الاحتياطية هتنجح فعلاً: ماذا ترجّع، وامتى آخر اختبار، وقاعدة 3-2-1، والاحتفاظ والفدية.</description>
+    </item>
+    <item>
+      <title>الاحتفاظ بملفات العملاء: إنت مسؤول عن إيه؟</title>
+      <link>https://nawar-it.github.io/ar/insights/client-file-retention/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/client-file-retention/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>الاحتفاظ بملفات العملاء: مدة الاحتفاظ، ومين يقدر يفتح، وإيه المسؤولية اللي عليك، وإزاي تحذف بأمان.</description>
+    </item>
+    <item>
+      <title>إزاي تختار مزوّد استضافة في مصر: 12 سؤال قبل ما تدفع</title>
+      <link>https://nawar-it.github.io/ar/insights/choosing-host-egypt/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/choosing-host-egypt/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>اثنا عشر سؤالاً تسألهم لمزوّد الاستضافة قبل الدفع: الدعم والنسخ والترقية والانتقال ووقت الاستجابة والشروط.</description>
+    </item>
+    <item>
+      <title>استضافة مشتركة أم سيرفر VPS لشركة صغيرة</title>
+      <link>https://nawar-it.github.io/ar/insights/shared-hosting-or-vps/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/shared-hosting-or-vps/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>متى تكفي الاستضافة المشتركة، ومتى تكلّفك عملاء دون أن تلاحظ، والعلامات التي تقول إن شركتك تجاوزتها.</description>
+    </item>
+    <item>
+      <title>Proxmox على سيرفرين: ماذا تكسب منه شركة صغيرة</title>
+      <link>https://nawar-it.github.io/ar/insights/proxmox-two-servers/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/proxmox-two-servers/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>ما الذي يغيّره Proxmox فعلاً لشركة لديها سيرفران، وكم يكلّف من وقت، وثلاثة أمور يجب ضبطها قبل التشغيل.</description>
+    </item>
+    <item>
+      <title>لماذا يذهب بريد شركتك إلى مجلد المزعج</title>
+      <link>https://nawar-it.github.io/ar/insights/email-lands-in-spam/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/email-lands-in-spam/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>SPF وDKIM وDMARC بكلمات بسيطة، والأخطاء الشائعة التي تضع فواتير شركة صغيرة في مجلد المزعج، وترتيب إصلاحها.</description>
+    </item>
+    <item>
+      <title>خمس نقاط ضعف متكررة في مواقع الشركات السعودية</title>
+      <link>https://nawar-it.github.io/ar/insights/five-weaknesses/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/five-weaknesses/</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <description>خمس مشكلات أراها في مواقع الشركات السعودية: استضافة بطيئة، نسخ احتياطي غائب، DNS معطوب، أمان ضعيف، وغياب المراقبة، وتكلفة كل واحدة منها.</description>
+    </item>
+    <item>
+      <title>السنابشوت ليس نسخة احتياطية</title>
+      <link>https://nawar-it.github.io/ar/insights/snapshot/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/snapshot/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <description>السنابشوت محفوظ على نفس التخزين الذي يحميه، فإذا ضاع التخزين ضاع معه، والنسخة الاحتياطية على وسيط آخر.</description>
+    </item>
+    <item>
+      <title>تاريخ الانتهاء لا يُحفظ في الذاكرة</title>
+      <link>https://nawar-it.github.io/ar/insights/renewals/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/renewals/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <description>تاريخ الانتهاء يُكتب في مكان يراه أكثر من شخص، مع تذكير قبل ثلاثين يوماً، لأن التجديد التلقائي يفشل بصمت.</description>
+    </item>
+    <item>
+      <title>ما يتعطل فعلاً في ترحيل البريد</title>
+      <link>https://nawar-it.github.io/ar/insights/migration-breaks/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/migration-breaks/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <description>ما يتعطل في ترحيل البريد عادة سجل DNS أو إعداد قديم، لا المنصة الجديدة.</description>
+    </item>
+    <item>
+      <title>التوثيق يعيش أطول من باني الشبكة</title>
+      <link>https://nawar-it.github.io/ar/insights/documentation/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/documentation/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <description>صفحة واحدة لكل نظام، تُحدَّث عند كل تغيير، هي الفرق بين إصلاح عطل في نصف ساعة وإصلاحه في نصف يوم.</description>
+    </item>
+    <item>
+      <title>نسخة لم تُسترجع ليست نسخة</title>
+      <link>https://nawar-it.github.io/ar/insights/backup-test/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/ar/insights/backup-test/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <description>اختبر استرجاع ملف واحد إلى مكان غير السيرفر الأصلي، وسجّل كم استغرق: هذا الرقم هو وقت التوقف الحقيقي عندك.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Nawar IT Solutions: Insights</title>
+    <link>https://nawar-it.github.io/insights/</link>
+    <description>Plain answers about servers, hosting, security and backups for small companies.</description>
+    <language>en</language>
+    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://nawar-it.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>The backup nobody ever restored</title>
+      <link>https://nawar-it.github.io/insights/the-backup-nobody-ever-restored/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/insights/the-backup-nobody-ever-restored/</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Why a backup that runs every night can still fail the day you need it: five common failures, and a ten-minute restore test anyone can run.</description>
+    </item>
+    <item>
+      <title>VPS Hosting in Egypt: How to Choose Specs and Price Without Overpaying</title>
+      <link>https://nawar-it.github.io/insights/vps-egypt/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/insights/vps-egypt/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>How to choose VPS specs and price without overpaying: memory, cores, storage type, port speed, and when a server in Egypt actually helps.</description>
+    </item>
+    <item>
+      <title>Your Client Files Live on One Server. What Happens If It Dies?</title>
+      <link>https://nawar-it.github.io/insights/single-server/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/insights/single-server/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Client files on a single office server: what happens when it dies, and the practical alternatives before it does.</description>
+    </item>
+    <item>
+      <title>Managed IT Services in Egypt: What You're Actually Buying</title>
+      <link>https://nawar-it.github.io/insights/managed-it-egypt/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/insights/managed-it-egypt/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>What managed IT actually covers, the pricing models you will see in Egypt, what sits outside the contract, and the questions to ask before signing.</description>
+    </item>
+    <item>
+      <title>Five Questions to Ask Anyone Who Says They Do IT</title>
+      <link>https://nawar-it.github.io/insights/five-questions/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/insights/five-questions/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Five questions to ask anyone who says they do IT, with the answer that reassures you and the answer that should worry you.</description>
+    </item>
+    <item>
+      <title>The Employee Who Left. What Do They Still Have?</title>
+      <link>https://nawar-it.github.io/insights/employee-offboarding/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/insights/employee-offboarding/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The employee who left: what they still hold of the firm files and mailbox, and a handover checklist that closes it.</description>
+    </item>
+    <item>
+      <title>How to Tell If Your Firm's Email Address Has Been Forged</title>
+      <link>https://nawar-it.github.io/insights/email-spoofing/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/insights/email-spoofing/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>How to tell your firm email was forged, and what stops it at the source: SPF, DKIM and DMARC step by step.</description>
+    </item>
+    <item>
+      <title>Keeping Client Files: What Are You Actually Responsible For?</title>
+      <link>https://nawar-it.github.io/insights/client-file-retention/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/insights/client-file-retention/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Keeping client files: how long to retain them, who can open them, what you are responsible for, and how to delete safely.</description>
+    </item>
+    <item>
+      <title>Shared hosting or a VPS for a small company</title>
+      <link>https://nawar-it.github.io/insights/shared-hosting-or-vps/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/insights/shared-hosting-or-vps/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>When shared hosting is enough, when it quietly costs you customers, and the signs a small company has outgrown it.</description>
+    </item>
+    <item>
+      <title>Proxmox on two servers: what it buys a small company</title>
+      <link>https://nawar-it.github.io/insights/proxmox-two-servers/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/insights/proxmox-two-servers/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>What a Proxmox cluster actually changes for a company running two servers, what it costs in time, and the three things to get right.</description>
+    </item>
+    <item>
+      <title>Why company email lands in spam, and the three records that fix it</title>
+      <link>https://nawar-it.github.io/insights/email-lands-in-spam/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/insights/email-lands-in-spam/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>SPF, DKIM and DMARC in plain terms, the setup mistakes that send a small company's invoices to the junk folder, and the order to fix them in.</description>
+    </item>
+    <item>
+      <title>A snapshot is not a backup</title>
+      <link>https://nawar-it.github.io/insights/snapshot/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/insights/snapshot/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A snapshot sits on the same storage it protects, so it goes when the storage goes; a backup lives on another medium.</description>
+    </item>
+    <item>
+      <title>An expiry date is not a memory</title>
+      <link>https://nawar-it.github.io/insights/renewals/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/insights/renewals/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <description>An expiry date belongs where more than one person can see it, with a reminder thirty days ahead, because auto-renewal fails silently.</description>
+    </item>
+    <item>
+      <title>What actually breaks in an email migration</title>
+      <link>https://nawar-it.github.io/insights/migration-breaks/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/insights/migration-breaks/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <description>What breaks in a mail migration is usually one old DNS record or setting, not the new platform.</description>
+    </item>
+    <item>
+      <title>Five weaknesses I keep finding in Saudi company websites</title>
+      <link>https://nawar-it.github.io/insights/five-weaknesses/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/insights/five-weaknesses/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Five problems I keep finding on Saudi company websites: slow hosting, missing backups, broken DNS, weak security and no monitoring, and what each costs.</description>
+    </item>
+    <item>
+      <title>Documentation outlives the builder</title>
+      <link>https://nawar-it.github.io/insights/documentation/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/insights/documentation/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <description>One page per system, updated whenever it changes, is the difference between a half-hour fix and a half-day one.</description>
+    </item>
+    <item>
+      <title>A backup you never restored is a hope</title>
+      <link>https://nawar-it.github.io/insights/backup-test/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/insights/backup-test/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Restore one file somewhere other than the original server and time it: that number is your real downtime.</description>
+    </item>
+  </channel>
+</rss>
