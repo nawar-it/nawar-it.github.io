@@ -1,0 +1,133 @@
+name: px124
+
+# A wide logo for directories and search engines.
+#
+# Until now the site had no wide lockup at all: the schema declared either the square social
+# card or assets/logo.png, and assets/logo.png does not exist on the site (404), so 24 article
+# pages were pointing search engines at a missing image. Both are fixed here:
+#
+# - assets/logo-lockup.png is the 1600x271 transparent lockup.
+# - Every Organization in the page schema now declares two logos: the square 512 mark first,
+#   then the wide lockup. The rest of each block keeps its bytes and its formatting.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px124.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack
+        run: |
+          set -e
+          test -f px124.zip || { echo "px124.zip is not in the repo"; exit 1; }
+          unzip -o -q px124.zip -d .
+          rm -f px124.zip
+
+      - name: The wide logo is the file the owner approved
+        run: |
+          set -e
+          python3 - <<'PY'
+          import struct
+          d = open('assets/logo-lockup.png', 'rb').read()
+          assert d[:8] == b'\x89PNG\r\n\x1a\n', 'not a png'
+          w, h = struct.unpack('>II', d[16:24])
+          assert (w, h) == (1600, 271), (w, h)
+          assert d[25] == 6, ('not RGBA, colour type', d[25])  # transparent, not flattened
+          assert len(d) == 98224, len(d)
+          print('assets/logo-lockup.png: 1600x271 RGBA, %d bytes' % len(d))
+          PY
+
+      - name: Every Organization offers the square mark and the wide lockup
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob, json, re
+
+          SCRIPT = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+          BASE = 'https://nawar-it.github.io/assets/'
+          WANT = [BASE + 'logo-512.png', BASE + 'logo-lockup.png']
+
+          def orgs(o, out):
+              if isinstance(o, dict):
+                  if o.get('@type') == 'Organization':
+                      out.append(o)
+                  for v in o.values():
+                      orgs(v, out)
+              elif isinstance(o, list):
+                  for v in o:
+                      orgs(v, out)
+
+          pages, count, problems = 0, 0, []
+          for path in glob.glob('**/*.html', recursive=True):
+              s = open(path, encoding='utf-8').read()
+              found = 0
+              for m in SCRIPT.finditer(s):
+                  try:
+                      data = json.loads(m.group(1))
+                  except Exception as e:
+                      problems.append((path, 'invalid json-ld', str(e)))
+                      continue
+                  out = []
+                  orgs(data, out)
+                  for o in out:
+                      count += 1
+                      found += 1
+                      logo = o.get('logo')
+                      urls = [x.get('url') for x in logo] if isinstance(logo, list) else None
+                      if urls != WANT:
+                          problems.append((path, 'logo', str(logo)[:160]))
+              if found:
+                  pages += 1
+              assert 'assets/logo.png' not in s, path  # the file that never existed
+
+          assert not problems, problems[:5]
+          assert pages == 28, pages
+          assert count == 28, count
+          print('%d pages, %d Organization nodes, each with the square mark and the wide lockup'
+                % (pages, count))
+          PY
+
+      - name: Nothing else moved
+        run: |
+          set -e
+          python3 - <<'PY'
+          import subprocess
+          allowed = {'sync/schema_logo.py', 'assets/logo-lockup.png', 'px124.zip'}
+          bad = []
+          for line in subprocess.run(['git', 'status', '--porcelain', '-uall'],
+                                     capture_output=True, text=True, check=True).stdout.splitlines():
+              path = line[3:].strip()
+              if path.endswith('.html') or path in allowed:
+                  continue
+              bad.append(line)
+          assert not bad, bad
+          print('only the pages, the generator and the image changed')
+          PY
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py --check
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px124.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "A wide lockup, and both logos in the organization schema"
+          git push
