@@ -64,6 +64,15 @@ def convert(md):
                 table.append('</tbody></table>')
                 out.append(''.join(table))
             continue
+        m = re.match(r'^!\[([^\]]*)\]\(([^)]+)\)$', stripped)
+        if m:
+            flush_para(); flush_list()
+            alt, src = m.group(1), m.group(2)
+            out.append('<figure class="site-article-figure" style="margin:26px 0">'
+                       '<img src="%s" alt="%s" width="900" height="900" loading="lazy" decoding="async" '
+                       'style="display:block;width:100%%;height:auto;max-width:100%%;border-radius:14px;border:1px solid #e3e9f2"/></figure>'
+                       % (htmllib.escape(src, quote=True), htmllib.escape(alt, quote=True)))
+            i += 1; continue
         if stripped.startswith('#'):
             flush_para(); flush_list()
             level = len(stripped) - len(stripped.lstrip('#'))
@@ -119,7 +128,7 @@ def strip_front(md):
     return '', md
 
 
-def build(lang, slug, md_path, description, date_iso, date_human, service_href, service_label, kicker, keywords='', has_en=True, has_ar=True):
+def build(lang, slug, md_path, description, date_iso, date_human, service_href, service_label, kicker, keywords='', has_en=True, has_ar=True, og_image=''):
     md = open(md_path, encoding='utf-8').read()
     title, body_md = strip_front(md)
     body = convert(body_md)
@@ -167,6 +176,16 @@ def build(lang, slug, md_path, description, date_iso, date_human, service_href, 
     shell_head = sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % htmllib.escape(title, quote=True), shell_head)
     shell_head = sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % htmllib.escape(description, quote=True), shell_head)
     shell_head = sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % url, shell_head)
+    if og_image:
+        shell_head = sub(r'<meta property="og:image" content="[^"]*">',
+                         '<meta property="og:image" content="%s">' % htmllib.escape(og_image, quote=True), shell_head)
+        shell_head = sub(r'<meta name="twitter:image" content="[^"]*">',
+                         '<meta name="twitter:image" content="%s">' % htmllib.escape(og_image, quote=True), shell_head)
+        # the declared size must be the size of the image that is actually served
+        shell_head = sub(r'<meta property="og:image:width" content="[^"]*">',
+                         '<meta property="og:image:width" content="900">', shell_head)
+        shell_head = sub(r'<meta property="og:image:height" content="[^"]*">',
+                         '<meta property="og:image:height" content="900">', shell_head)
     shell_head = sub(r'<meta name="twitter:title" content="[^"]*">', '<meta name="twitter:title" content="%s">' % htmllib.escape(title, quote=True), shell_head)
     shell_head = sub(r'<meta name="twitter:description" content="[^"]*">', '<meta name="twitter:description" content="%s">' % htmllib.escape(description, quote=True), shell_head)
     if keywords:
