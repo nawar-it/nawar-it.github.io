@@ -60,6 +60,9 @@ jobs:
       - name: Rewrite the local-currency figures from the stored rates
         run: python3 sync/local_prices.py
 
+      - name: Rewrite the pound price and the dollar beside it
+        run: python3 sync/egp_base.py
+
       - name: Gates
         run: |
           set -e
