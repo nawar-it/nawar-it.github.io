@@ -1,0 +1,91 @@
+name: px117
+
+# /hosting/ printed a price next to a company name, and the numbers were not that company's:
+# $11.38 is the .net price and $10.68 the .org price, sitting beside Namecheap and Spaceship
+# as if each had quoted .com. A price beside a business name is a factual claim about that
+# business, so the names come out and the figures stay as what they are: his own first-year
+# prices for the extensions he sells.
+#
+# .com now carries the renewal figure that belongs to it ($19.98). .net and .org carry their
+# first-year price only, because no renewal figure for them exists in the price data and
+# inventing one would be a second false claim.
+#
+# Nothing else on the page moved.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px117.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack
+        run: |
+          set -e
+          test -f px117.zip || { echo "px117.zip is not in the repo"; exit 1; }
+          unzip -o -q px117.zip -d .
+          rm -f px117.zip
+
+      - name: No company is named beside a price, and the prices are the right ones
+        run: |
+          set -e
+          python3 - <<'PY'
+          import re
+          for path, exts, word in (
+              ('hosting/index.html', ('.com', '.net', '.org'), 'first year'),
+              ('ar/hosting/index.html', ('.com', '.net', '.org'), 'للسنة الأولى'),
+          ):
+              s = open(path, encoding='utf-8').read()
+              for name in ('Namecheap', 'Spaceship', 'namecheap.com', 'spaceship.com'):
+                  assert name not in s, (path, name)
+              i = s.find('site-domains-grid')
+              seg = s[s.rfind('<section', 0, i):s.find('</section>', i)]
+              got = re.findall(r'<p class="site-domain-name">(\.\w+)</p>', seg)
+              assert tuple(got) == exts, (path, got)
+              prices = re.findall(r'data-usd="([0-9.]+)"', seg)
+              assert prices[0] == '9.48', (path, prices)      # .com first year
+              assert '19.98' in prices, (path, prices)        # .com renewal
+              assert '11.38' in prices and '10.68' in prices, (path, prices)
+              assert word in seg, (path, word)
+              # the four figures still come from the price data, so the gate keeps them honest
+              assert 'site-price-local' in seg
+          print('company names gone, .com/.net/.org carry their own prices')
+          PY
+
+      - name: Nothing else on the page changed
+        run: |
+          set -e
+          python3 - <<'PY'
+          import subprocess
+          changed = subprocess.run(['git', 'status', '--porcelain'], capture_output=True, text=True).stdout
+          paths = sorted(l[3:].strip() for l in changed.splitlines() if l.strip() and 'px117.zip' not in l)
+          assert paths == ['ar/hosting/index.html', 'hosting/index.html'], paths
+          print('changed:', paths)
+          PY
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py --check
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px117.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "The domain block stops naming companies and prints his own extension prices"
+          git push
