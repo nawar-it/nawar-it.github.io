@@ -110,6 +110,28 @@ USD_ATTR = re.compile(r'data-usd="([0-9.]+)"')
 RATENOTE = re.compile(r'<p class="site-rate-note">.*?</p>', re.S)
 
 
+def element_end(html, start, tag):
+    """Where the element that opens before `start` closes, counting nested same-tag elements.
+
+    A price element can hold a span of its own (the dollar figure beside the pound price), so
+    stopping at the first closing tag would put a new container inside that span."""
+    open_re = re.compile(r'<%s\b' % tag, re.I)
+    close_tag = '</%s>' % tag
+    depth, j = 1, start
+    while depth and j < len(html):
+        nxt_open = open_re.search(html, j)
+        nxt_close = html.find(close_tag, j)
+        if nxt_close == -1:
+            return None
+        if nxt_open is not None and nxt_open.start() < nxt_close:
+            depth += 1
+            j = nxt_open.end()
+        else:
+            depth -= 1
+            j = nxt_close + len(close_tag)
+    return j if depth == 0 else None
+
+
 def add_missing(html, arabic):
     """Give a local figure to any price element that has none yet.
 
@@ -124,8 +146,10 @@ def add_missing(html, arabic):
             break
         tag, attrs = m.group(1), m.group(2)
         close_tag = '</%s>' % tag
-        close = html.find(close_tag, m.end())
-        if 'data-usd="' not in attrs or close == -1:
+        close = element_end(html, m.end(), tag)
+        if close is not None:
+            close -= len(close_tag)
+        if 'data-usd="' not in attrs or close is None or close == -1:
             out.append(html[i:m.end()])
             i = m.end()
             continue
