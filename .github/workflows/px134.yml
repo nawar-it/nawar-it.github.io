@@ -1,0 +1,100 @@
+name: px134
+
+# The footer link VPSchart's wizard checks for.
+#
+# Their listing is only published when the site carries a do-follow link back to
+# https://vpschart.com/, and they re-check it automatically, so it has to stay. The footer already
+# linked there, but as a bare "VPSChart" among the other names; it now reads "Listed on VPSchart"
+# in the same row as the VPSGrade badge, which is the same wording their badge uses. The href is
+# their exact URL, with the trailing slash, and there is no nofollow on it.
+#
+# WebhostingToplist is not added: their review page does not exist yet.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px134.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack
+        run: |
+          set -e
+          test -f px134.zip || { echo "px134.zip is not in the repo"; exit 1; }
+          unzip -o -q px134.zip -d .
+          rm -f px134.zip
+
+      - name: Every page carries the VPSchart link, do-follow, both languages
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob, re
+
+          ROW = re.compile(r'<div class="nx-f-dirs">.*?</div>', re.S)
+          LINK = ('<a class="nx-f-dir" href="https://vpschart.com/" target="_blank" rel="noopener">'
+                  'Listed on VPSchart</a>')
+
+          pages = 0
+          ar_pages = 0
+          for path in glob.glob('**/*.html', recursive=True):
+              s = open(path, encoding='utf-8').read()
+              if '<div class="nx-f-base">' not in s:
+                  continue
+              pages += 1
+              row = ROW.search(s)
+              assert row, path
+              assert LINK in row.group(0), path
+              assert 'nofollow' not in row.group(0), path
+              assert 'https://vpschart.com/' in row.group(0), path
+              if re.search(r'<html[^>]+lang="ar"', s):
+                  ar_pages += 1
+                  assert 'تلاقينا على' in row.group(0), path
+
+          assert pages == 154, pages
+          assert ar_pages > 0, 'no Arabic page carries the row'
+          print('%d pages carry "Listed on VPSchart" do-follow, %d of them Arabic' % (pages, ar_pages))
+          PY
+
+      - name: Nothing else moved
+        run: |
+          set -e
+          python3 - <<'PY'
+          import subprocess
+          allowed = {'sync/footer_directories.py', 'px134.zip'}
+          bad = []
+          for line in subprocess.run(['git', 'status', '--porcelain', '-uall'],
+                                     capture_output=True, text=True, check=True).stdout.splitlines():
+              path = line[3:].strip()
+              if path.endswith('.html') or path in allowed:
+                  continue
+              bad.append(line)
+          assert not bad, bad
+          print('only the pages and the footer generator changed')
+          PY
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py --check
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px134.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "The footer says Listed on VPSchart, which their listing checks for"
+          git push
