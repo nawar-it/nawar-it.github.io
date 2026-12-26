@@ -6,19 +6,33 @@ rebuilt in place on every run, so adding a directory is one line here and one co
 """
 import glob, re, sys
 
+BADGE = ('https://vpsgrade.com/wp-content/mu-plugins/vpsgrade-core/assets/badge/'
+         'listed-on-vpsgrade-dark-sm.svg')
+
 DIRS = [
-    ('WHTop', 'https://www.whtop.com'),
-    ('VPSChart', 'https://www.vpschart.com'),
-    ('VPSHostingRadar', 'https://www.vpshostingradar.com'),
+    ('VPSChart', 'https://vpschart.com', None),
+    ('VPSGrade', 'https://vpsgrade.com/specs-and-prices/?ref=badge', BADGE),
+    ('VPSHostingRadar', 'https://www.vpshostingradar.com', None),
 ]
 
 LABEL = {'en': 'Find us on', 'ar': 'تلاقينا على'}
 BLOCK = re.compile(r'<div class="nx-f-dirs">.*?</div>', re.S)
 
 
+def item(name, url, badge):
+    """A text link, or an image link when the directory requires its own badge."""
+    if not badge:
+        return '<a class="nx-f-dir" href="%s" target="_blank" rel="noopener">%s</a>' % (url, name)
+    # Their dark badge is the one drawn for a dark background, at its own 120x40 so the
+    # lettering stays readable; the row centres it against the 12px text.
+    return ('<a class="nx-f-dir" href="%s" target="_blank" rel="noopener" title="Listed on %s"'
+            ' style="align-self:center;display:flex">'
+            '<img src="%s" width="120" height="40" alt="Listed on %s" loading="lazy"></a>'
+            % (url, name, badge, name))
+
+
 def block(lang):
-    links = ''.join('<a class="nx-f-dir" href="%s" target="_blank" rel="noopener">%s</a>' % (url, name)
-                    for name, url in DIRS)
+    links = ''.join(item(name, url, badge) for name, url, badge in DIRS)
     return ('<div class="nx-f-dirs"><span class="nx-f-dirs-label">%s</span>%s</div>'
             % (LABEL[lang], links))
 
