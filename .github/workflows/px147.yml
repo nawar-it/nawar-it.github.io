@@ -21,7 +21,7 @@ name: px147
 on:
   push:
     paths:
-      - '.github/workflows/px146.yml'
+      - '.github/workflows/px147.yml'
   workflow_dispatch:
 
 permissions:
