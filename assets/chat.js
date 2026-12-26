@@ -1036,6 +1036,8 @@ var NAWAR_REQUEST_URL = 'https://nawar-account.nwarictpro.workers.dev/request';
         } catch (e) { return 'v' + Date.now().toString(36); }
     })();
     var lastReplyTs = 0;
+    var seenReplyTs = {};
+    var pollInFlight = false;
 
     function panelLog(role, body) {
         if (!body) { return; }
@@ -1049,16 +1051,30 @@ var NAWAR_REQUEST_URL = 'https://nawar-account.nwarictpro.workers.dev/request';
     }
 
     function panelPoll() {
-        root.fetch(PANEL + '/chat/poll?sid=' + encodeURIComponent(chatSid) + '&after=' + lastReplyTs)
-            .then(function (r) { return r.ok ? r.json() : null; })
-            .then(function (d) {
-                if (!d || !d.messages || !d.messages.length) { return; }
-                for (var i = 0; i < d.messages.length; i++) {
-                    addBot({ text: d.messages[i].body, fromPanel: true }, '');
-                    lastReplyTs = Math.max(lastReplyTs, d.messages[i].ts);
-                }
-            })
-            .catch(function () {});
+        /* One poll at a time: a slow answer must not let a second request overlap it, or the
+           same reply comes back twice and is drawn twice. */
+        if (pollInFlight) { return; }
+        pollInFlight = true;
+        var release = function () { pollInFlight = false; };
+        try {
+            root.fetch(PANEL + '/chat/poll?sid=' + encodeURIComponent(chatSid) + '&after=' + lastReplyTs)
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (d) {
+                    if (!d || !d.messages || !d.messages.length) { return; }
+                    for (var i = 0; i < d.messages.length; i++) {
+                        var m = d.messages[i];
+                        /* The poll answers "after or at" the last ts, so the newest reply comes
+                           back once more; and an overlapping answer can repeat older ones. Draw a
+                           message only the first time its ts is seen. */
+                        if (!m || m.ts == null || seenReplyTs[m.ts]) { continue; }
+                        seenReplyTs[m.ts] = 1;
+                        addBot({ text: m.body, fromPanel: true }, '');
+                        if (m.ts > lastReplyTs) { lastReplyTs = m.ts; }
+                    }
+                })
+                .catch(function () {})
+                .then(release, release);
+        } catch (e) { release(); }
     }
 
     root.setInterval(panelPoll, 4000);
