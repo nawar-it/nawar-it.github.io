@@ -20,6 +20,8 @@ AR_MONTHS = {1: 'يناير', 2: 'فبراير', 3: 'مارس', 4: 'أبريل',
              7: 'يوليو', 8: 'أغسطس', 9: 'سبتمبر', 10: 'أكتوبر', 11: 'نوفمبر', 12: 'ديسمبر'}
 # the currencies a visitor is shown, in the order they are written into the page
 SHOW = ['EGP', 'SAR', 'AED', 'QAR', 'KWD', 'EUR', 'GBP']
+# EGP is printed as the base price by sync/egp_base.py, so it is not repeated in the container
+SHOW_CONTAINER = ['SAR', 'AED', 'QAR', 'KWD', 'EUR', 'GBP']
 WHOLE = {'EGP', 'SAR', 'AED', 'QAR'}
 THREE = {'KWD'}
 AR_NAME = {'EGP': 'ج.م', 'SAR': 'ر.س', 'AED': 'د.إ', 'QAR': 'ر.ق', 'KWD': 'د.ك',
@@ -83,7 +85,7 @@ RATENOTE = re.compile(r'<p class="site-rate-note">.*?</p>', re.S)
 
 def build_span(usd, arabic):
     parts = []
-    for code in SHOW:
+    for code in SHOW_CONTAINER:
         parts.append('<span class="site-price-local-f" data-cur="%s" hidden>%s</span>'
                      % (code, label(usd, code, arabic)))
     return ' <span class="site-price-local">%s</span>' % ''.join(parts)

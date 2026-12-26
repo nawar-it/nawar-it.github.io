@@ -12,6 +12,8 @@ from decimal import Decimal, ROUND_CEILING
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RATES = json.load(open(os.path.join(ROOT, 'data/rates.json'), encoding='utf-8'))
 SHOW = ['EGP', 'SAR', 'AED', 'QAR', 'KWD', 'EUR', 'GBP']
+# EGP is the base price printed beside data-usd, not a figure inside the container
+SHOW_CONTAINER = ['SAR', 'AED', 'QAR', 'KWD', 'EUR', 'GBP']
 WHOLE = {'EGP', 'SAR', 'AED', 'QAR'}
 THREE = {'KWD'}
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
@@ -21,6 +23,8 @@ USD = re.compile(r'data-usd="([0-9.]+)"')
 CUR = re.compile(r'data-cur="([A-Z]{3})"[^>]*>([^<]*)<')
 NOTE = re.compile(r'<p class="site-rate-note" data-cur="([A-Z]{3})"[^>]*>(.*?)</p>', re.S)
 STALE = re.compile(r'site-price-egp(?:-inline)?')
+# the pound base printed straight after the price element's data-usd attribute
+BASE = re.compile(r'data-usd="([0-9.]+)"[^>]*>\s*([^<]{0,40})')
 
 
 def expect(usd, code):
@@ -91,10 +95,19 @@ def main():
                     problems.append('%s: the %s note does not state the rate' % (rel, code))
                 if RATES[code]['as_of'] not in body and RATES[code]['as_of'][-2:] not in body:
                     problems.append('%s: the %s note does not state the day the rate was taken' % (rel, code))
+            for m in BASE.finditer(html):
+                text = m.group(2).strip()
+                if not text:
+                    continue
+                digits = re.sub(r'[^0-9]', '', text.translate(AR).replace(',', '').replace('\u066c', ''))
+                want = expect(m.group(1), 'EGP').replace(',', '')
+                if want not in digits:
+                    problems.append('%s: $%s should print EGP %s first, page prints %r'
+                                    % (rel, m.group(1), expect(m.group(1), 'EGP'), text))
             for block, usd in containers(html):
                 prices += 1
                 got = dict(CUR.findall(block))
-                for code in SHOW:
+                for code in SHOW_CONTAINER:
                     if code not in got:
                         problems.append('%s: $%s has no %s figure' % (rel, usd, code))
                         continue
