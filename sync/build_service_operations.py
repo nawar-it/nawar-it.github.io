@@ -47,6 +47,7 @@ AR = {
     'side_label': 'التعاقد',
     'side_note': 'عقد شهري، أو مشروع مستقل، أو ساعات دعم فني.',
     'side_note2': 'النطاق وساعات الدعم ومستويات الاستجابة والتكلفة تُحدد قبل بدء العمل.',
+    'side_wa': 'أو اسأل على واتساب',
     'cta_item': 'Managed IT Operations and Outsourced IT Support',
     'crumb': 'الخدمات',
     'desc': 'إدارة وتشغيل البنية التحتية لتكنولوجيا المعلومات والدعم الفني الخارجي للشركات: قسم IT خارجي، عقود شهرية، دعم خلفي White-Label، إدارة السيرفرات والنسخ الاحتياطي والتذاكر.',
@@ -80,6 +81,7 @@ EN = {
     'side_label': 'Engagement',
     'side_note': 'A monthly contract, a standalone project, or support hours.',
     'side_note2': 'Scope, support hours, response levels and cost are agreed before work starts.',
+    'side_wa': 'Or ask on WhatsApp',
     'cta_item': 'Outsourced IT, Infrastructure & Technical Operations',
     'crumb': 'Services',
     'desc': 'Outsourced IT infrastructure and technical operations for software development companies, SaaS providers, agencies and IT service providers: outsourced IT department, server management contracts, white-label support, hosting and security.',
@@ -131,8 +133,9 @@ def body(c, lang):
     out.append('<aside class="site-detail-side"><div class="site-side-card">'
                '<p class="site-side-label">%s</p><p class="site-side-note">%s</p>'
                '<a class="site-btn site-btn-primary site-btn-block" href="%s">%s</a>'
+               '<a class="site-side-link" href="https://wa.me/201065666064" rel="noreferrer">%s</a>'
                '<p class="site-side-note">%s</p></div></aside>'
-               % (esc(c['side_label']), esc(c['side_note']), req, esc(c['cta']), esc(c['side_note2'])))
+               % (esc(c['side_label']), esc(c['side_note']), req, esc(c['cta']), esc(c['side_wa']), esc(c['side_note2'])))
     out.append('</div></section>')
     return ''.join(out)
 
