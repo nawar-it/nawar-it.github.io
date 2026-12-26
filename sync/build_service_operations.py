@@ -20,7 +20,6 @@ AR = {
     'eyebrow': 'الخدمات',
     'lead': 'تقدم NAWAR IT SOLUTIONS خدمات إدارة وتشغيل البنية التحتية لتكنولوجيا المعلومات والدعم الفني الخارجي للشركات.',
     'overview': [
-        'تقدم NAWAR IT SOLUTIONS خدمات إدارة وتشغيل البنية التحتية لتكنولوجيا المعلومات والدعم الفني الخارجي للشركات، بما يشمل شركات البرمجة وتطوير التطبيقات، وشركات SaaS، ووكالات تطوير المواقع، وشركات التسويق الرقمي، ومزودي خدمات تقنية المعلومات.',
         'نعمل كشريك تقني خارجي وامتداد للفريق التقني لدى عملائنا، لتولي مسؤولية إدارة وتشغيل وصيانة وتأمين ومراقبة البنية التحتية التقنية، دون الحاجة إلى إنشاء وتوظيف قسم IT داخلي متكامل.',
     ],
     'included_title': 'تشمل خدماتنا',
@@ -45,6 +44,9 @@ AR = {
     'goal_title': 'هدفنا',
     'goal': ['هدفنا هو أن نكون الامتداد التقني الموثوق لفريق العميل، ونتولى الجانب التشغيلي للبنية التحتية حتى يتمكن فريقه من التركيز على أعماله الأساسية وتطوير منتجاته وخدماته.'],
     'cta': 'اطلب هذه الخدمة',
+    'side_label': 'التعاقد',
+    'side_note': 'عقد شهري، أو مشروع مستقل، أو ساعات دعم فني.',
+    'side_note2': 'النطاق وساعات الدعم ومستويات الاستجابة والتكلفة تُحدد قبل بدء العمل.',
     'cta_item': 'Managed IT Operations and Outsourced IT Support',
     'crumb': 'الخدمات',
     'desc': 'إدارة وتشغيل البنية التحتية لتكنولوجيا المعلومات والدعم الفني الخارجي للشركات: قسم IT خارجي، عقود شهرية، دعم خلفي White-Label، إدارة السيرفرات والنسخ الاحتياطي والتذاكر.',
@@ -54,7 +56,6 @@ EN = {
     'eyebrow': 'Services',
     'lead': 'NAWAR IT SOLUTIONS provides outsourced IT infrastructure and technical operations services for software development companies, SaaS providers, web development agencies, digital agencies, IT service providers, and growing businesses.',
     'overview': [
-        'NAWAR IT SOLUTIONS provides outsourced IT infrastructure and technical operations services for software development companies, SaaS providers, web development agencies, digital agencies, IT service providers, and growing businesses.',
         'We act as an extended technical operations partner, helping organizations manage, maintain, secure, and monitor their IT infrastructure without the overhead of building and maintaining a full in-house infrastructure team.',
     ],
     'included_title': 'Our services include',
@@ -76,6 +77,9 @@ EN = {
     'goal_title': 'Our objective',
     'goal': ["Our objective is to become a reliable extension of our clients' technical teams, providing practical infrastructure expertise, operational continuity, and dependable IT support."],
     'cta': 'Request this service',
+    'side_label': 'Engagement',
+    'side_note': 'A monthly contract, a standalone project, or support hours.',
+    'side_note2': 'Scope, support hours, response levels and cost are agreed before work starts.',
     'cta_item': 'Outsourced IT, Infrastructure & Technical Operations',
     'crumb': 'Services',
     'desc': 'Outsourced IT infrastructure and technical operations for software development companies, SaaS providers, agencies and IT service providers: outsourced IT department, server management contracts, white-label support, hosting and security.',
@@ -123,7 +127,13 @@ def body(c, lang):
     out.append('</div>')
     out.append('<div class="site-block"><a class="site-btn site-btn-primary" href="%s">%s %s</a></div>'
                % (req, esc(c['cta']), ICON_ARROW))
-    out.append('</div></div></section>')
+    out.append('</div>')
+    out.append('<aside class="site-detail-side"><div class="site-side-card">'
+               '<p class="site-side-label">%s</p><p class="site-side-note">%s</p>'
+               '<a class="site-btn site-btn-primary site-btn-block" href="%s">%s</a>'
+               '<p class="site-side-note">%s</p></div></aside>'
+               % (esc(c['side_label']), esc(c['side_note']), req, esc(c['cta']), esc(c['side_note2'])))
+    out.append('</div></section>')
     return ''.join(out)
 
 
