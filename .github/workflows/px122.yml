@@ -1,0 +1,118 @@
+name: px122
+
+# Same payload as px121, which failed on its own guard rather than on the work: the guard
+# counted changed files, and the payload zip the step before had just deleted was itself a
+# changed file. The footer assertion passed. This run allows exactly the deletions of the two
+# px121 files and nothing else outside the pages.
+#
+# The footer row now holds the three directories the marketing lane settled on: vpschart.com,
+# vpsgrade.com and vpshostingradar.com. WHTop comes out. VPSGrade lists a VPS free only while
+# its badge is on the site, so its entry is their own dark badge at its natural 120x40, linking
+# out do-follow like the two text links beside it.
+#
+# The old row also pointed VPSChart at www.vpschart.com, a host with no DNS record at all, so
+# that backlink was dead. The apex vpschart.com answers and redirects to /en/.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px122.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack
+        run: |
+          set -e
+          test -f px122.zip || { echo "px122.zip is not in the repo"; exit 1; }
+          unzip -o -q px122.zip -d .
+          rm -f px122.zip
+
+      - name: The row is the three settled directories, do-follow, on every page
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob, re
+
+          BADGE = ('https://vpsgrade.com/wp-content/mu-plugins/vpsgrade-core/assets/badge/'
+                   'listed-on-vpsgrade-dark-sm.svg')
+          ROW = re.compile(r'<div class="nx-f-dirs">.*?</div>', re.S)
+
+          en = ('<div class="nx-f-dirs"><span class="nx-f-dirs-label">Find us on</span>'
+                '<a class="nx-f-dir" href="https://vpschart.com" target="_blank" rel="noopener">VPSChart</a>'
+                '<a class="nx-f-dir" href="https://vpsgrade.com/specs-and-prices/?ref=badge" target="_blank"'
+                ' rel="noopener" title="Listed on VPSGrade" style="align-self:center;display:flex">'
+                '<img src="' + BADGE + '" width="120" height="40" alt="Listed on VPSGrade" loading="lazy"></a>'
+                '<a class="nx-f-dir" href="https://www.vpshostingradar.com" target="_blank" rel="noopener">'
+                'VPSHostingRadar</a></div>')
+          ar = en.replace('Find us on', 'تلاقينا على')
+
+          pages = 0
+          for path in glob.glob('**/*.html', recursive=True):
+              s = open(path, encoding='utf-8').read()
+              if '<div class="nx-f-base">' not in s:
+                  continue
+              pages += 1
+              want = ar if re.search(r'<html[^>]+lang="ar"', s) else en
+              got = ROW.search(s)
+              assert got, path
+              assert got.group(0) == want, (path, got.group(0)[:400])
+
+          assert pages == 154, pages
+
+          for path in glob.glob('**/*.html', recursive=True):
+              s = open(path, encoding='utf-8').read()
+              row = ROW.search(s)
+              if not row:
+                  continue
+              assert 'nofollow' not in row.group(0), path
+              assert 'whtop' not in row.group(0).lower(), path
+              assert 'www.vpschart.com' not in row.group(0), path
+          print('%d pages carry the three-link footer row, do-follow, no WHTop, no dead host' % pages)
+          PY
+
+      - name: Nothing else moved
+        run: |
+          set -e
+          python3 - <<'PY'
+          import subprocess
+          # the payload zip of this run and the two px121 leftovers are expected to disappear
+          allowed = {'sync/footer_directories.py', 'px122.zip', 'px121.zip', '.github/workflows/px121.yml'}
+          bad = []
+          for line in subprocess.run(['git', 'status', '--porcelain', '-uall'],
+                                     capture_output=True, text=True, check=True).stdout.splitlines():
+              path = line[3:].strip()
+              if path.endswith('.html') or path in allowed:
+                  continue
+              bad.append(line)
+          assert not bad, bad
+          print('only the pages, the generator and the px121 leftovers changed')
+          PY
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py --check
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px122.yml
+          git rm -q --ignore-unmatch .github/workflows/px121.yml
+          git rm -q --ignore-unmatch px121.zip
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "The footer points at the three directories that list us"
+          git push
