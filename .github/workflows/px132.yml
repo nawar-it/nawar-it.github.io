@@ -1,0 +1,109 @@
+name: px132
+
+# Same change as px131, which failed on one assertion of its own: it looked for the Arabic band
+# text without the leading و that the page actually carries. Nothing was committed, so this run
+# also removes px131.zip and px131.yml.
+#
+# The site dates the company to 2010 in four places on the home page. It was founded in 2023,
+# and that is the figure the directory lanes have submitted tonight, so the site and the listings
+# contradicted each other on the most visible line of the site.
+#
+# Two different claims were tangled in it, and only the company's age is settled:
+#
+# - The company's age is settled at 2023, so anything dating it to 2010 goes: the hero badge
+#   "Your Trusted IT Partner Since 2010" and "Since 2010" in the hero sentence.
+# - His personal years in IT are not settled, so no number goes back in its place. "Over 15 Years
+#   of IT Excellence" on the platform band and "15+ years of hands-on IT experience" in the why
+#   block are replaced with things the page itself can support: fixed scope and listed prices,
+#   and one engineer who answers, quotes and does the work.
+#
+# The Arabic page carried the same four claims and gets the same four replacements. The visual
+# treatment is untouched: same badge, same band, same tile, new words only.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px132.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack
+        run: |
+          set -e
+          test -f px132.zip || { echo "px132.zip is not in the repo"; exit 1; }
+          unzip -o -q px132.zip -d .
+          rm -f px132.zip
+
+      - name: Nothing dates the company or counts his years
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob
+
+          gone = ['Since 2010', 'Over 15 Years', '15+ years', 'of IT Excellence',
+                  'منذ ٢٠١٠', '١٥ عاماً', 'التميّز التقني', '٢٤/٧']
+          for path in glob.glob('**/*.html', recursive=True):
+              s = open(path, encoding='utf-8').read()
+              for phrase in gone:
+                  assert phrase not in s, (path, phrase)
+
+          en = open('index.html', encoding='utf-8').read()
+          ar = open('ar/index.html', encoding='utf-8').read()
+          for phrase in ['Servers, security and support',
+                         'Clear prices before you commit. 7 days a week.',
+                         '<span>Fixed scope<br>listed prices</span>',
+                         '<strong>One engineer</strong><span>answers, quotes and does the work</span>']:
+              assert phrase in en, phrase
+          for phrase in ['سيرفرات وأمان ودعم',
+                         'أسعار واضحة قبل الالتزام. ٧ أيام في الأسبوع.',
+                         '<span>نطاق ثابت<br>وأسعار معلنة</span>',
+                         '<strong>مهندس واحد</strong>']:
+              assert phrase in ar, phrase
+          print('no company age and no experience count left on any page')
+          PY
+
+      - name: Nothing else moved
+        run: |
+          set -e
+          python3 - <<'PY'
+          import subprocess
+          allowed = {'index.html', 'ar/index.html', 'px132.zip'}
+          bad = []
+          for line in subprocess.run(['git', 'status', '--porcelain', '-uall'],
+                                     capture_output=True, text=True, check=True).stdout.splitlines():
+              path = line[3:].strip()
+              if path in allowed:
+                  continue
+              bad.append(line)
+          assert not bad, bad
+          print('only the two home pages changed')
+          PY
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py --check
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px132.yml
+          git rm -q --ignore-unmatch .github/workflows/px131.yml
+          git rm -q --ignore-unmatch px131.zip
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "The home page stops dating the company to 2010"
+          git push
