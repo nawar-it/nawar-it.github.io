@@ -10,7 +10,7 @@ BADGE = ('https://vpsgrade.com/wp-content/mu-plugins/vpsgrade-core/assets/badge/
          'listed-on-vpsgrade-dark-sm.svg')
 
 DIRS = [
-    ('VPSChart', 'https://vpschart.com', None),
+    ('Listed on VPSchart', 'https://vpschart.com/', None),
     ('VPSGrade', 'https://vpsgrade.com/specs-and-prices/?ref=badge', BADGE),
 ]
 
