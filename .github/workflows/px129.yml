@@ -1,0 +1,103 @@
+name: px129
+
+# Two claims on the site that nothing behind them supports.
+#
+# 1. The home page labelled its row of platform marks "Trusted by Businesses Worldwide". He has
+#    no paying customers yet, and the line sat over Microsoft, Linux, Proxmox, VMware, AWS and
+#    Fortinet logos, which is a claim about customers where the marks are only about platforms.
+#    It now says "Platforms we work with", in both languages.
+# 2. The about page said support is "delivered across the USA, the UK, the Gulf, Saudi Arabia and
+#    Egypt" and that the business "works with customers in" those places. That reads as an
+#    existing client base in four countries. Both sentences now use the reach wording: services
+#    to clients in Egypt, and remotely to the Gulf, UK and US markets. The same two sentences in
+#    Arabic were changed to match.
+#
+# The FAQ answer listing the countries he works with, and areaServed in the schema, are left as
+# they are: those describe where he can serve, not who he has served.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px129.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack
+        run: |
+          set -e
+          test -f px129.zip || { echo "px129.zip is not in the repo"; exit 1; }
+          unzip -o -q px129.zip -d .
+          rm -f px129.zip
+
+      - name: The customer claim is gone and the reach wording is in
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob
+
+          pages = {p: open(p, encoding='utf-8').read() for p in glob.glob('**/*.html', recursive=True)}
+
+          # 1. no page claims a worldwide customer base
+          for path, s in pages.items():
+              assert 'Trusted by Businesses Worldwide' not in s, path
+              assert 'موثوق به من الشركات حول العالم' not in s, path
+          assert 'Platforms we work with' in pages['index.html']
+          assert 'منصات نعمل بها' in pages['ar/index.html']
+
+          # 2. the about pages describe reach, not a client base
+          en = pages['about/index.html']
+          ar = pages['ar/about/index.html']
+          assert 'provides services to clients in Egypt, and remotely to the Gulf, the UK and the US markets' in en
+          assert 'Support is provided in Egypt and remotely to the Gulf, the UK and the US, seven days a week' in en
+          for gone in ['works with customers in', 'delivered across the USA']:
+              assert gone not in en, gone
+          assert 'والخدمة تُقدَّم لعملاء في مصر، وعن بُعد لأسواق الخليج وبريطانيا والولايات المتحدة' in ar
+          assert 'الدعم يُقدَّم في مصر وعن بُعد لأسواق الخليج وبريطانيا والولايات المتحدة' in ar
+          for gone in ['والعمل مع عملاء', 'لعملاء في الولايات المتحدة وبريطانيا']:
+              assert gone not in ar, gone
+          print('no customer claim left; both about pages use the reach wording')
+          PY
+
+      - name: Nothing else moved
+        run: |
+          set -e
+          python3 - <<'PY'
+          import subprocess
+          allowed = {'index.html', 'ar/index.html', 'about/index.html', 'ar/about/index.html', 'px129.zip'}
+          bad = []
+          for line in subprocess.run(['git', 'status', '--porcelain', '-uall'],
+                                     capture_output=True, text=True, check=True).stdout.splitlines():
+              path = line[3:].strip()
+              if path in allowed:
+                  continue
+              bad.append(line)
+          assert not bad, bad
+          print('only the four pages changed')
+          PY
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py --check
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px129.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Two claims that nothing behind them supports"
+          git push
