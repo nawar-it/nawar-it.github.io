@@ -1,0 +1,147 @@
+name: px138b
+
+# Egyptian pounds become the price a visitor reads, with the dollar beside it.
+#
+# XPay's merchant review asks for prices in EGP and flagged the site in its onboarding flow. The
+# stored price is unchanged: data-usd and data/prices.json still hold the dollar figure, and the
+# charge is still settled in dollars. What changes is what is printed. Every price element now
+# shows the pound figure first, worked out from the stored Central Bank of Egypt rate, and
+# "≈ $N" beside it, so the pound price is there without running a script. The footer and the rate
+# notes say so in both languages.
+#
+# The gate learned the same rule: check_local_prices now validates the pound base against the
+# stored rate instead of expecting a hidden EGP figure inside each price container, and
+# local_prices no longer writes one there.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px138.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack
+        run: |
+          set -e
+          test -f px138.zip || { echo "px138.zip is not in the repo"; exit 1; }
+          unzip -o -q px138.zip -d .
+          rm -f px138.zip
+
+      - name: Every price prints pounds first, with the dollar beside it
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob, re
+          from decimal import Decimal, ROUND_CEILING
+          import json
+
+          RATES = json.load(open('data/rates.json', encoding='utf-8'))
+          AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+
+          def expect(usd):
+              v = Decimal(str(usd)) * Decimal(str(RATES['EGP']['per_usd']))
+              step = Decimal('1') if v < 100 else Decimal('10') if v < 1000 else Decimal('100') if v < 10000 else Decimal('1000')
+              return '{:,}'.format(int((v / step).to_integral_value(rounding=ROUND_CEILING) * step))
+
+          priced = 0
+          for path in glob.glob('**/*.html', recursive=True):
+              s = open(path, encoding='utf-8').read()
+              for m in re.finditer(r'data-usd="([0-9.]+)"[^>]*>\s*([^<]{0,30})', s):
+                  text = m.group(2).strip()
+                  if not text:
+                      continue
+                  priced += 1
+                  digits = re.sub(r'[^0-9]', '', text.translate(AR).replace(',', '').replace('\u066c', ''))
+                  want = expect(m.group(1)).replace(',', '')
+                  assert want in digits, (path, m.group(1), text, expect(m.group(1)))
+                  tail = s[m.end():m.end() + 200]
+                  assert 'site-price-usd' in tail, (path, 'no dollar figure beside the pound price')
+          assert priced == 908, priced
+          print('%d prices print the pound figure first, each with the dollar beside it' % priced)
+          PY
+
+      - name: No page still says the prices are in dollars
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob
+          BAD = ['Prices are set in US dollars', 'Prices in USD', 'in US dollars',
+                 'بالدولار الأمريكي']
+          hits = []
+          for path in glob.glob('**/*.html', recursive=True):
+              s = open(path, encoding='utf-8').read()
+              for b in BAD:
+                  if b in s:
+                      hits.append((path, b))
+          assert not hits, hits[:5]
+          print('no page calls the prices dollars-only')
+          PY
+
+      - name: The footer and the rate notes say pounds, and state the rate and its day
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob, json, re
+          RATES = json.load(open('data/rates.json', encoding='utf-8'))
+          AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+          en = ar = 0
+          for path in glob.glob('**/*.html', recursive=True):
+              s = open(path, encoding='utf-8').read()
+              if 'site-fineprint' in s or 'nx-f-base' in s:
+                  if 'Prices in EGP' in s:
+                      en += 1
+                  if 'الأسعار بالجنيه المصري' in s:
+                      ar += 1
+              for m in re.finditer(r'<p class="site-rate-note" data-cur="([A-Z]{3})" hidden>(.*?)</p>', s, re.S):
+                  code, body = m.group(1), m.group(2)
+                  plain = body.translate(AR)
+                  assert str(RATES[code]['per_usd']) in plain, (path, code, 'rate missing')
+                  assert RATES[code]['as_of'][-2:] in plain or RATES[code]['as_of'] in plain, (path, code, 'date missing')
+          assert en > 100, en
+          assert ar > 30, ar
+          print('%d English pages and %d Arabic pages name the pound in the footer; every note states its rate and day' % (en, ar))
+          PY
+
+      - name: Nothing else moved
+        run: |
+          set -e
+          python3 - <<'PY'
+          import subprocess
+          allowed = {'sync/egp_base.py', 'sync/local_prices.py', 'sync/check_local_prices.py', 'px138.zip'}
+          bad = []
+          for line in subprocess.run(['git', 'status', '--porcelain', '-uall'],
+                                     capture_output=True, text=True, check=True).stdout.splitlines():
+              path = line[3:].strip().strip('"')
+              if path.endswith('.html') or path in allowed:
+                  continue
+              bad.append(line)
+          assert not bad, bad
+          print('only the pages and the three sync scripts')
+          PY
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py --check
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px138.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Prices read in Egyptian pounds, with the dollar beside them"
+          git push
