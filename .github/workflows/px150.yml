@@ -1,0 +1,135 @@
+name: px150
+
+# px150: same drop as px149, whose own guard was too broad. It failed because "EGP 11,000" is also the
+# price of NV 18 (a hosting plan at $188 that rounds up to 11,000), so looking for that string found the
+# vps pages and stopped. The guard now looks for what actually changed: the old $200 figure itself.
+#
+# The owner raised the starting price of the support packages to 15,000 EGP.
+#
+# The monthly support and managed-server-care plans started at $200, which prints as EGP 11,000. They now
+# start at $278, which prints as EGP 15,000 at the stored rate (53.9283 to the dollar, rounded up on the
+# site's own steps). The higher tiers are untouched: $350, $500 and $600 still print 19,000, 27,000 and 33,000.
+#
+# Three plan codes moved in data/prices.json: managed-it-support-essential, infrastructure-management and
+# managed-infrastructure-starter. Every place that prints the entry price moved with them: the three managed
+# pages, the home page offer cards, the plans floor, the contact and partnership service dropdowns, the vps
+# note, the structured data, and the page titles that advertised "$200 a month".
+#
+# sync/egp_base.py learned one thing: it used to convert a dollar figure into a pound figure once, so a later
+# price change left the old pound text behind. It now rewrites a pound figure that is already on the page
+# from the data-usd beside it, which is what lets this drop move the number without hand-editing 38 places.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px150.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack
+        run: |
+          set -e
+          test -f px149.zip || { echo "px149.zip is not in the repo"; exit 1; }
+          unzip -o -q px149.zip -d .
+          rm -f px149.zip
+
+      - name: The support entry price is 15,000 EGP and the higher tiers are untouched
+        run: |
+          set -e
+          python3 - <<'PY'
+          import json
+          d = json.load(open('data/prices.json', encoding='utf-8'))['services']
+          assert d['managed-it-support-essential']['price'] == 278, d['managed-it-support-essential']
+          assert d['infrastructure-management']['price'] == 278, d['infrastructure-management']
+          assert d['managed-infrastructure-starter']['price'] == 278, d['managed-infrastructure-starter']
+          assert d['managed-it-support-business']['price'] == 500
+          assert d['managed-infrastructure-business']['price'] == 350
+          assert d['managed-infrastructure-professional']['price'] == 600
+          print('entry tier 278, upper tiers unchanged')
+          PY
+
+      - name: Every page prints the new starting price
+        run: |
+          set -e
+          python3 - <<'PY'
+          import re
+          checks = {
+              'managed-it-support/index.html': ('EGP 15,000', '≈ $278'),
+              'managed/index.html': ('EGP 15,000', '≈ $278'),
+              'ar/managed-it-support/index.html': ('١٥,٠٠٠ ج.م', '≈ $278'),
+              'ar/managed/index.html': ('١٥,٠٠٠ ج.م', '≈ $278'),
+              'managed-infrastructure/index.html': ('EGP 15,000', '≈ $278'),
+              'index.html': ('EGP 15,000', '≈ $278'),
+          }
+          for path, (egp, usd) in checks.items():
+              s = open(path, encoding='utf-8').read()
+              assert egp in s, (path, 'no ' + egp)
+              assert usd in s, (path, 'no ' + usd)
+          import glob
+          stale = []
+          for path in glob.glob('**/*.html', recursive=True):
+              s = open(path, encoding='utf-8').read()
+              if 'data-usd="200"' in s or '≈ $200' in s or 'usd=200' in s:
+                  stale.append(path)
+          assert not stale, stale
+          print('the $200 entry price is gone from the whole site')
+          PY
+
+      - name: Running the generators changes no page
+        run: |
+          set -e
+          find . -name '*.html' -not -path './.git/*' | sort | xargs sha256sum > /tmp/before.txt
+          python3 sync/local_prices.py
+          python3 sync/egp_base.py
+          find . -name '*.html' -not -path './.git/*' | sort | xargs sha256sum > /tmp/after.txt
+          diff -q /tmp/before.txt /tmp/after.txt > /dev/null || { echo "the generators rewrote a page"; diff /tmp/before.txt /tmp/after.txt | head; exit 1; }
+          echo "generators idempotent"
+
+      - name: Nothing else moved
+        run: |
+          set -e
+          python3 - <<'PY'
+          import subprocess
+          allowed = {'data/prices.json', 'sync/egp_base.py', 'px149.zip', '.github/workflows/px149.yml', '.github/workflows/px150.yml',
+                     'index.html', 'plans/index.html', 'vps/index.html', 'contact/index.html',
+                     'technology-partnerships/index.html', 'managed/index.html', 'managed-it-support/index.html',
+                     'managed-infrastructure/index.html', 'ar/index.html', 'ar/plans/index.html', 'ar/vps/index.html',
+                     'ar/contact/index.html', 'ar/technology-partnerships/index.html', 'ar/managed/index.html',
+                     'ar/managed-it-support/index.html', 'ar/managed-infrastructure/index.html'}
+          bad = []
+          for line in subprocess.run(['git', 'status', '--porcelain', '-uall'],
+                                     capture_output=True, text=True, check=True).stdout.splitlines():
+              path = line[3:].strip().strip('"')
+              if path in allowed:
+                  continue
+              bad.append(line)
+          assert not bad, bad
+          print('the support pages, their price, and the generator')
+          PY
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py --check
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px149.yml .github/workflows/px150.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Support and managed plans start at EGP 15,000"
+          git push
