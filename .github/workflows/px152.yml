@@ -1,0 +1,94 @@
+name: px152
+
+# The 512px logo is the file a directory scrapes (it is the organization logo in the site's structured
+# data), and it was still too wide for a circular crop: the mark filled 387 of the 512 pixels, so its
+# corners sat at 93% of the circle's radius and any thumbnail that crops tighter than the full canvas
+# shaved the left bar of the N. TechBehemoths rejected the listing three times on exactly that.
+#
+# The mark is unchanged. It is now scaled to sit inside a circle of 80% of the canvas and centred, so
+# its half-diagonal is 204.8 of a 256 radius: margins 89 left and right, 137 top and 138 bottom, on the
+# same white background. The guard below proves all of that from the committed pixels.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px152.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack
+        run: |
+          set -e
+          test -f px152.zip || { echo "px152.zip is not in the repo"; exit 1; }
+          unzip -o -q px152.zip -d .
+          rm -f px152.zip
+
+      - name: The logo is square, centred, and safe inside a circular crop
+        run: |
+          set -e
+          pip install --quiet pillow numpy
+          python3 - <<'PY'
+          import math
+          import numpy as np
+          from PIL import Image
+
+          im = Image.open('assets/logo-512.png').convert('RGB')
+          assert im.size == (512, 512), im.size
+          a = np.array(im)
+          corner = a[0, 0].astype(int)
+          assert tuple(corner) == (255, 255, 255), 'background is no longer white'
+          mask = np.abs(a.astype(int) - corner).sum(axis=2) > 30
+          ys, xs = np.where(mask)
+          left, right = xs.min(), 511 - xs.max()
+          top, bottom = ys.min(), 511 - ys.max()
+          w, h = xs.max() - xs.min() + 1, ys.max() - ys.min() + 1
+          half_diag = math.hypot(w, h) / 2
+          assert abs(left - right) <= 2, ('not centred horizontally', left, right)
+          assert abs(top - bottom) <= 2, ('not centred vertically', top, bottom)
+          assert half_diag <= 0.80 * 256, ('the mark does not fit an 80% circle', half_diag)
+          assert left >= 60 and top >= 100, ('padding shrank', left, top)
+          print('512x512, white, margins L%d R%d T%d B%d, half-diagonal %.1f of 256'
+                % (left, right, top, bottom, half_diag))
+          PY
+
+      - name: The structured data still points at it
+        run: |
+          set -e
+          grep -q 'https://nawar-it.github.io/assets/logo-512.png' index.html
+          grep -q '"width":512,"height":512' index.html
+          echo 'JSON-LD still names the same file at 512x512'
+
+      - name: Nothing else moved
+        run: |
+          set -e
+          python3 - <<'PY'
+          import subprocess
+          allowed = {'assets/logo-512.png', 'px152.zip', '.github/workflows/px152.yml'}
+          bad = []
+          for line in subprocess.run(['git', 'status', '--porcelain', '-uall'],
+                                     capture_output=True, text=True, check=True).stdout.splitlines():
+              path = line[3:].strip().strip('"')
+              if path in allowed:
+                  continue
+              bad.append(line)
+          assert not bad, bad
+          print('the logo file alone')
+          PY
+
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px152.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "The 512px logo is padded for a circular crop"
+          git push
