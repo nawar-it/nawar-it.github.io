@@ -51,11 +51,7 @@
   },
   "ND 5": {
    "available": true,
-   "price": 87,
-   "name": "Server Intel Atom D525",
-   "cores": 2,
-   "ram": "8GB DDR3",
-   "disk": "64GB SSD+1TB HD"
+   "price": 87
   },
   "ND 6": {
    "available": true,
