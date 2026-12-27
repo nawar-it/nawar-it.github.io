@@ -226,7 +226,7 @@
  "services": {
   "managed-infrastructure-starter": {
    "name": "Starter",
-   "price": 200
+   "price": 278
   },
   "managed-infrastructure-business": {
    "name": "Business",
@@ -238,7 +238,7 @@
   },
   "managed-it-support-essential": {
    "name": "Essential",
-   "price": 200
+   "price": 278
   },
   "managed-it-support-business": {
    "name": "Business",
@@ -246,7 +246,7 @@
   },
   "infrastructure-management": {
    "name": "Infrastructure Management",
-   "price": 200
+   "price": 278
   }
  },
  "fixed_services": {

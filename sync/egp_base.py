@@ -57,6 +57,17 @@ def convert_prices(html, arabic):
     return PRICE_TEXT.sub(sub, html)
 
 
+# a pound figure already printed after a data-usd attribute, so a price change rewrites it in place
+BASE_TEXT = re.compile(r'(data-usd="([0-9.]+)"[^>]*>\s*)(EGP\s[\d,]+|[\d\u0660-\u0669][\d\u0660-\u0669,]*\s*ج\.م)')
+
+
+def rebuild_base(html, arabic):
+    """Rewrite a pound figure that is already on the page from the dollar price beside it."""
+    def sub(m):
+        return m.group(1) + base(m.group(2), arabic)
+    return BASE_TEXT.sub(sub, html)
+
+
 AR_CUR_NAME = {'EGP': 'الجنيه المصري', 'SAR': 'الريال السعودي', 'AED': 'الدرهم الإماراتي',
                'QAR': 'الريال القطري', 'KWD': 'الدينار الكويتي', 'EUR': 'اليورو', 'GBP': 'الجنيه الإسترليني'}
 
@@ -90,6 +101,7 @@ def main():
             html = open(path, encoding='utf-8').read()
             arabic = '/ar/' in path.replace(os.sep, '/') or 'dir="rtl"' in html
             new = convert_prices(html, arabic)
+            new = rebuild_base(new, arabic)
             new = HIDDEN_EGP.sub('', new)
             new = re.sub(r'<p class="site-rate-note" data-cur="([A-Z]{3})" hidden>.*?</p>',
                          lambda m: '<p class="site-rate-note" data-cur="%s" hidden>%s</p>' % (m.group(1), note(m.group(1), arabic)),
