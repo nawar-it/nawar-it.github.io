@@ -75,6 +75,7 @@ jobs:
           python3 sync/check_plan_coverage.py
           python3 sync/check_sitemap.py
           python3 sync/check_page_shell.py
+          python3 sync/check_links.py
 
       - name: Commit
         run: |
