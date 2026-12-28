@@ -71,6 +71,7 @@ jobs:
           python3 sync/service_prices.py --check
           python3 sync/check_local_prices.py
           python3 sync/check_plan_prices.py
+          python3 sync/check_price_prose.py
 
       - name: Commit
         run: |
