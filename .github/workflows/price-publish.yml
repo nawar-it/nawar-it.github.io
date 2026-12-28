@@ -73,6 +73,7 @@ jobs:
           python3 sync/check_plan_prices.py
           python3 sync/check_price_prose.py
           python3 sync/check_plan_coverage.py
+          python3 sync/check_sitemap.py
 
       - name: Commit
         run: |
