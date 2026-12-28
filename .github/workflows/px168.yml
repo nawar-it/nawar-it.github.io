@@ -1,0 +1,118 @@
+name: px168
+
+# Batch 1 of the bulk article run: eight pages built by sync/build_bulk_articles.py from the writers'
+# markdown. The driver now also checks service_href against the repository: six of these files pointed
+# at pages that do not exist (/remote-it-support/, /business-email-and-migration/, and four more), so
+# those fall back to the managed support page and the substitution is reported rather than published
+# as a broken link.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px168.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack
+        run: |
+          set -e
+          test -f px168.zip || { echo "px168.zip is not in the repo"; exit 1; }
+          unzip -o -q px168.zip -d .
+          rm -f px168.zip
+
+      - name: Eight pages, each a real page
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob, re
+          pages = sorted(glob.glob('insights/usa-c-*/index.html'))
+          assert len(pages) == 8, len(pages)
+          for path in pages:
+              s = open(path, encoding='utf-8').read()
+              assert 'id="site-main"' in s, path
+              assert '312ac2418e134b9b90220a7d502c6da2' in s, path
+              assert '<h1' in s, path
+              words = len(re.findall(r'\w+', re.sub(r'<[^>]+>', ' ', s)))
+              assert words > 600, (path, words)
+          print('%d pages built, all with beacon, site-main and 600+ words' % len(pages))
+          PY
+
+      - name: Sitemap, feed and index carry all eight
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob, os
+          sm = open('sitemap.xml', encoding='utf-8').read()
+          feed = open('feed.xml', encoding='utf-8').read()
+          idx = open('insights/index.html', encoding='utf-8').read()
+          for path in sorted(glob.glob('insights/usa-c-*/index.html')):
+              slug = path.split('/')[1]
+              assert '<loc>https://nawar-it.github.io/insights/%s/</loc>' % slug in sm, slug
+              assert slug in feed, slug
+              assert slug in idx, slug
+          print('sitemap, feed and index carry all eight')
+          PY
+
+      - name: No page links to a service page that does not exist
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob, re
+          for path in sorted(glob.glob('insights/usa-c-*/index.html')):
+              s = open(path, encoding='utf-8').read()
+              for href in re.findall(r'href="(/(?:[a-z0-9-]+/)+)"', s):
+                  assert href.startswith(('/insights/', '/ar/')), (path, href)
+          print('article calls to action point only at real pages')
+          PY
+
+      - name: Nothing else moved
+        run: |
+          set -e
+          python3 - <<'PY'
+          import subprocess
+          allowed_prefixes = ('insights/usa-c-', 'sync/articles/en-usa-c-')
+          allowed = {'px168.zip', '.github/workflows/px168.yml', 'insights/index.html',
+                     'feed.xml', 'sitemap.xml', 'sync/build_bulk_articles.py'}
+          bad = []
+          for line in subprocess.run(['git', 'status', '--porcelain', '-uall'],
+                                     capture_output=True, text=True, check=True).stdout.splitlines():
+              path = line[3:].strip().strip('"')
+              if path in allowed or path.startswith(allowed_prefixes):
+                  continue
+              bad.append(line)
+          assert not bad, bad
+          print('eight pages, their sources, and the index')
+          PY
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+          python3 sync/check_plan_prices.py
+          python3 sync/check_price_prose.py
+          python3 sync/check_plan_coverage.py
+          python3 sync/check_sitemap.py
+          python3 sync/check_page_shell.py
+          python3 sync/check_links.py
+
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px168.yml
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "Articles batch 1: eight pages from the writers"
+          git push
