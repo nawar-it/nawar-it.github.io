@@ -1,0 +1,131 @@
+name: px155
+
+# The Arabic side of the managed pages still advertised "from $200" long after the plans moved to
+# $278 (EGP 15,000) on 27 Dec. The English pages were already converted; the Arabic metadata and FAQ
+# answers were not, because nothing generates them and no gate reads prose.
+#
+#   ar/managed/index.html          <title>, og:title, twitter:title said "من 200$"; the FAQ structured data
+#                                  said "بسعر 200 و350 و600" and "بسعر 200 و500"; the visible FAQ said "بسعر ٢٠٠ و"
+#   ar/managed-infrastructure/     description, og:description, twitter:description said "من 200 دولار شهرياً"
+#   ar/managed-it-support/         same three, same sentence
+#
+# All of them now read EGP 15,000 the way the rest of the catalogue does (١٥,٠٠٠ ج.م), and the two dollar
+# FAQ answers now say 278. No price in data/prices.json changes: this is copy, not a repricing.
+#
+# It also adds sync/check_price_prose.py: every dollar figure written as words on a selling page must be a
+# price that exists in data/prices.json. That is the check whose absence let this drift last three weeks.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/px155.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack
+        run: |
+          set -e
+          test -f px154.zip || { echo "px154.zip is not in the repo"; exit 1; }
+          unzip -o -q px154.zip -d .
+          rm -f px154.zip
+
+      - name: No selling page writes a dollar price that is not in the data file
+        run: python3 sync/check_price_prose.py
+
+      - name: The Arabic managed pages quote the price the catalogue charges
+        run: |
+          set -e
+          python3 - <<'PY'
+          import re
+          pages = ['ar/managed/index.html', 'ar/managed-infrastructure/index.html', 'ar/managed-it-support/index.html']
+          for path in pages:
+              s = open(path, encoding='utf-8').read()
+              assert 'من 200$' not in s, (path, 'title still says from $200')
+              assert '200 دولار' not in s, (path, 'meta still says 200 dollars')
+              assert 'بسعر 200' not in s, (path, 'faq still says 200')
+              assert 'بسعر ٢٠٠' not in s, (path, 'visible faq still says ٢٠٠')
+          s = open('ar/managed/index.html', encoding='utf-8').read()
+          title = re.search(r'<title>(.*?)</title>', s, re.S).group(1)
+          assert '١٥,٠٠٠ ج.م' in title, title
+          for prop in ('og:title', 'twitter:title'):
+              m = re.search(r'(?:property|name)="%s" content="([^"]*)"' % prop, s)
+              assert m and '١٥,٠٠٠ ج.م' in m.group(1), (prop, m and m.group(1))
+          # the two plan sub-pages carry the price in their descriptions; they must say EGP 15,000
+          for path in ('ar/managed-infrastructure/index.html', 'ar/managed-it-support/index.html'):
+              t = open(path, encoding='utf-8').read()
+              hits = [m.group(1) for m in re.finditer(r'content="([^"]*من [^"]*)"', t)]
+              assert hits, path
+              for h in hits:
+                  assert '١٥,٠٠٠ ج.م' in h, (path, h)
+          print('Arabic managed title, social title and plan descriptions quote EGP 15,000')
+          PY
+
+      - name: The English side is untouched and still right
+        run: |
+          set -e
+          python3 - <<'PY'
+          import re
+          s = open('managed/index.html', encoding='utf-8').read()
+          title = re.search(r'<title>(.*?)</title>', s, re.S).group(1)
+          assert 'EGP 15,000 a month' in title, title
+          assert '$200' not in s, 'the English managed page still quotes $200'
+          assert 'at $278, $350 and $600' in s, 'the English FAQ no longer quotes the catalogue prices'
+          print('English managed page still quotes EGP 15,000 and the 278/350/600 tiers')
+          PY
+
+      - name: Running the generators changes no page
+        run: |
+          set -e
+          find . -name '*.html' -not -path './.git/*' | sort | xargs sha256sum > /tmp/before.txt
+          python3 sync/local_prices.py
+          python3 sync/egp_base.py
+          find . -name '*.html' -not -path './.git/*' | sort | xargs sha256sum > /tmp/after.txt
+          diff -q /tmp/before.txt /tmp/after.txt > /dev/null || { echo "the generators rewrote a page"; exit 1; }
+          echo "generators idempotent"
+
+      - name: Nothing else moved
+        run: |
+          set -e
+          python3 - <<'PY'
+          import subprocess
+          allowed = {'px154.zip', '.github/workflows/px154.yml', '.github/workflows/px155.yml',
+                     'ar/managed/index.html', 'ar/managed-infrastructure/index.html',
+                     'ar/managed-it-support/index.html', 'sync/check_price_prose.py'}
+          bad = []
+          for line in subprocess.run(['git', 'status', '--porcelain', '-uall'],
+                                     capture_output=True, text=True, check=True).stdout.splitlines():
+              path = line[3:].strip().strip('"')
+              if path not in allowed:
+                  bad.append(line)
+          assert not bad, bad
+          print('three Arabic pages and one new check')
+          PY
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_public_surface.py
+          python3 sync/check_all_prices.py --check
+          python3 sync/sync_prices.py --check
+          python3 sync/service_prices.py --check
+          python3 sync/check_local_prices.py
+          python3 sync/check_plan_prices.py
+          python3 sync/check_price_prose.py
+
+      - name: Commit
+        run: |
+          set -e
+          git rm -q --ignore-unmatch .github/workflows/px154.yml .github/workflows/px155.yml px154.zip
+          git config user.name "nawar-it"
+          git config user.email "nwarict@gmail.com"
+          git add -A
+          git commit -m "The Arabic managed pages quote the price the catalogue charges"
+          git push
