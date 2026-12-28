@@ -10,6 +10,12 @@ so a price changes in one place and nowhere else.
 Rules applied here: a price never jumps more than 30% in one run (the move is held
 and reported), and a plan that stops arriving goes unavailable instead of vanishing.
 
+Sections other than `plans` are not carried forward: at every run the worker reads the site's own
+`data/prices.json` from the repo (`CATALOGUE_URL` in index.js) and publishes those sections as they
+are there. The site and this file therefore cannot disagree about a service price. If the fetch
+fails, the last publication is kept and `/run` reports `catalogue: false` rather than emptying a
+section.
+
 Everything the worker needs lives in the `PRICE_STATE` KV namespace:
 
 | key | contents |

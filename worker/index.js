@@ -15,11 +15,32 @@
  *
  * KV keys:
  *   inbox   { read_at, rows: [{ code, price, name?, cores?, ram?, disk?, available? }] }
+ *   (the services, hosting, fixed_services and domains sections are read from the site's own
+ *    data/prices.json at every run, never copied forward from the last publication)
  *   state   { public: <last published file>, generated_at }
  *   prices  the published file, exactly what /prices.json serves
  */
 
 const MAX_MOVE = 0.30; // a bigger jump in one step is held until the next run
+
+// The catalogue the site is built from. Every section except `plans` comes from here, so a
+// price the owner changes in the repo cannot sit stale in this worker's published file: the
+// worker used to copy its previous publication forward, and a managed plan stayed at an old
+// price long after the site had moved (EGP 15,000 on the site, $200 in this file).
+const CATALOGUE_URL =
+  'https://raw.githubusercontent.com/nawar-it/nawar-it.github.io/main/data/prices.json';
+
+async function readCatalogue() {
+  try {
+    const res = await fetch(CATALOGUE_URL, { headers: { 'cache-control': 'no-cache' } });
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data || typeof data !== 'object') return null;
+    return data;
+  } catch (err) {
+    return null;
+  }
+}
 
 const SECTIONS = ['plans', 'hosting', 'services', 'fixed_services', 'domains'];
 
@@ -34,12 +55,29 @@ const json = (body, status = 200) =>
 
 const emptyFile = () => ({ plans: {}, hosting: {}, services: {}, fixed_services: {}, domains: {} });
 
-function buildPublic(state, inbox) {
+function buildPublic(state, inbox, catalogue) {
   const previous = (state && state.public) || emptyFile();
   const out = emptyFile();
-  for (const name of SECTIONS) if (name !== 'plans') out[name] = previous[name] || {};
 
   const moves = [];
+  for (const name of SECTIONS) {
+    if (name === 'plans') continue;
+    const before = previous[name] || {};
+    const fromRepo = catalogue && catalogue[name] && typeof catalogue[name] === 'object' ? catalogue[name] : null;
+    if (!fromRepo) {
+      // no catalogue this run: keep what was published rather than emptying a section
+      out[name] = before;
+      continue;
+    }
+    out[name] = fromRepo;
+    for (const [code, rec] of Object.entries(fromRepo)) {
+      const was = before[code];
+      const now = rec && rec.price != null ? Number(rec.price) : null;
+      const old = was && was.price != null ? Number(was.price) : null;
+      if (old !== now) moves.push({ section: name, code, was: old, now });
+    }
+  }
+
   const rows = (inbox && inbox.rows) || [];
 
   for (const row of rows) {
@@ -94,7 +132,8 @@ async function runSync(env) {
   if (!inboxRaw) return { ok: false, why: 'no inbox in KV' };
   const inbox = JSON.parse(inboxRaw);
   const state = stateRaw ? JSON.parse(stateRaw) : {};
-  const built = buildPublic(state, inbox);
+  const catalogue = await readCatalogue();
+  const built = buildPublic(state, inbox, catalogue);
   const generated_at = new Date().toISOString();
   await env.PRICE_STATE.put('state', JSON.stringify({ public: built.public, generated_at }));
   await env.PRICE_STATE.put('prices', JSON.stringify(built.public, null, 1));
@@ -102,6 +141,7 @@ async function runSync(env) {
     ok: true,
     generated_at,
     read_at: inbox.read_at || null,
+    catalogue: Boolean(catalogue),
     plans: Object.keys(built.public.plans).length,
     moves: built.moves,
   };
