@@ -74,6 +74,7 @@ jobs:
           python3 sync/check_price_prose.py
           python3 sync/check_plan_coverage.py
           python3 sync/check_sitemap.py
+          python3 sync/check_page_shell.py
 
       - name: Commit
         run: |
