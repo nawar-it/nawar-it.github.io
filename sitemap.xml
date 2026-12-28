@@ -1222,4 +1222,12 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/five-questions/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/five-questions/"/>
   </url>
+  <url>
+    <loc>https://nawar-it.github.io/insights/monitoring-that-works/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nawar-it.github.io/insights/monitoring-that-works/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/monitoring-that-works/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/monitoring-that-works/"/>
+  </url>
 </urlset>

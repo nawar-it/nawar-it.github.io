@@ -5,8 +5,15 @@
     <link>https://nawar-it.github.io/insights/</link>
     <description>Plain answers about servers, hosting, security and backups for small companies.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://nawar-it.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Your Monitoring Says Everything Is Fine. Here Is How to Check It</title>
+      <link>https://nawar-it.github.io/insights/monitoring-that-works/</link>
+      <guid isPermaLink="true">https://nawar-it.github.io/insights/monitoring-that-works/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Five tests that show whether server monitoring is actually watching your business or just drawing green lines on a screen.</description>
+    </item>
     <item>
       <title>The backup nobody ever restored</title>
       <link>https://nawar-it.github.io/insights/the-backup-nobody-ever-restored/</link>
