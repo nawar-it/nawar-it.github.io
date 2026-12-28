@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Record one supplier read into data/supplier-listing.json.
+"""Record one upstream read into data/supplier-listing.json.
 
-The daily supplier read produces a listing file:
+The daily upstream read produces a listing file:
 
   {"read_at": "2026-12-28T05:09:00Z",
-   "rows": [{"vendor": "contabo", "name": "Cloud VPS 4", "price": 5.76},
-            {"vendor": "reliablesite", "name": "Server AMD Ryzen 5600X",
+   "rows": [{"vendor": "v1", "name": "Cloud VPS 4", "price": 5.76},
+            {"vendor": "v2", "name": "Server AMD Ryzen 5600X",
              "cores": 6, "ram": "64GB DDR4", "disk": "512GB NVMe", "price": 149}]}
 
-Contabo rows are bound to a plan code by name (NV 4 <-> "Cloud VPS 4", NS 1 <-> "Storage VPS 10").
-ReliableSite rows are bound by cores + ram + disk, because their names change between reads.
+`vendor` is an opaque code for one upstream listing (v1, v2, ...). The codes are resolved outside
+this repository, so nothing here names who the listing belongs to.
+
+The VPS rows are bound to a plan code by name (NV 4 <-> "Cloud VPS 4", NS 1 <-> "Storage VPS 10").
+The dedicated-server rows are bound by cores + ram + disk, because their names change between reads.
 
 Bindings already in the file are kept as they are: a code stays bound to the row it was bound to,
 so a row that disappears is noticed instead of being silently re-bound to a lookalike. A code with
@@ -41,9 +44,9 @@ def dsig(cores, ram, disk):
 
 
 def row_key(row):
-    if row.get('vendor') == 'contabo':
-        return 'contabo|%s' % row.get('name')
-    return 'reliablesite|%s' % dsig(row.get('cores'), row.get('ram'), row.get('disk'))
+    if row.get('vendor') == 'v1':
+        return 'v1|%s' % row.get('name')
+    return '%s|%s' % (row.get('vendor'), dsig(row.get('cores'), row.get('ram'), row.get('disk')))
 
 
 def main():
@@ -70,7 +73,7 @@ def main():
         if code in matched or rec.get('available') is False:
             continue
         if 'cores' in rec:
-            key = 'reliablesite|%s' % dsig(rec['cores'], rec['ram'], rec['disk'])
+            key = 'v2|%s' % dsig(rec['cores'], rec['ram'], rec['disk'])
             if key in listed:
                 matched[code] = key
 

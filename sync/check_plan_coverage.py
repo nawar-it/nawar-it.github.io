@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""Fail when a plan we still sell has gone from the supplier's listing.
+"""Fail when a plan we still sell has gone from the upstream listing.
 
 check_all_prices compares the price on a page with the price in the data file. That is not the
 same question as "can we still buy this": on 27 Dec the Atom D525 (ND 5) vanished from
-ReliableSite's listing and every gate stayed green, because ND 5's price was simply no longer
+the dedicated-server listing's listing and every gate stayed green, because ND 5's price was simply no longer
 checked against anything - and on 28 Dec the AMD Epyc 4545P (ND 15) vanished while its $747
 still existed in the data file as ND 20's price, so a price-based check could never see it.
 
 This check compares plan CODES with the listing:
 
-  data/supplier-listing.json   the last supplier read: the rows that were listed, and which row
-                               each plan code was bound to (vendor + name for Contabo, vendor +
-                               cores/ram/disk for ReliableSite). Written by the daily read.
+  data/supplier-listing.json   the last upstream read: the rows that were listed, and which row
+                               each plan code was bound to (vendor + name for the VPS listing, vendor +
+                               cores/ram/disk for the dedicated-server listing). Written by the daily read.
 
   data/prices.json             what the site sells
 
 A plan code that is available on the site but whose bound row is not in the listing is reported.
-It fails the run once the code has been missing for two reads (the owner's rule: the suppliers
+It fails the run once the code has been missing for two reads (the owner's rule: the listings
 move and come back, so one read is not enough to act on), and it fails immediately if the
 snapshot is stale, because a stale snapshot cannot prove anything.
 
@@ -64,21 +64,21 @@ def main():
     else:
         problems.append('data/supplier-listing.json: no read_at, so it cannot date the listing')
     if age_days is not None and age_days > MAX_AGE_DAYS:
-        problems.append('the supplier listing was last read %.1f days ago (limit %d); a stale listing '
+        problems.append('the upstream listing was last read %.1f days ago (limit %d); a stale listing '
                         'cannot prove a plan is still sold' % (age_days, MAX_AGE_DAYS))
 
     available = {code for code, rec in prices.items() if rec.get('available') is not False}
     unbound = sorted(code for code in available if code not in matched)
     if unbound:
-        problems.append('no supplier row is bound to these available plans: %s' % ', '.join(unbound))
+        problems.append('no listing row is bound to these available plans: %s' % ', '.join(unbound))
 
     gone = sorted(code for code, key in matched.items() if key not in listed)
     for code in gone:
         rec = missing.get(code) or {}
         reads = int(rec.get('reads') or 1)
         if reads >= GRACE_READS:
-            problems.append('%s is available on the site but has been off the supplier listing for '
-                            '%d reads (since %s): the page is selling something the supplier no longer '
+            problems.append('%s is available on the site but has been off the upstream listing for '
+                            '%d reads (since %s): the page is selling something the upstream listing no longer '
                             'lists' % (code, reads, rec.get('first_missing_at', 'unknown')))
         else:
             notes.append('%s is off the listing for the first time (read %s); the next read decides'
