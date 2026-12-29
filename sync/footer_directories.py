@@ -16,7 +16,7 @@ DIRS = [
     ('Listed on VPSchart', 'https://vpschart.com/', None, '', ''),
     ('VPSGrade', 'https://vpsgrade.com/specs-and-prices/?ref=badge', BADGE, '', ' width="120" height="40"'),
     ('TechBehemoths', 'https://techbehemoths.com/company/nawar-it-solutions', TB_BADGE,
-     ' data-techbehemoths-verification', ''),
+     ' data-techbehemoths-verification', ' style="height:22px;width:auto;display:block"'),
 ]
 
 LABEL = {'en': 'Find us on', 'ar': 'تلاقينا على'}
@@ -30,10 +30,12 @@ def item(name, url, badge, attrs='', dims='', alt=None):
     alt = alt or ('Listed on %s' % name)
     # The badge keeps the directory's own alt text, at its intrinsic size so the drawing
     # is never squashed; the row centres it against the 12px text.
+    box = ('background:#fff;border-radius:6px;padding:3px 6px;align-self:center;display:flex'
+           if 'data-techbehemoths-verification' in attrs else 'align-self:center;display:flex')
     return ('<a class="nx-f-dir" href="%s" target="_blank" rel="noopener" title="Listed on %s"%s'
-            ' style="align-self:center;display:flex">'
+            ' style="%s">'
             '<img src="%s" alt="%s"%s loading="lazy"></a>'
-            % (url, name, attrs, badge, alt, dims))
+            % (url, name, attrs, box, badge, alt, dims))
 
 
 def block(lang):
