@@ -1,0 +1,54 @@
+name: Directory badge
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/px174.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dedicated-card
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack
+        run: |
+          set -e
+          unzip -q -o px174.zip -d .
+          rm -f px174.zip px172.zip px171.zip px170.zip
+          git status --porcelain | wc -l
+
+      - name: The badge must be there
+        run: |
+          set -e
+          grep -q 'another.directory/tools/nawar-it-solutions' index.html
+          grep -q 'another.directory/badges/listed-dark.svg' index.html
+          grep -q 'https://another.directory' index.html
+          echo "badge and policy host present"
+
+      - name: Gates
+        run: |
+          set -e
+          for g in check_public_surface check_all_prices check_sitemap check_page_shell check_links check_plan_coverage; do
+            echo "== $g"
+            SITE_ROOT=. python3 sync/$g.py
+          done
+
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "Nawar IT Solutions"
+          git config user.email "nwarictpro@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; else
+            git commit -m "The footer carries the directory badge"
+            git push
+          fi
