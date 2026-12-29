@@ -1391,4 +1391,11 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/internal-server/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/internal-server/"/>
   </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/monitoring-that-works/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/monitoring-that-works/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/monitoring-that-works/"/>
+  </url>
 </urlset>
