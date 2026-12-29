@@ -1,0 +1,46 @@
+name: Footer badge
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/px170.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: footer-badge
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack
+        run: |
+          set -e
+          unzip -q -o px170.zip -d .
+          rm -f px170.zip
+          git status --porcelain | wc -l
+
+      - name: Gates
+        run: |
+          set -e
+          for g in check_public_surface check_all_prices check_sitemap check_page_shell check_links; do
+            echo "== $g"
+            SITE_ROOT=. python3 sync/$g.py
+          done
+
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "Nawar IT Solutions"
+          git config user.email "nwarictpro@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; else
+            git commit -m "The footer lists the directories we are verified on"
+            git push
+          fi
