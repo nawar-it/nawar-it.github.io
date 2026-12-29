@@ -234,7 +234,10 @@ def main():
     # sitemap
     sm_path = os.path.join(ROOT, 'sitemap.xml')
     sm = open(sm_path, encoding='utf-8').read()
-    add = ''.join(sitemap_block(e) for e, _, _ in built if e['slug'] not in sm)
+    def in_sitemap(e):
+        url = BASE + '/ar/insights/' + e['slug'] + '/'
+        return ('<loc>%s</loc>' % url) in sm
+    add = ''.join(sitemap_block(e) for e, _, _ in built if not in_sitemap(e))
     added = add.count('<url>')
     sm = sm.replace('</urlset>', add + '</urlset>')
     open(sm_path, 'w', encoding='utf-8').write(sm)
