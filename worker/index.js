@@ -92,9 +92,16 @@ function buildPublic(state, inbox, catalogue) {
     }
 
     const wanted = Number(row.price);
+    // A price that is not a usable number is not a price: the plan goes unavailable instead of
+    // being published as null or as NaN. Before this, Number('n/a') reached the file as null.
+    if (!Number.isFinite(wanted) || wanted <= 0) {
+      out.plans[code] = { available: false, price: null };
+      if (was && was.available !== false) moves.push({ code, unavailable: true, was: was.price, bad: String(row.price) });
+      continue;
+    }
     let final = wanted;
     const wasPrice = was && was.price;
-    if (wasPrice && Math.abs(wanted - wasPrice) / wasPrice > MAX_MOVE) {
+    if (Number.isFinite(wasPrice) && wasPrice > 0 && Math.abs(wanted - wasPrice) / wasPrice > MAX_MOVE) {
       final = wasPrice;
       moves.push({ code, held: true, was: wasPrice, wanted });
     } else if (wasPrice && wasPrice !== wanted) {
