@@ -1,0 +1,47 @@
+name: px183
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Drop the site bundles nothing links to
+        run: |
+          set -e
+          for f in site-17cc1905 site-5a2ef53e site-823ebdd6 site-8eb598de site-a64432e6 site-d38f24cf site-d502f40b site-eddc24b7; do
+            if [ -f "assets/$f.js" ]; then
+              if grep -rlq "$f" --exclude-dir=.git --exclude="assets/$f.js" . ; then
+                echo "still referenced, keeping assets/$f.js"
+              else
+                git rm -q "assets/$f.js"
+                echo "removed assets/$f.js"
+              fi
+            fi
+          done
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/visit_tag.py --check
+          python3 sync/check_page_shell.py
+          python3 sync/check_links.py
+          python3 sync/check_sitemap.py
+
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "Nawar IT Solutions"
+          git config user.email "nwarictpro@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to remove"
+          else
+            git commit -m "Nine site bundles, one used: the eight nothing links to are gone"
+            git push
+          fi
