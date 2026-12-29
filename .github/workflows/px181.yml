@@ -1,0 +1,38 @@
+name: px181
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The Arabic monitoring article
+        run: python3 sync/build_ar_batch3.py
+
+      - name: The English page gets its twin link
+        run: python3 sync/link_article_twin.py
+
+      - name: The article list on the index
+        run: python3 sync/fix_index_itemlist.py
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_sitemap.py
+          python3 sync/check_page_shell.py
+          python3 sync/check_links.py
+          python3 sync/check_public_surface.py
+
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "Nawar IT Solutions"
+          git config user.email "nwarictpro@gmail.com"
+          git add -A
+          git commit -m "The monitoring article now has its Arabic twin"
+          git push
