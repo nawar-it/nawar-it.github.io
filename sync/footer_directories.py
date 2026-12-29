@@ -10,6 +10,7 @@ BADGE = ('https://vpsgrade.com/wp-content/mu-plugins/vpsgrade-core/assets/badge/
          'listed-on-vpsgrade-dark-sm.svg')
 
 TB_BADGE = 'https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg'
+AD_BADGE = 'https://another.directory/badges/listed-dark.svg'
 
 # name, url, badge image, attributes the directory asks for on its own link, badge size
 DIRS = [
@@ -17,6 +18,8 @@ DIRS = [
     ('VPSGrade', 'https://vpsgrade.com/specs-and-prices/?ref=badge', BADGE, '', ' width="120" height="40"'),
     ('TechBehemoths', 'https://techbehemoths.com/company/nawar-it-solutions', TB_BADGE,
      ' data-techbehemoths-verification', ' style="height:28px;width:auto;display:block"'),
+    ('Another Directory', 'https://another.directory/tools/nawar-it-solutions', AD_BADGE, '',
+     ' width="214" height="48"'),
 ]
 
 LABEL = {'en': 'Find us on', 'ar': 'تلاقينا على'}
