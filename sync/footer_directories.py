@@ -9,29 +9,35 @@ import glob, re, sys
 BADGE = ('https://vpsgrade.com/wp-content/mu-plugins/vpsgrade-core/assets/badge/'
          'listed-on-vpsgrade-dark-sm.svg')
 
+TB_BADGE = 'https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg'
+
+# name, url, badge image, attributes the directory asks for on its own link, badge size
 DIRS = [
-    ('Listed on VPSchart', 'https://vpschart.com/', None),
-    ('VPSGrade', 'https://vpsgrade.com/specs-and-prices/?ref=badge', BADGE),
+    ('Listed on VPSchart', 'https://vpschart.com/', None, '', ''),
+    ('VPSGrade', 'https://vpsgrade.com/specs-and-prices/?ref=badge', BADGE, '', ' width="120" height="40"'),
+    ('TechBehemoths', 'https://techbehemoths.com/company/nawar-it-solutions', TB_BADGE,
+     ' data-techbehemoths-verification', ''),
 ]
 
 LABEL = {'en': 'Find us on', 'ar': 'تلاقينا على'}
 BLOCK = re.compile(r'<div class="nx-f-dirs">.*?</div>', re.S)
 
 
-def item(name, url, badge):
+def item(name, url, badge, attrs='', dims='', alt=None):
     """A text link, or an image link when the directory requires its own badge."""
     if not badge:
-        return '<a class="nx-f-dir" href="%s" target="_blank" rel="noopener">%s</a>' % (url, name)
-    # Their dark badge is the one drawn for a dark background, at its own 120x40 so the
-    # lettering stays readable; the row centres it against the 12px text.
-    return ('<a class="nx-f-dir" href="%s" target="_blank" rel="noopener" title="Listed on %s"'
+        return '<a class="nx-f-dir" href="%s" target="_blank" rel="noopener"%s>%s</a>' % (url, attrs, name)
+    alt = alt or ('Listed on %s' % name)
+    # The badge keeps the directory's own alt text, at its intrinsic size so the drawing
+    # is never squashed; the row centres it against the 12px text.
+    return ('<a class="nx-f-dir" href="%s" target="_blank" rel="noopener" title="Listed on %s"%s'
             ' style="align-self:center;display:flex">'
-            '<img src="%s" width="120" height="40" alt="Listed on %s" loading="lazy"></a>'
-            % (url, name, badge, name))
+            '<img src="%s" alt="%s"%s loading="lazy"></a>'
+            % (url, name, attrs, badge, alt, dims))
 
 
 def block(lang):
-    links = ''.join(item(name, url, badge) for name, url, badge in DIRS)
+    links = ''.join(item(name, url, badge, attrs, dims) for name, url, badge, attrs, dims in DIRS)
     return ('<div class="nx-f-dirs"><span class="nx-f-dirs-label">%s</span>%s</div>'
             % (LABEL[lang], links))
 
