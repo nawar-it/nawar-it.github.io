@@ -1,0 +1,54 @@
+name: Dedicated card off
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/px173.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dedicated-card
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack
+        run: |
+          set -e
+          unzip -q -o px173.zip -d .
+          rm -f px173.zip px172.zip px171.zip px170.zip
+          git status --porcelain | wc -l
+
+      - name: The card must be gone
+        run: |
+          set -e
+          if grep -q 'ND 15' dedicated/index.html ar/dedicated/index.html; then
+            echo "ND 15 is still on a dedicated page"; exit 1
+          fi
+          echo "ND 15 is off both dedicated pages"
+
+      - name: Gates
+        run: |
+          set -e
+          for g in check_public_surface check_all_prices check_sitemap check_page_shell check_links check_plan_coverage; do
+            echo "== $g"
+            SITE_ROOT=. python3 sync/$g.py
+          done
+
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "Nawar IT Solutions"
+          git config user.email "nwarictpro@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; else
+            git commit -m "The dedicated pages stop offering a plan the listing no longer carries"
+            git push
+          fi
