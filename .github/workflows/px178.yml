@@ -1,0 +1,41 @@
+name: px178
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Article text
+        run: |
+          set -e
+          cp ar_batch1.new.json sync/ar_batch1.json
+          rm ar_batch1.new.json
+
+      - name: Rebuild the fifteen
+        run: python3 sync/build_ar_insights.py --force
+
+      - name: The article list on the index
+        run: python3 sync/fix_index_itemlist.py
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_sitemap.py
+          python3 sync/check_page_shell.py
+          python3 sync/check_links.py
+          python3 sync/check_public_surface.py
+
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "Nawar IT Solutions"
+          git config user.email "nwarictpro@gmail.com"
+          git add -A
+          git commit -m "Three of the fifteen get the section they were missing"
+          git push
