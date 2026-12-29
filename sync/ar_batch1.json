@@ -1,0 +1,137 @@
+[
+ {
+  "slug": "first-week-takeover",
+  "source": "https://telegra.ph/أول-أسبوع-بعد-استلام-شبكة-قائمة-ما-تفعله-قبل-أن-تغير-أي-شيء-12-28",
+  "title": "أول أسبوع بعد استلام شبكة قائمة: ما تفعله قبل أن تغيّر أي شيء",
+  "description": "أول أسبوع مع شبكة ورثتها: ما تقرأه، وما تنسخه، وما لا تلمسه قبل أن تعرف من يعتمد على ماذا.",
+  "date": "2026-12-29",
+  "service": "/ar/service/managed-it-operations/",
+  "service_label": "اطلب هذه الخدمة"
+ },
+ {
+  "slug": "patch-management",
+  "source": "https://telegra.ph/إدارة-التحديثات-لماذا-تتأخر-شركات-كثيرة-شهرا-في-كل-ثغرة-12-28",
+  "title": "إدارة التحديثات: لماذا تتأخر شركات كثيرة شهرًا في كل ثغرة",
+  "description": "التحديث المؤجل شهرًا ليس خطة، بل حظ. إيقاع شهري، خطة رجوع، وسجل للأجهزة المستثناة.",
+  "date": "2026-12-29",
+  "service": "/ar/service/managed-it-operations/",
+  "service_label": "اطلب هذه الخدمة"
+ },
+ {
+  "slug": "multi-branch",
+  "source": "https://telegra.ph/إدارة-فرعين-أو-أكثر-كيف-تبقى-على-علم-بما-يحدث-12-28",
+  "title": "إدارة فرعين أو أكثر: كيف تبقى على علم بما يحدث",
+  "description": "الفرع الثاني لا يضاعف العمل، بل يضاعف الأشياء التي لا تراها. ما يُقاس وما يُوحَّد بين الفرعين.",
+  "date": "2026-12-29",
+  "service": "/ar/service/managed-it-operations/",
+  "service_label": "اطلب هذه الخدمة"
+ },
+ {
+  "slug": "domain-name",
+  "source": "https://telegra.ph/اسم-النطاق-كيف-تختاره-وكيف-تحميه-12-28",
+  "title": "اسم النطاق: كيف تختاره وكيف تحميه",
+  "description": "اسم النطاق هو العنوان الوحيد الذي لا يتغيّر دون خسارة. كيف تختاره، ومن يملكه، وكيف تحمي تجديده.",
+  "date": "2026-12-29",
+  "service": "/ar/service/domain-registration-dns/",
+  "service_label": "اطلب هذه الخدمة"
+ },
+ {
+  "slug": "device-replace-or-repair",
+  "source": "https://telegra.ph/الأجهزة-القديمة-متى-تستبدل-ومتى-تصلح-12-28",
+  "title": "الأجهزة القديمة: متى تُستبدل ومتى تُصلَح",
+  "description": "قاعدة عملية للجهاز القديم: العمر وحده ليس سببًا، وتكلفة الانتظار تُحسب بالوقت المفقود لا بالمال.",
+  "date": "2026-12-29",
+  "service": "/ar/service/managed-it-operations/",
+  "service_label": "اطلب هذه الخدمة"
+ },
+ {
+  "slug": "new-office-network",
+  "source": "https://telegra.ph/تجهيز-مكتب-جديد-قائمة-الشبكة-قبل-أول-يوم-عمل-12-28",
+  "title": "تجهيز مكتب جديد: قائمة الشبكة قبل أول يوم عمل",
+  "description": "ما يجب أن يجهز قبل أول يوم: الإنترنت، النقاط، الطابعة، الحسابات، والنسخ الاحتياطي — بترتيب التنفيذ.",
+  "date": "2026-12-29",
+  "service": "/ar/service/website-server-deployment/",
+  "service_label": "اطلب هذه الخدمة"
+ },
+ {
+  "slug": "power-and-internet-outage",
+  "source": "https://telegra.ph/خطة-الطوارئ-عند-انقطاع-الكهرباء-والإنترنت-12-28",
+  "title": "خطة الطوارئ عند انقطاع الكهرباء والإنترنت",
+  "description": "انقطاع الكهرباء والإنترنت في مصر ليس احتمالًا. ما تفعله قبل الانقطاع، وأول ثلاث خطوات بعده.",
+  "date": "2026-12-29",
+  "service": "/ar/service/managed-it-operations/",
+  "service_label": "اطلب هذه الخدمة"
+ },
+ {
+  "slug": "guest-wifi",
+  "source": "https://telegra.ph/شبكة-الزوار-لماذا-لا-تعطى-كلمة-مرور-المكتب-للضيوف-12-28",
+  "title": "شبكة الزوار: لماذا لا تُعطى كلمة مرور المكتب للضيوف",
+  "description": "شبكة منفصلة للزوار ليست رفاهية: هي الفرق بين ضيف على الإنترنت وشخص داخل شبكتك الداخلية.",
+  "date": "2026-12-29",
+  "service": "/ar/service/managed-it-operations/",
+  "service_label": "اطلب هذه الخدمة"
+ },
+ {
+  "slug": "windows-server-maintenance",
+  "source": "https://telegra.ph/صيانة-سيرفر-ويندوز-المهام-التي-تهمل-حتى-يتوقف-العمل-12-28",
+  "title": "صيانة سيرفر ويندوز: المهام التي تُهمَل حتى يتوقف العمل",
+  "description": "قائمة الصيانة الشهرية لسيرفر ويندوز: النسخ، التحديثات، مساحة القرص، الحسابات، والسجلات.",
+  "date": "2026-12-29",
+  "service": "/ar/service/windows-server-setup/",
+  "service_label": "اطلب هذه الخدمة"
+ },
+ {
+  "slug": "reading-it-invoice",
+  "source": "https://telegra.ph/فاتورة-الخدمات-التقنية-كيف-تقرأها-قبل-أن-تدفع-12-28",
+  "title": "فاتورة الخدمات التقنية: كيف تقرأها قبل أن تدفع",
+  "description": "أربعة أسئلة على كل بند في فاتورة تقنية: ماذا اشتريت، لمن، لأي مدة، وهل يتجدد تلقائيًا.",
+  "date": "2026-12-29",
+  "service": "/ar/service/managed-it-operations/",
+  "service_label": "اطلب هذه الخدمة"
+ },
+ {
+  "slug": "helpdesk-triage",
+  "source": "https://telegra.ph/من-يتصل-أولا-كيف-يرتب-مكتب-المساعدة-الطلبات-12-28",
+  "title": "من يتصل أولًا؟ كيف يُرتّب مكتب المساعدة الطلبات",
+  "description": "بلا ترتيب، أول من يتصل هو أول من يُخدَم. كيف تُرتّب الطلبات بمعيار مكتوب بدل الصوت العالي.",
+  "date": "2026-12-29",
+  "service": "/ar/service/managed-it-operations/",
+  "service_label": "اطلب هذه الخدمة"
+ },
+ {
+  "slug": "website-admin-access",
+  "source": "https://telegra.ph/من-يملك-الوصول-إلى-لوحة-تحكم-موقعك-12-28",
+  "title": "من يملك الوصول إلى لوحة تحكم موقعك؟",
+  "description": "لوحة التحكم ليست محرر نصوص: من يملكها يملك الموقع. من يملكها عندك، وهل باسم الشركة أم باسم شخص؟",
+  "date": "2026-12-29",
+  "service": "/ar/service/website-server-deployment/",
+  "service_label": "اطلب هذه الخدمة"
+ },
+ {
+  "slug": "password-ownership",
+  "source": "https://telegra.ph/من-يملك-كلمات-المرور-في-شركتك-12-28",
+  "title": "من يملك كلمات المرور في شركتك؟",
+  "description": "كلمة المرور التي يعرفها موظف واحد ليست ملك الشركة. خزنة باسم المكتب، وتسليم مكتوب عند الخروج.",
+  "date": "2026-12-29",
+  "service": "/ar/service/managed-it-operations/",
+  "service_label": "اطلب هذه الخدمة"
+ },
+ {
+  "slug": "phishing-first-30-minutes",
+  "source": "https://telegra.ph/موظف-ضغط-رابطا-مشبوها-ما-تفعله-في-أول-ثلاثين-دقيقة-12-28",
+  "title": "موظف ضغط رابطًا مشبوهًا: ما تفعله في أول ثلاثين دقيقة",
+  "description": "أول ثلاثين دقيقة بعد ضغطة على رابط مشبوه: ما تُغلقه، ما تحفظه، ومن تخبر — بترتيب لا يضيع الأدلة.",
+  "date": "2026-12-29",
+  "service": "/ar/service/windows-server-hardening/",
+  "service_label": "اطلب هذه الخدمة"
+ },
+ {
+  "slug": "site-migration-no-downtime",
+  "source": "https://telegra.ph/نقل-الموقع-إلى-استضافة-جديدة-دون-توقف-12-28",
+  "title": "نقل الموقع إلى استضافة جديدة دون توقف",
+  "description": "نقل الموقع دون انقطاع: ترتيب DNS، شهادة SSL، البريد، والاختبار من خارج الشبكة قبل التحويل.",
+  "date": "2026-12-29",
+  "service": "/ar/service/website-vps-migration/",
+  "service_label": "اطلب هذه الخدمة"
+ }
+]
