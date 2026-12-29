@@ -48,9 +48,12 @@ def main():
         data = json.loads(block)
         for node in data.get('@graph', [data]):
             if node.get('@type') == 'CollectionPage':
-                old = node.get('mainEntity', {}).get('numberOfItems')
+                old_node = node.get('mainEntity', {})
+                old = old_node.get('numberOfItems')
+                old_pairs = [(i.get('name'), i.get('url')) for i in old_node.get('itemListElement', [])]
+                new_pairs = [(i['name'], i['url']) for i in items]
                 node['mainEntity'] = new_list
-                if old != len(items):
+                if old_pairs != new_pairs:
                     changed = True
         if changed:
             new_block = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
