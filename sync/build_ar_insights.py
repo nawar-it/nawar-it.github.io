@@ -99,8 +99,13 @@ def build_page(entry, tpl, body):
     head = sub(r'<meta name="description" content="[^"]*">',
                '<meta name="description" content="%s">' % htmllib.escape(description, quote=True), head)
     head = sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % url, head)
-    # no English twin for these: drop the en hreflang rather than point it at a page that is not there
-    head = re.sub(r'<link rel="alternate" hreflang="en" href="[^"]*">\s*', '', head)
+    # an article with an English twin links to it; one without must not advertise a page that is not there
+    if entry.get('twin'):
+        twin = BASE + '/insights/' + slug + '/'
+        head = sub(r'(<link rel="alternate" hreflang="en" href=")[^"]*(")',
+                   lambda m: m.group(1) + twin + m.group(2), head)
+    else:
+        head = re.sub(r'<link rel="alternate" hreflang="en" href="[^"]*">\s*', '', head)
     head = sub(r'(<link rel="alternate" hreflang="ar" href=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), head)
     head = sub(r'(<link rel="alternate" hreflang="x-default" href=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), head)
     head = sub(r'<meta property="og:title" content="[^"]*">',
@@ -201,12 +206,15 @@ def main():
         if os.path.exists(page_path) and not force:
             print('skip (exists):', entry['slug'])
             continue
-        raw = fetch(entry['source'])
-        m = re.search(r'(?is)<article[^>]*>(.*?)</article>', raw)
-        if not m:
-            print('FAIL no article in', entry['source'])
-            return 1
-        body = clean_body(m.group(1))
+        if entry.get('body'):
+            body = entry['body']
+        else:
+            raw = fetch(entry['source'])
+            m = re.search(r'(?is)<article[^>]*>(.*?)</article>', raw)
+            if not m:
+                print('FAIL no article in', entry['source'])
+                return 1
+            body = clean_body(m.group(1))
         body = with_extra(body, entry.get('extra'))
         words = len(re.sub(r'(?s)<[^>]+>', ' ', body).split())
         if words < 250:
