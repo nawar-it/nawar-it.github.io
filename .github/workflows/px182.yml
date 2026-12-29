@@ -1,0 +1,36 @@
+name: px182
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The visitor counter goes into every page
+        run: python3 sync/visit_tag.py --apply
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/visit_tag.py --check
+          python3 sync/check_page_shell.py
+          python3 sync/check_links.py
+          python3 sync/check_sitemap.py
+
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "Nawar IT Solutions"
+          git config user.email "nwarictpro@gmail.com"
+          git add -A
+          if git diff --quiet; then
+            echo "nothing to change"
+          else
+            git commit -m "The visitor counter is inline in every page"
+            git push
+          fi
