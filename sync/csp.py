@@ -11,7 +11,6 @@ IMG_HOSTS = [
     'https://nawar-account.nwarictpro.workers.dev',
     'https://vpsgrade.com',  # the VPSGrade listing badge in the footer
     'https://cdn.techbehemoths.com',  # the TechBehemoths verification badge in the footer
-    'https://another.directory',  # the Another Directory badge in the footer
 ]
 
 META = re.compile(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">')
