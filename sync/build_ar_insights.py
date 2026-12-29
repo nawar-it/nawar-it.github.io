@@ -67,6 +67,13 @@ def clean_body(article_html):
     return body
 
 
+def with_extra(body, extra):
+    """Append the sections written for the site, after the article's own ending."""
+    if not extra:
+        return body
+    return body + extra.strip()
+
+
 def ar_date(iso):
     y, m, d = iso.split('-')
     return 'نُشر في %s %s %s' % (d.translate(AR_DIGITS), MONTHS[int(m) - 1], y.translate(AR_DIGITS))
@@ -184,13 +191,14 @@ def sitemap_block(entry):
 
 def main():
     dry = '--dry-run' in sys.argv
+    force = '--force' in sys.argv
     entries = json.load(open(MANIFEST, encoding='utf-8'))
     tpl = open(TEMPLATE, encoding='utf-8').read()
 
     built = []
     for entry in entries:
         page_path = os.path.join(ROOT, 'ar', 'insights', entry['slug'], 'index.html')
-        if os.path.exists(page_path):
+        if os.path.exists(page_path) and not force:
             print('skip (exists):', entry['slug'])
             continue
         raw = fetch(entry['source'])
@@ -199,6 +207,7 @@ def main():
             print('FAIL no article in', entry['source'])
             return 1
         body = clean_body(m.group(1))
+        body = with_extra(body, entry.get('extra'))
         words = len(re.sub(r'(?s)<[^>]+>', ' ', body).split())
         if words < 250:
             print('FAIL too short (%d words): %s' % (words, entry['slug']))
@@ -218,9 +227,10 @@ def main():
     sm_path = os.path.join(ROOT, 'sitemap.xml')
     sm = open(sm_path, encoding='utf-8').read()
     add = ''.join(sitemap_block(e) for e, _, _ in built if e['slug'] not in sm)
+    added = add.count('<url>')
     sm = sm.replace('</urlset>', add + '</urlset>')
     open(sm_path, 'w', encoding='utf-8').write(sm)
-    print('sitemap: %d entries added' % len(built))
+    print('sitemap: %d entries added' % added)
 
     # cards on /ar/insights/, newest first
     idx_path = os.path.join(ROOT, 'ar', 'insights', 'index.html')
@@ -229,7 +239,7 @@ def main():
     cards = ''.join(card(e) for e, _, _ in built if '/ar/insights/%s/' % e['slug'] not in idx)
     idx = idx[:first] + cards + idx[first:]
     open(idx_path, 'w', encoding='utf-8').write(idx)
-    print('index: %d cards added' % len(built))
+    print('index: %d cards added' % cards.count('site-article-card'))
     return 0
 
 
