@@ -1,0 +1,35 @@
+name: px175
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The article author is his name
+        run: python3 sync/fix_article_author.py
+
+      - name: Build the Arabic articles
+        run: python3 sync/build_ar_insights.py
+
+      - name: Gates
+        run: |
+          set -e
+          python3 sync/check_sitemap.py
+          python3 sync/check_page_shell.py
+          python3 sync/check_links.py
+          python3 sync/check_public_surface.py
+
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "Nawar IT Solutions"
+          git config user.email "nwarictpro@gmail.com"
+          git add -A
+          git commit -m "Fifteen Arabic articles join the site, and every article names him as author"
+          git push
