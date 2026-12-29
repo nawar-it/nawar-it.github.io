@@ -1230,4 +1230,109 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/monitoring-that-works/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/insights/monitoring-that-works/"/>
   </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/first-week-takeover/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/first-week-takeover/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/first-week-takeover/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/patch-management/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/patch-management/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/patch-management/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/multi-branch/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/multi-branch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/multi-branch/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/domain-name/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/domain-name/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/domain-name/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/device-replace-or-repair/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/device-replace-or-repair/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/device-replace-or-repair/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/new-office-network/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/new-office-network/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/new-office-network/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/power-and-internet-outage/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/power-and-internet-outage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/power-and-internet-outage/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/guest-wifi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/guest-wifi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/guest-wifi/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/windows-server-maintenance/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/windows-server-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/windows-server-maintenance/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/reading-it-invoice/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/reading-it-invoice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/reading-it-invoice/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/helpdesk-triage/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/helpdesk-triage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/helpdesk-triage/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/website-admin-access/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/website-admin-access/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/website-admin-access/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/password-ownership/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/password-ownership/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/password-ownership/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/phishing-first-30-minutes/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/phishing-first-30-minutes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/phishing-first-30-minutes/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/site-migration-no-downtime/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/site-migration-no-downtime/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/site-migration-no-downtime/"/>
+  </url>
 </urlset>
