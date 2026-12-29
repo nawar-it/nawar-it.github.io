@@ -1335,4 +1335,60 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/site-migration-no-downtime/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/site-migration-no-downtime/"/>
   </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/new-starter-setup/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/new-starter-setup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/new-starter-setup/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/alerting/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/alerting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/alerting/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/remote-work-security/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/remote-work-security/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/remote-work-security/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/data-on-phones/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/data-on-phones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/data-on-phones/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/provider-handover/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/provider-handover/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/provider-handover/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/small-office-network/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/small-office-network/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/small-office-network/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/remote-support-limits/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/remote-support-limits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/remote-support-limits/"/>
+  </url>
+  <url>
+    <loc>https://nawar-it.github.io/ar/insights/internal-server/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nawar-it.github.io/ar/insights/internal-server/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nawar-it.github.io/ar/insights/internal-server/"/>
+  </url>
 </urlset>
