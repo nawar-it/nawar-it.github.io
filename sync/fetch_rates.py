@@ -161,7 +161,9 @@ def main():
         rec['per_usd'] = value
         rec['as_of'] = as_of
         rec['read_at'] = now
-        rec['source'] = 'agreed by ' + ', '.join(agreed)
+        # the page note reads "the <source> rate taken on <date>", so the source stays a phrase
+        rec['source'] = 'cross-checked mid-market'
+        rec['agreed_by'] = agreed
         rec['source_url'] = ''
         print('%-4s %-10s as of %s  agreed by %s%s'
               % (code, value, as_of, ', '.join(agreed), '' if moved else '  (unchanged)'))
