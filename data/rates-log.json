@@ -166,5 +166,173 @@
     "as_of": "2026-12-30"
    }
   }
+ },
+ {
+  "run_at": "2026-12-30T06:33:42+00:00",
+  "sources_answered": [
+   "FloatRates",
+   "Yahoo Finance",
+   "exchangerate-api",
+   "fawazahmed0"
+  ],
+  "sources_failed": {},
+  "rates": {
+   "EGP": {
+    "said": {
+     "exchangerate-api": 53.819963,
+     "FloatRates": 53.864059,
+     "fawazahmed0": 53.884697,
+     "Yahoo Finance": 53.7
+    },
+    "used": 53.864059,
+    "agreed": [
+     "exchangerate-api",
+     "FloatRates",
+     "fawazahmed0",
+     "Yahoo Finance"
+    ],
+    "as_of": "2026-12-30"
+   },
+   "EUR": {
+    "said": {
+     "exchangerate-api": 0.938888,
+     "FloatRates": 0.941013,
+     "fawazahmed0": 0.937578
+    },
+    "used": 0.938888,
+    "agreed": [
+     "exchangerate-api",
+     "FloatRates",
+     "fawazahmed0"
+    ],
+    "as_of": "2026-12-30"
+   },
+   "GBP": {
+    "said": {
+     "exchangerate-api": 0.783694,
+     "FloatRates": 0.785615,
+     "fawazahmed0": 0.782908
+    },
+    "used": 0.783694,
+    "agreed": [
+     "exchangerate-api",
+     "FloatRates",
+     "fawazahmed0"
+    ],
+    "as_of": "2026-12-30"
+   },
+   "SAR": {
+    "said": {
+     "exchangerate-api": 3.75,
+     "FloatRates": 3.750221,
+     "fawazahmed0": 3.75
+    },
+    "used": 3.75,
+    "agreed": [
+     "exchangerate-api",
+     "FloatRates",
+     "fawazahmed0"
+    ],
+    "as_of": "2026-12-30"
+   },
+   "AED": {
+    "said": {
+     "exchangerate-api": 3.6725,
+     "FloatRates": 3.672566,
+     "fawazahmed0": 3.6725
+    },
+    "used": 3.6725,
+    "agreed": [
+     "exchangerate-api",
+     "FloatRates",
+     "fawazahmed0"
+    ],
+    "as_of": "2026-12-30"
+   },
+   "QAR": {
+    "said": {
+     "exchangerate-api": 3.64,
+     "FloatRates": 3.640558,
+     "fawazahmed0": 3.64
+    },
+    "used": 3.64,
+    "agreed": [
+     "exchangerate-api",
+     "FloatRates",
+     "fawazahmed0"
+    ],
+    "as_of": "2026-12-30"
+   },
+   "KWD": {
+    "said": {
+     "exchangerate-api": 0.312332,
+     "FloatRates": 0.31148,
+     "fawazahmed0": 0.311636
+    },
+    "used": 0.311636,
+    "agreed": [
+     "exchangerate-api",
+     "FloatRates",
+     "fawazahmed0"
+    ],
+    "as_of": "2026-12-30"
+   },
+   "JOD": {
+    "said": {
+     "exchangerate-api": 0.709,
+     "FloatRates": 0.708977,
+     "fawazahmed0": 0.709
+    },
+    "used": 0.709,
+    "agreed": [
+     "exchangerate-api",
+     "FloatRates",
+     "fawazahmed0"
+    ],
+    "as_of": "2026-12-30"
+   },
+   "OMR": {
+    "said": {
+     "exchangerate-api": 0.384497,
+     "FloatRates": 0.384543,
+     "fawazahmed0": 0.384902
+    },
+    "used": 0.384543,
+    "agreed": [
+     "exchangerate-api",
+     "FloatRates",
+     "fawazahmed0"
+    ],
+    "as_of": "2026-12-30"
+   },
+   "BHD": {
+    "said": {
+     "exchangerate-api": 0.376,
+     "FloatRates": 0.376102,
+     "fawazahmed0": 0.376
+    },
+    "used": 0.376,
+    "agreed": [
+     "exchangerate-api",
+     "FloatRates",
+     "fawazahmed0"
+    ],
+    "as_of": "2026-12-30"
+   },
+   "TRY": {
+    "said": {
+     "exchangerate-api": 51.726013,
+     "FloatRates": 51.641368,
+     "fawazahmed0": 51.670584
+    },
+    "used": 51.670584,
+    "agreed": [
+     "exchangerate-api",
+     "FloatRates",
+     "fawazahmed0"
+    ],
+    "as_of": "2026-12-30"
+   }
+  }
  }
 ]
