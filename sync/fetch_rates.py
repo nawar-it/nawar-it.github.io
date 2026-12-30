@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
-"""Refresh the stored rate table, one rate per currency, each with the day it was taken.
+"""Refresh the stored rate table from several public sources, by quorum.
 
-The Egyptian pound is not touched here: it comes from the Central Bank of Egypt, read in the
-browser and written with sync/rates.py, and a day the bank has not published a new rate keeps
-yesterday's rate and yesterday's date. Everything else comes from a public mid-market feed
-that carries its own timestamp.
+One source is a single point of failure, and a rate that quietly stops moving is the defect
+this file exists to prevent. So every currency is read from as many public feeds as answer,
+and the stored value is the one at least two of them agree on within a small tolerance.
 
-A stale rate used to be silent, which is the whole defect: the file sat five days old while
-every run stayed green. So this exits non-zero, and writes nothing, when
-  - the feed cannot be read or does not report success,
-  - the feed carries no readable date, or a date older than today (UTC),
-  - a currency the site shows has no usable rate in the feed,
-  - a rate moves more than 30% in one step, the same house rule the price file uses.
+  - Quorum, not average: a value is used only when two or more sources agree on it within
+    TOLERANCE. The value stored is the middle of the agreeing group, and the log records
+    which sources agreed.
+  - Fewer than two agreeing, or none answering, fails the run and writes nothing. A wrong
+    rate is worse than a stale one, because nobody notices it.
+  - A rate that moves more than 30% in one step fails the run, the same house rule the
+    price file uses.
+  - Every run records what each source said and which one was used, in data/rates-log.json,
+    so a dead source shows up the day it dies instead of when a number looks odd.
+  - The date stored is the newest date among the sources that agreed. On a weekday it must
+    be today; at the weekend the last trading day is accepted, up to three days back.
 
-Nothing on the site converts at page load. This only keeps data/rates.json current; the pages
-are re-rendered from it by sync/local_prices.py.
+Sources are plain server-side fetches with no key: exchangerate-api's open endpoint,
+FloatRates, the fawazahmed0 currency-api on jsDelivr, and Yahoo Finance for the pound.
 
   python3 sync/fetch_rates.py [--dry-run]
 """
@@ -23,76 +27,159 @@ import math
 import os
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(ROOT, 'data', 'rates.json')
-FEED = 'https://open.er-api.com/v6/latest/USD'
-SKIP = {'EGP', 'USD'}
-MAX_MOVE = 0.30
+LOG = os.path.join(ROOT, 'data', 'rates-log.json')
+UA = 'NawarITSolutions-rate-sync/2.0 (+https://nawar-it.github.io)'
+TOLERANCE = 0.005      # two sources agree when they are within 0.5% of each other
+MAX_MOVE = 0.30        # house rule: a rate never moves more than 30% in one step
+SKIP = {'USD'}         # the price itself
 
 
-def fail(message):
-    print('rate refresh failed: ' + message)
-    return 1
+def get(url):
+    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/json'})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def iso(ts):
+    return datetime.fromtimestamp(ts, timezone.utc).date().isoformat()
+
+
+def er_api():
+    d = get('https://open.er-api.com/v6/latest/USD')
+    if d.get('result') != 'success':
+        raise ValueError('no result')
+    stamp = d.get('time_last_update_unix')
+    return {'date': iso(stamp) if stamp else None,
+            'rates': {k: float(v) for k, v in (d.get('rates') or {}).items()}}
+
+
+def float_rates():
+    d = get('https://www.floatrates.com/daily/usd.json')
+    out, dates = {}, []
+    for code, rec in d.items():
+        try:
+            out[code.upper()] = float(rec['rate'])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if rec.get('date'):
+            dates.append(datetime.strptime(rec['date'], '%a, %d %b %Y %H:%M:%S %Z').date().isoformat())
+    return {'date': max(dates) if dates else None, 'rates': out}
+
+
+def fawaz():
+    d = get('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json')
+    return {'date': d.get('date'), 'rates': {k.upper(): float(v) for k, v in (d.get('usd') or {}).items()}}
+
+
+def yahoo_pound():
+    d = get('https://query1.finance.yahoo.com/v8/finance/chart/EGP=X?interval=1d&range=1d')
+    meta = d['chart']['result'][0]['meta']
+    return {'date': iso(meta['regularMarketTime']), 'rates': {'EGP': float(meta['regularMarketPrice'])}}
+
+
+SOURCES = [
+    ('exchangerate-api', er_api),
+    ('FloatRates', float_rates),
+    ('fawazahmed0', fawaz),
+    ('Yahoo Finance', yahoo_pound),
+]
+
+
+def agree(pairs):
+    """The largest group of values that sit within TOLERANCE of each other."""
+    best = []
+    for name, value in pairs:
+        group = [(n, v) for n, v in pairs if abs(v - value) / value <= TOLERANCE]
+        if len(group) > len(best):
+            best = group
+    return best
 
 
 def main():
     dry = '--dry-run' in sys.argv
-    today = datetime.now(timezone.utc).date().isoformat()
-    try:
-        with urllib.request.urlopen(FEED, timeout=30) as r:
-            feed = json.load(r)
-    except Exception as err:
-        return fail('the feed could not be read: %s' % err)
-    if feed.get('result') != 'success':
-        return fail('the feed did not answer with a result')
-    stamp = feed.get('time_last_update_utc', '')
-    try:
-        as_of = datetime.strptime(stamp, '%a, %d %b %Y %H:%M:%S %z').date().isoformat()
-    except ValueError:
-        return fail('the feed carries no readable date: %r' % stamp)
-    if as_of < today:
-        return fail('the feed is dated %s, older than today (%s)' % (as_of, today))
-
+    today = datetime.now(timezone.utc).date()
     rates = json.load(open(PATH, encoding='utf-8'))
-    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
-    problems, moved = [], []
-    for code, rec in rates.items():
-        if code in SKIP:
-            continue
-        value = (feed.get('rates') or {}).get(code)
+    codes = [c for c in rates if c not in SKIP]
+
+    answers, failures = {}, {}
+    for name, fn in SOURCES:
         try:
-            value = float(value)
-        except (TypeError, ValueError):
-            problems.append('%s: no usable rate in the feed (%r)' % (code, (feed.get('rates') or {}).get(code)))
+            answers[name] = fn()
+        except Exception as err:
+            failures[name] = '%s: %s' % (type(err).__name__, err)
+
+    if len(answers) < 2:
+        print('rate refresh failed: %d of %d sources answered' % (len(answers), len(SOURCES)))
+        for name, why in failures.items():
+            print('  %s did not answer (%s)' % (name, why))
+        return 1
+
+    problems, chosen, log_rates = [], {}, {}
+    for code in codes:
+        pairs = [(name, a['rates'][code]) for name, a in answers.items()
+                 if isinstance(a['rates'].get(code), (int, float)) and math.isfinite(a['rates'][code]) and a['rates'][code] > 0]
+        group = agree(pairs)
+        said = {n: round(v, 6) for n, v in pairs}
+        if len(group) < 2:
+            problems.append('%s: %d source(s) answered and they do not agree (%s)'
+                            % (code, len(pairs), said or 'none'))
             continue
-        if not math.isfinite(value) or value <= 0:
-            problems.append('%s: unusable rate in the feed (%r)' % (code, value))
-            continue
-        old = rec.get('per_usd')
+        values = sorted(v for _, v in group)
+        value = round(values[len(values) // 2], 6)
+        dates = [answers[n]['date'] for n, _ in group if answers[n].get('date')]
+        as_of = max(dates) if dates else None
+        old = rates[code].get('per_usd')
         if isinstance(old, (int, float)) and old > 0 and abs(value - old) / old > MAX_MOVE:
-            problems.append('%s moves %.1f%% in one step (%s -> %s)'
-                            % (code, 100 * abs(value - old) / old, old, round(value, 6)))
+            problems.append('%s moves %.1f%% in one step (%s -> %s)' % (code, 100 * abs(value - old) / old, old, value))
             continue
-        rec['per_usd'] = round(value, 6)
-        rec['as_of'] = as_of
-        rec['read_at'] = now
-        if old != rec['per_usd']:
-            moved.append((code, old, rec['per_usd']))
+        if not as_of:
+            problems.append('%s: the agreeing sources carry no date' % code)
+            continue
+        allowed_back = 3 if today.weekday() >= 5 else 0
+        if (today - date.fromisoformat(as_of)).days > allowed_back:
+            problems.append('%s: the newest agreeing rate is dated %s, not %s' % (code, as_of, today.isoformat()))
+            continue
+        chosen[code] = (value, as_of, [n for n, _ in group])
+        log_rates[code] = {'said': said, 'used': value, 'agreed': [n for n, _ in group], 'as_of': as_of}
 
     if problems:
         print('rate refresh failed: %d problem(s)' % len(problems))
         for p in problems:
             print('  ' + p)
+        for name, why in failures.items():
+            print('  %s did not answer (%s)' % (name, why))
         return 1
 
-    egp = (rates.get('EGP') or {}).get('as_of')
-    print('rates as of %s | moved: %s' % (as_of, moved or 'none'))
-    print('the pound is not refreshed here: data/rates.json carries %s (sync/rates.py)' % egp)
+    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    for code, (value, as_of, agreed) in chosen.items():
+        rec = rates[code]
+        moved = rec.get('per_usd') != value
+        rec['per_usd'] = value
+        rec['as_of'] = as_of
+        rec['read_at'] = now
+        rec['source'] = 'agreed by ' + ', '.join(agreed)
+        rec['source_url'] = ''
+        print('%-4s %-10s as of %s  agreed by %s%s'
+              % (code, value, as_of, ', '.join(agreed), '' if moved else '  (unchanged)'))
+    for name, why in failures.items():
+        print('  note: %s did not answer (%s)' % (name, why))
+
+    record = {'run_at': now, 'sources_answered': sorted(answers), 'sources_failed': failures, 'rates': log_rates}
     if not dry:
         json.dump(rates, open(PATH, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
-        print('data/rates.json written')
+        try:
+            log = json.load(open(LOG, encoding='utf-8'))
+        except Exception:
+            log = []
+        log = [r for r in log if r.get('run_at') != now][-89:] + [record]
+        json.dump(log, open(LOG, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+        print('data/rates.json and data/rates-log.json written')
+    else:
+        print('dry run: nothing written')
     return 0
 
 
