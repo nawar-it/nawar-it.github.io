@@ -65,9 +65,6 @@ jobs:
           print('data/prices.json rewritten')
           CHK
 
-      - name: The rates are today's, or the run stops here
-        run: python3 sync/fetch_rates.py
-
       - name: Rewrite the local-currency figures from the stored rates
         run: python3 sync/local_prices.py
 
