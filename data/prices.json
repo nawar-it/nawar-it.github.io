@@ -131,8 +131,7 @@
    "name": "Server AMD Epyc 4545P",
    "cores": 16,
    "ram": "64GB DDR5",
-   "disk": "1TB NVMe",
-   "last_price": 747
+   "disk": "1TB NVMe"
   },
   "ND 16": {
    "available": true,

@@ -9,10 +9,10 @@
   "source_url": ""
  },
  "EGP": {
-  "per_usd": 53.864059,
+  "per_usd": 53.306787,
   "basis": "CBE average market rate, sell side (what a bank charges for a dollar)",
-  "as_of": "2026-12-30",
-  "read_at": "2026-12-30T06:33:42+00:00",
+  "as_of": "2027-01-02",
+  "read_at": "2027-01-02T11:38:49+00:00",
   "source": "cross-checked mid-market",
   "source_url": "",
   "name": "Egyptian pound",
@@ -25,10 +25,10 @@
  },
  "EUR": {
   "name": "Euro",
-  "per_usd": 0.938888,
+  "per_usd": 0.946846,
   "basis": "mid-market rate, cross-checked against the ECB daily reference rate",
-  "as_of": "2026-12-30",
-  "read_at": "2026-12-30T06:33:42+00:00",
+  "as_of": "2027-01-02",
+  "read_at": "2027-01-02T11:38:49+00:00",
   "source": "cross-checked mid-market",
   "source_url": "",
   "agreed_by": [
@@ -39,10 +39,10 @@
  },
  "GBP": {
   "name": "Pound sterling",
-  "per_usd": 0.783694,
+  "per_usd": 0.788066,
   "basis": "mid-market rate, cross-checked against the ECB daily reference rate",
-  "as_of": "2026-12-30",
-  "read_at": "2026-12-30T06:33:42+00:00",
+  "as_of": "2027-01-02",
+  "read_at": "2027-01-02T11:38:49+00:00",
   "source": "cross-checked mid-market",
   "source_url": "",
   "agreed_by": [
@@ -55,8 +55,8 @@
   "name": "Saudi riyal",
   "per_usd": 3.75,
   "basis": "mid-market rate; the riyal is pegged to the dollar",
-  "as_of": "2026-12-30",
-  "read_at": "2026-12-30T06:33:42+00:00",
+  "as_of": "2027-01-02",
+  "read_at": "2027-01-02T11:38:49+00:00",
   "source": "cross-checked mid-market",
   "source_url": "",
   "agreed_by": [
@@ -69,8 +69,8 @@
   "name": "UAE dirham",
   "per_usd": 3.6725,
   "basis": "mid-market rate; the dirham is pegged to the dollar",
-  "as_of": "2026-12-30",
-  "read_at": "2026-12-30T06:33:42+00:00",
+  "as_of": "2027-01-02",
+  "read_at": "2027-01-02T11:38:49+00:00",
   "source": "cross-checked mid-market",
   "source_url": "",
   "agreed_by": [
@@ -83,8 +83,8 @@
   "name": "Qatari riyal",
   "per_usd": 3.64,
   "basis": "mid-market rate; the riyal is pegged to the dollar",
-  "as_of": "2026-12-30",
-  "read_at": "2026-12-30T06:33:42+00:00",
+  "as_of": "2027-01-02",
+  "read_at": "2027-01-02T11:38:49+00:00",
   "source": "cross-checked mid-market",
   "source_url": "",
   "agreed_by": [
@@ -95,10 +95,10 @@
  },
  "KWD": {
   "name": "Kuwaiti dinar",
-  "per_usd": 0.311636,
+  "per_usd": 0.311615,
   "basis": "mid-market rate",
-  "as_of": "2026-12-30",
-  "read_at": "2026-12-30T06:33:42+00:00",
+  "as_of": "2027-01-02",
+  "read_at": "2027-01-02T11:38:49+00:00",
   "source": "cross-checked mid-market",
   "source_url": "",
   "agreed_by": [
@@ -111,8 +111,8 @@
   "name": "Jordanian dinar",
   "per_usd": 0.709,
   "basis": "mid-market rate; the dinar is pegged to the dollar",
-  "as_of": "2026-12-30",
-  "read_at": "2026-12-30T06:33:42+00:00",
+  "as_of": "2027-01-02",
+  "read_at": "2027-01-02T11:38:49+00:00",
   "source": "cross-checked mid-market",
   "source_url": "",
   "agreed_by": [
@@ -123,10 +123,10 @@
  },
  "OMR": {
   "name": "Omani rial",
-  "per_usd": 0.384543,
+  "per_usd": 0.384955,
   "basis": "mid-market rate; the rial is pegged to the dollar",
-  "as_of": "2026-12-30",
-  "read_at": "2026-12-30T06:33:42+00:00",
+  "as_of": "2027-01-02",
+  "read_at": "2027-01-02T11:38:49+00:00",
   "source": "cross-checked mid-market",
   "source_url": "",
   "agreed_by": [
@@ -139,8 +139,8 @@
   "name": "Bahraini dinar",
   "per_usd": 0.376,
   "basis": "mid-market rate; the dinar is pegged to the dollar",
-  "as_of": "2026-12-30",
-  "read_at": "2026-12-30T06:33:42+00:00",
+  "as_of": "2027-01-02",
+  "read_at": "2027-01-02T11:38:49+00:00",
   "source": "cross-checked mid-market",
   "source_url": "",
   "agreed_by": [
@@ -151,10 +151,10 @@
  },
  "TRY": {
   "name": "Turkish lira",
-  "per_usd": 51.670584,
+  "per_usd": 51.835968,
   "basis": "mid-market rate",
-  "as_of": "2026-12-30",
-  "read_at": "2026-12-30T06:33:42+00:00",
+  "as_of": "2027-01-02",
+  "read_at": "2027-01-02T11:38:49+00:00",
   "source": "cross-checked mid-market",
   "source_url": "",
   "agreed_by": [
