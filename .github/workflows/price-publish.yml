@@ -56,6 +56,11 @@ jobs:
           old = json.load(open('data/prices.json'))
           merged = dict(old)
           merged.update({k: new[k] for k in ('plans', 'hosting', 'services', 'fixed_services', 'domains')})
+          # a plan the site has taken off stays off: the published file cannot put it back on sale
+          for code, rec in (old.get('plans') or {}).items():
+              if rec.get('available') is False and code in merged['plans']:
+                  merged['plans'][code] = dict(merged['plans'][code], available=False, price=None)
+                  print('%s stays off the site' % code)
           json.dump(merged, open('data/prices.json', 'w'), indent=1, ensure_ascii=False)
           print('data/prices.json rewritten')
           CHK
