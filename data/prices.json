@@ -126,12 +126,13 @@
    "disk": "2x2TB NVMe"
   },
   "ND 15": {
-   "available": true,
-   "price": 747,
+   "available": false,
+   "price": null,
    "name": "Server AMD Epyc 4545P",
    "cores": 16,
    "ram": "64GB DDR5",
-   "disk": "1TB NVMe"
+   "disk": "1TB NVMe",
+   "last_price": 747
   },
   "ND 16": {
    "available": true,

@@ -5,7 +5,6 @@
   "ND 12": "v2|8|32gbddr4|4x20tbhd",
   "ND 13": "v2|12|192gbddr5|2x4tbnvme",
   "ND 14": "v2|12|128gbddr5|2x2tbnvme",
-  "ND 15": "v2|16|64gbddr5|1tbnvme",
   "ND 16": "v2|16|128gbddr5|2tbnvme",
   "ND 17": "v2|16|256gbddr5|4tbnvme",
   "ND 18": "v2|16|192gbddr5|2x4tbnvme",
@@ -36,274 +35,29 @@
   "NV 8": "v1|Cloud VPS 8"
  },
  "missing": {
+  "ND 12": {
+   "first_missing_at": "2027-01-02T11:30:45Z",
+   "reads": 1
+  },
+  "ND 13": {
+   "first_missing_at": "2027-01-02T11:30:45Z",
+   "reads": 1
+  },
   "ND 15": {
    "first_missing_at": "2026-12-28T05:09:00Z",
+   "reads": 2
+  },
+  "ND 5": {
+   "first_missing_at": "2027-01-02T11:30:45Z",
+   "reads": 1
+  },
+  "ND 8": {
+   "first_missing_at": "2027-01-02T11:30:45Z",
    "reads": 1
   }
  },
- "read_at": "2026-12-28T05:09:00Z",
+ "read_at": "2027-01-02T11:30:45Z",
  "rows": [
-  {
-   "cores": 2,
-   "disk": "64GB SSD+1TB HD",
-   "key": "v2|2|8gbddr3|64gbssd+1tbhd",
-   "name": "RD DRIVE SETUP TIME PRICE Intel Atom D525",
-   "price": 29,
-   "ram": "8GB DDR3",
-   "vendor": "v2"
-  },
-  {
-   "cores": 4,
-   "disk": "4x8TB HD",
-   "key": "v2|4|16gbddr3|4x8tbhd",
-   "name": "HDD Storage 32TB",
-   "price": 199,
-   "ram": "16GB DDR3",
-   "vendor": "v2"
-  },
-  {
-   "cores": 4,
-   "disk": "2x20TB HD",
-   "key": "v2|4|32gbddr3|2x20tbhd",
-   "name": "HDD Storage 40TB",
-   "price": 199,
-   "ram": "32GB DDR3",
-   "vendor": "v2"
-  },
-  {
-   "cores": 4,
-   "disk": "1TB SSD",
-   "key": "v2|4|32gbddr3|1tbssd",
-   "name": "Intel Special",
-   "price": 59,
-   "ram": "32GB DDR3",
-   "vendor": "v2"
-  },
-  {
-   "cores": 4,
-   "disk": "2x2TB SSD",
-   "key": "v2|4|64gbddr4|2x2tbssd",
-   "name": "Intel Special 64GB",
-   "price": 119,
-   "ram": "64GB DDR4",
-   "vendor": "v2"
-  },
-  {
-   "cores": 6,
-   "disk": "512GB NVMe",
-   "key": "v2|6|64gbddr4|512gbnvme",
-   "name": "AMD Ryzen 5600X",
-   "price": 149,
-   "ram": "64GB DDR4",
-   "vendor": "v2"
-  },
-  {
-   "cores": 6,
-   "disk": "1TB NVMe",
-   "key": "v2|6|128gbddr4|1tbnvme",
-   "name": "DETAILS ORDER NOW",
-   "price": 199,
-   "ram": "128GB DDR4",
-   "vendor": "v2"
-  },
-  {
-   "cores": 6,
-   "disk": "4x2TB SSD",
-   "key": "v2|6|256gbddr3+|4x2tbssd",
-   "name": "Intel Special 6 Core",
-   "price": 199,
-   "ram": "256GB DDR3+",
-   "vendor": "v2"
-  },
-  {
-   "cores": 8,
-   "disk": "2x1TB NVMe",
-   "key": "v2|8|128gbddr4|2x1tbnvme",
-   "name": "AMD Ryzen 3700X",
-   "price": 209,
-   "ram": "128GB DDR4",
-   "vendor": "v2"
-  },
-  {
-   "cores": 8,
-   "disk": "512GB NVMe",
-   "key": "v2|8|64gbddr4|512gbnvme",
-   "name": "AMD Ryzen 5800X",
-   "price": 159,
-   "ram": "64GB DDR4",
-   "vendor": "v2"
-  },
-  {
-   "cores": 8,
-   "disk": "1TB NVMe",
-   "key": "v2|8|128gbddr4|1tbnvme",
-   "name": "DETAILS ORDER NOW",
-   "price": 219,
-   "ram": "128GB DDR4",
-   "vendor": "v2"
-  },
-  {
-   "cores": 8,
-   "disk": "4x20TB HD",
-   "key": "v2|8|32gbddr4|4x20tbhd",
-   "name": "HDD Storage 80TB",
-   "price": 349,
-   "ram": "32GB DDR4",
-   "vendor": "v2"
-  },
-  {
-   "cores": 8,
-   "disk": "512GB NVMe SSD",
-   "key": "v2|8|64gbddr4|512gbnvmessd",
-   "name": "Intel Core i7 9700K",
-   "price": 139,
-   "ram": "64GB DDR4",
-   "vendor": "v2"
-  },
-  {
-   "cores": 8,
-   "disk": "2TB NVMe+2x2TB HD",
-   "key": "v2|8|128gbddr4|2tbnvme+2x2tbhd",
-   "name": "Intel Core i9 9900K",
-   "price": 199,
-   "ram": "128GB DDR4",
-   "vendor": "v2"
-  },
-  {
-   "cores": 12,
-   "disk": "2x1TB NVMe",
-   "key": "v2|12|64gbddr4|2x1tbnvme",
-   "name": "AMD Ryzen 3900X",
-   "price": 169,
-   "ram": "64GB DDR4",
-   "vendor": "v2"
-  },
-  {
-   "cores": 12,
-   "disk": "2TB NVMe",
-   "key": "v2|12|128gbddr4|2tbnvme",
-   "name": "AMD Ryzen 5900X",
-   "price": 259,
-   "ram": "128GB DDR4",
-   "vendor": "v2"
-  },
-  {
-   "cores": 12,
-   "disk": "2x4TB NVMe",
-   "key": "v2|12|192gbddr5|2x4tbnvme",
-   "name": "AMD Ryzen 7900",
-   "price": 399,
-   "ram": "192GB DDR5",
-   "vendor": "v2"
-  },
-  {
-   "cores": 12,
-   "disk": "2x2TB NVMe",
-   "key": "v2|12|128gbddr5|2x2tbnvme",
-   "name": "nVidia A10 GPU",
-   "price": 899,
-   "ram": "128GB DDR5",
-   "vendor": "v2"
-  },
-  {
-   "cores": 16,
-   "disk": "2TB NVMe",
-   "key": "v2|16|128gbddr5|2tbnvme",
-   "name": "AMD Epyc 4545P",
-   "price": 399,
-   "ram": "128GB DDR5",
-   "vendor": "v2"
-  },
-  {
-   "cores": 16,
-   "disk": "4TB NVMe",
-   "key": "v2|16|256gbddr5|4tbnvme",
-   "name": "DETAILS ORDER NOW",
-   "price": 649,
-   "ram": "256GB DDR5",
-   "vendor": "v2"
-  },
-  {
-   "cores": 16,
-   "disk": "2x4TB NVMe",
-   "key": "v2|16|192gbddr5|2x4tbnvme",
-   "name": "AMD Ryzen 9950X",
-   "price": 649,
-   "ram": "192GB DDR5",
-   "vendor": "v2"
-  },
-  {
-   "cores": 16,
-   "disk": "2x4TB NVMe",
-   "key": "v2|16|256gbddr5|2x4tbnvme",
-   "name": "DETAILS ORDER NOW",
-   "price": 699,
-   "ram": "256GB DDR5",
-   "vendor": "v2"
-  },
-  {
-   "cores": 20,
-   "disk": "2TB SSD+2TB NVMe",
-   "key": "v2|20|256gbddr3+|2tbssd+2tbnvme",
-   "name": "Intel Special 256GB",
-   "price": 249,
-   "ram": "256GB DDR3+",
-   "vendor": "v2"
-  },
-  {
-   "cores": 24,
-   "disk": "2x4TB NVMe",
-   "key": "v2|24|192gbddr5|2x4tbnvme",
-   "name": "Intel Core i9 14900K",
-   "price": 499,
-   "ram": "192GB DDR5",
-   "vendor": "v2"
-  },
-  {
-   "cores": 48,
-   "disk": "2TB NVMe+4x2TB SSD",
-   "key": "v2|48|1024gbddr4|2tbnvme+4x2tbssd",
-   "name": "Dual Xeon Plat. 8160",
-   "price": 2499,
-   "ram": "1024GB DDR4",
-   "vendor": "v2"
-  },
-  {
-   "cores": 64,
-   "disk": "2x2TB NVMe",
-   "key": "v2|64|1024gbddr4|2x2tbnvme",
-   "name": "AMD Epyc 7773X",
-   "price": 2499,
-   "ram": "1024GB DDR4",
-   "vendor": "v2"
-  },
-  {
-   "cores": 64,
-   "disk": "2x2TB NVMe",
-   "key": "v2|64|256gbddr4|2x2tbnvme",
-   "name": "AMD Threadripper 3990X",
-   "price": 599,
-   "ram": "256GB DDR4",
-   "vendor": "v2"
-  },
-  {
-   "cores": 96,
-   "disk": "6x4TB NVMe",
-   "key": "v2|96|2048gbddr5|6x4tbnvme",
-   "name": "AMD Threadripper 7995WX",
-   "price": 5999,
-   "ram": "2048GB DDR5",
-   "vendor": "v2"
-  },
-  {
-   "cores": 2,
-   "disk": "64GB SSD+1TB HD",
-   "key": "v2|2|8gbddr3|64gbssd+1tbhd",
-   "name": "Server Intel Atom D525",
-   "price": 29,
-   "ram": "8GB DDR3",
-   "vendor": "v2"
-  },
   {
    "key": "v1|Cloud VPS 4",
    "name": "Cloud VPS 4",
@@ -369,6 +123,213 @@
    "name": "Storage VPS 50",
    "price": 32.0,
    "vendor": "v1"
+  },
+  {
+   "cores": 4,
+   "disk": "4x8TB HD",
+   "key": "v2|4|16gbddr3|4x8tbhd",
+   "name": "HDD Storage 32TB",
+   "price": 199,
+   "ram": "16GB DDR3",
+   "vendor": "v2"
+  },
+  {
+   "cores": 4,
+   "disk": "2x20TB HD",
+   "key": "v2|4|32gbddr3|2x20tbhd",
+   "name": "HDD Storage 40TB",
+   "price": 199,
+   "ram": "32GB DDR3",
+   "vendor": "v2"
+  },
+  {
+   "cores": 4,
+   "disk": "1TB SSD",
+   "key": "v2|4|32gbddr3|1tbssd",
+   "name": "Intel Special",
+   "price": 59,
+   "ram": "32GB DDR3",
+   "vendor": "v2"
+  },
+  {
+   "cores": 4,
+   "disk": "2x2TB SSD",
+   "key": "v2|4|64gbddr4|2x2tbssd",
+   "name": "Intel Special 64GB",
+   "price": 119,
+   "ram": "64GB DDR4",
+   "vendor": "v2"
+  },
+  {
+   "cores": 6,
+   "disk": "1TB NVMe",
+   "key": "v2|6|128gbddr4|1tbnvme",
+   "name": "AMD Ryzen 5600X",
+   "price": 199,
+   "ram": "128GB DDR4",
+   "vendor": "v2"
+  },
+  {
+   "cores": 6,
+   "disk": "4x2TB SSD",
+   "key": "v2|6|256gbddr3+|4x2tbssd",
+   "name": "Intel Special 6 Core",
+   "price": 199,
+   "ram": "256GB DDR3+",
+   "vendor": "v2"
+  },
+  {
+   "cores": 8,
+   "disk": "2x1TB NVMe",
+   "key": "v2|8|128gbddr4|2x1tbnvme",
+   "name": "AMD Ryzen 3700X",
+   "price": 209,
+   "ram": "128GB DDR4",
+   "vendor": "v2"
+  },
+  {
+   "cores": 8,
+   "disk": "1TB NVMe",
+   "key": "v2|8|128gbddr4|1tbnvme",
+   "name": "AMD Ryzen 5800X",
+   "price": 219,
+   "ram": "128GB DDR4",
+   "vendor": "v2"
+  },
+  {
+   "cores": 8,
+   "disk": "2x1TB NVMe",
+   "key": "v2|8|128gbddr5|2x1tbnvme",
+   "name": "AMD Ryzen 8700G",
+   "price": 279,
+   "ram": "128GB DDR5",
+   "vendor": "v2"
+  },
+  {
+   "cores": 8,
+   "disk": "512GB NVMe SSD",
+   "key": "v2|8|64gbddr4|512gbnvmessd",
+   "name": "Intel Core i7 9700K",
+   "price": 139,
+   "ram": "64GB DDR4",
+   "vendor": "v2"
+  },
+  {
+   "cores": 8,
+   "disk": "2TB NVMe+2x2TB HD",
+   "key": "v2|8|128gbddr4|2tbnvme+2x2tbhd",
+   "name": "Intel Core i9 9900K",
+   "price": 199,
+   "ram": "128GB DDR4",
+   "vendor": "v2"
+  },
+  {
+   "cores": 12,
+   "disk": "2TB NVMe",
+   "key": "v2|12|128gbddr4|2tbnvme",
+   "name": "AMD Ryzen 5900X",
+   "price": 259,
+   "ram": "128GB DDR4",
+   "vendor": "v2"
+  },
+  {
+   "cores": 12,
+   "disk": "2x2TB NVMe",
+   "key": "v2|12|128gbddr5|2x2tbnvme",
+   "name": "nVidia A10 GPU",
+   "price": 899,
+   "ram": "128GB DDR5",
+   "vendor": "v2"
+  },
+  {
+   "cores": 16,
+   "disk": "2TB NVMe",
+   "key": "v2|16|128gbddr5|2tbnvme",
+   "name": "AMD Epyc 4545P",
+   "price": 399,
+   "ram": "128GB DDR5",
+   "vendor": "v2"
+  },
+  {
+   "cores": 16,
+   "disk": "4TB NVMe",
+   "key": "v2|16|256gbddr5|4tbnvme",
+   "name": "ServerAMD Epyc 4545P",
+   "price": 649,
+   "ram": "256GB DDR5",
+   "vendor": "v2"
+  },
+  {
+   "cores": 16,
+   "disk": "2x4TB NVMe",
+   "key": "v2|16|192gbddr5|2x4tbnvme",
+   "name": "AMD Ryzen 9950X",
+   "price": 649,
+   "ram": "192GB DDR5",
+   "vendor": "v2"
+  },
+  {
+   "cores": 16,
+   "disk": "2x4TB NVMe",
+   "key": "v2|16|256gbddr5|2x4tbnvme",
+   "name": "ServerAMD Ryzen 9950X",
+   "price": 699,
+   "ram": "256GB DDR5",
+   "vendor": "v2"
+  },
+  {
+   "cores": 16,
+   "disk": "4x2TB SSD",
+   "key": "v2|16|128gbddr4|4x2tbssd",
+   "name": "Intel Special 128GB",
+   "price": 199,
+   "ram": "128GB DDR4",
+   "vendor": "v2"
+  },
+  {
+   "cores": 20,
+   "disk": "2TB SSD+2TB NVMe",
+   "key": "v2|20|256gbddr3+|2tbssd+2tbnvme",
+   "name": "Intel Special 256GB",
+   "price": 249,
+   "ram": "256GB DDR3+",
+   "vendor": "v2"
+  },
+  {
+   "cores": 24,
+   "disk": "2x4TB NVMe",
+   "key": "v2|24|192gbddr5|2x4tbnvme",
+   "name": "Intel Core i9 14900K",
+   "price": 499,
+   "ram": "192GB DDR5",
+   "vendor": "v2"
+  },
+  {
+   "cores": 48,
+   "disk": "2TB NVMe+4x2TB SSD",
+   "key": "v2|48|1024gbddr4|2tbnvme+4x2tbssd",
+   "name": "Dual Xeon Plat. 8160",
+   "price": 2499,
+   "ram": "1024GB DDR4",
+   "vendor": "v2"
+  },
+  {
+   "cores": 64,
+   "disk": "2x2TB NVMe",
+   "key": "v2|64|1024gbddr4|2x2tbnvme",
+   "name": "AMD Epyc 7773X",
+   "price": 2499,
+   "ram": "1024GB DDR4",
+   "vendor": "v2"
+  },
+  {
+   "cores": 96,
+   "disk": "6x4TB NVMe",
+   "key": "v2|96|2048gbddr5|6x4tbnvme",
+   "name": "AMD Threadripper 7995WX",
+   "price": 5999,
+   "ram": "2048GB DDR5",
+   "vendor": "v2"
   }
  ]
 }
