@@ -11,27 +11,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Drop the site bundles nothing links to
-        run: |
-          set -e
-          for f in site-17cc1905 site-5a2ef53e site-823ebdd6 site-8eb598de site-a64432e6 site-d38f24cf site-d502f40b site-eddc24b7; do
-            if [ -f "assets/$f.js" ]; then
-              if git grep -ql "$f" -- . ":(exclude)assets/$f.js" ":(exclude).github/workflows/px183.yml" ; then
-                echo "still referenced, keeping assets/$f.js"
-              else
-                git rm -q "assets/$f.js"
-                echo "removed assets/$f.js"
-              fi
-            fi
-          done
+      - name: The three fixes
+        run: python3 sync/fix_compare_2027.py
 
       - name: Gates
         run: |
           set -e
-          python3 sync/visit_tag.py --check
+          python3 sync/check_sitemap.py
           python3 sync/check_page_shell.py
           python3 sync/check_links.py
-          python3 sync/check_sitemap.py
+          python3 sync/check_public_surface.py
 
       - name: Commit
         run: |
@@ -39,9 +28,5 @@ jobs:
           git config user.name "Nawar IT Solutions"
           git config user.email "nwarictpro@gmail.com"
           git add -A
-          if git diff --cached --quiet; then
-            echo "nothing to remove"
-          else
-            git commit -m "Nine site bundles, one used: the eight nothing links to are gone"
-            git push
-          fi
+          git commit -m "The homepage card matches /vps/ and the price table fits its card"
+          git push
