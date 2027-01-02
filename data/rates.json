@@ -9,10 +9,10 @@
   "source_url": ""
  },
  "EGP": {
-  "per_usd": 53.864059,
+  "per_usd": 53.306787,
   "basis": "CBE average market rate, sell side (what a bank charges for a dollar)",
-  "as_of": "2026-12-30",
-  "read_at": "2026-12-30T06:33:42+00:00",
+  "as_of": "2027-01-02",
+  "read_at": "2027-01-02T11:27:35+00:00",
   "source": "cross-checked mid-market",
   "source_url": "",
   "name": "Egyptian pound",
